@@ -1,0 +1,47 @@
+{
+  "schema": "q1.final.selected_literature/v1",
+  "access_date": "2026-11-25",
+  "coverage": "Selected sources only; no exhaustive corpus or global priority determination",
+  "entries": [
+    {
+      "key": "wang2025causalcopilot",
+      "url": "https://arxiv.org/abs/2504.13263",
+      "version": "arXiv v1; upstream product differs from study variants",
+      "access_scope": "primary paper identified; architecture summary and existing source inspections; not a fresh exhaustive paper check",
+      "manuscript_use": "LLM orchestration of algorithm selection and refinement; separate source/runtime identities still required for study variants"
+    },
+    {
+      "key": "shen2024matmcd",
+      "url": "https://aclanthology.org/2025.findings-acl.36/",
+      "version": "ACL 2025 Findings, pp. 636-660, DOI 10.18653/v1/2025.findings-acl.36",
+      "access_scope": "primary publisher abstract and metadata read in this pass",
+      "manuscript_use": "tool-augmented agents and causal constraints; no new detailed implementation claim inferred from the abstract"
+    },
+    {
+      "key": "ma2026heuresis",
+      "url": "https://arxiv.org/html/2610.22846v1",
+      "version": "arXiv v1",
+      "access_scope": "primary full text; selected tracing, adaptation, ablation and instrument-check sections inspected",
+      "manuscript_use": "closest tracing/evaluation precedent; no assertion that it lacks explanation or evaluator verification"
+    },
+    {
+      "key": "deb2026acdb",
+      "url": "https://arxiv.org/html/2609.31675v1",
+      "version": "arXiv v1",
+      "access_scope": "primary full text; abstract and sections 2-3, especially 3.3 scoring contract, inspected",
+      "manuscript_use": "separate observational, directed and intervention-efficiency evaluation; no comparative numerical performance claim"
+    },
+    {
+      "key": "ruiz2026causalaudit",
+      "url": "https://arxiv.org/html/2604.02488v1",
+      "version": "arXiv v1",
+      "access_scope": "primary full text; framework and section 4.3 recommendation/abstention inspected",
+      "manuscript_use": "assumption diagnostics and risk-based method recommendation or abstention"
+    }
+  ],
+  "remaining": [
+    "Broader primary-source search and overlap matrix for the combined contribution",
+    "Independent entailment and closest-work review",
+    "Add foundational support/provenance/selective-prediction work only where it changes the argument, with primary passage checks"
+  ]
+}

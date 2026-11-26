@@ -1,0 +1,122 @@
+"""DLV-06: portable checks of the disclosed scientific projection, not Native replay."""
+from collections import Counter
+from fractions import Fraction
+from hashlib import sha256
+import argparse
+import json
+from pathlib import Path
+import re
+
+HERE = Path(__file__).resolve().parent
+
+def read(name):
+    return json.loads((HERE/name).read_text(encoding='utf8'))
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+def check():
+    numbers = read('numbers.json')['entries']
+    sources = read('sources.json')['sources']
+    source_ids = {s['id'] for s in sources}
+    require(len(source_ids)==len(sources), 'duplicate source identity')
+    for s in sources:
+        require(re.fullmatch('[0-9a-f]{64}',s['sha256']) is not None,'source digest')
+        require(Path(s['filename']).name==s['filename'],'nonportable source identity')
+    for key,n in numbers.items():
+        Fraction(n['value'])
+        require(n['source'] in source_ids and bool(n['selector']) and bool(n['operation']),key+' provenance')
+    cohort = read('cohort.json')
+    require(cohort['sampling_coverage'] is None,'sampling coverage must not be invented')
+    comparisons = cohort['comparisons']
+    expected = {'delivery_benefit','delivery_overreach_harm','stock_benefit',
+                'stock_overreach_harm','matmcd_benefit','matmcd_overreach_harm'}
+    require({r['comparison'] for r in comparisons}==expected and len(comparisons)==len(expected),'comparison frame')
+    frame = {f'C{i}m{j:02}' for i in range(3) for j in range(1,11)}
+    for r in comparisons:
+        cases=r['cases']; role=r['comparison']
+        require(len(cases)==len(frame) and {c['case'] for c in cases}==frame,'assigned frame '+role)
+        require(Counter(c['stratum'] for c in cases)=={'C0':10,'C1':10,'C2':10},'mechanism weights')
+        for c in cases:
+            require(c['stratum']==c['case'][:2],'stratum mapping')
+            require(-1<=Fraction(c['lower'])<=Fraction(c['upper'])<=1,'case bound')
+        for side in ('lower','upper'):
+            value=sum((Fraction(c[side]) for c in cases),Fraction())/len(cases)
+            require(value==Fraction(numbers[role+'.'+side]['value']),'exact mean '+role+'.'+side)
+    for r in read('figure-data.json')['rows']:
+        for side in ('lower','upper'):
+            require(Fraction(r[side+'_fraction'])==Fraction(numbers[r['comparison']+'.'+side]['value']),'figure disagreement')
+        require(r['sampling_coverage'] is None and r['not_a_population_CI'] is True,'figure scope')
+    census=read('coverage.json')['rows']
+    require(len({(r['product_variant'],r['lane']) for r in census})==len(census),'duplicate census cell')
+    require(sum(r['tasks'] for r in census)==int(numbers['main_task_identities']['value']),'task census')
+    suffix=read('suffixes.json')['rows']
+    complete=[r for r in suffix if all(v['state']=='graph_returned' for v in r['branches'].values())]
+    require(len(suffix)==int(numbers['I04_assigned_common_settings']['value']),'suffix assigned frame')
+    require(sum(v['state']=='graph_returned' for r in suffix for v in r['branches'].values())==int(numbers['I04_returned_graphs']['value']),'captured graphs')
+    require(len(complete)==int(numbers['I04_complete_pairs']['value']),'complete suffix pairs')
+    changed=0
+    for r in complete:
+        a,b=(r['branches'][key] for key in ('pass_through','guarded'))
+        require(a['target'] in ('yes','no') and b['target'] in ('yes','no'),'target capture')
+        require((a['target']!=b['target'])==r['final_target_changed'],'target difference')
+        changed+=a['target']!=b['target']
+    require(changed==int(numbers['suffix.final_target_change_count']['value']),'changed pairs')
+    claims=read('claims.json')['claims']
+    require(len({c['id'] for c in claims})==len(claims),'claim identities')
+    tex='\n'.join(p.read_text(encoding='utf8') for p in HERE.glob('*.tex') if p.name!='numbers.tex')
+    keys=set(re.findall(r'\\nm\{([^}]+)\}',tex))
+    require(keys<=numbers.keys(),'unbound numbers '+str(keys-numbers.keys()))
+    labels=set(re.findall(r'\\label\{([^}]+)\}',tex))
+    for c in claims:
+        require(set(c['sources'])<=source_ids,'claim sources')
+        require(c['manuscript_anchor'] in labels,'missing claim anchor '+c['id'])
+    citations={key.strip() for group in re.findall(r'\\cite\w*\{([^}]+)\}',tex) for key in group.split(',')}
+    bib=re.findall(r'^@\w+\{([^,]+),',(HERE/'references.bib').read_text(encoding='utf8'),re.M)
+    require(len(bib)==len(set(bib)) and set(bib)==citations,'missing, duplicate or unused bibliography entry')
+    # Only the explicitly projected files enter this scan, never source trees.
+    for p in HERE.glob('*.json'):
+        text=p.read_text(encoding='utf8')
+        require(re.search(r'[A-Za-z]:\\\\|/Users/|/home/',text) is None,'absolute path in '+p.name)
+    return {'checks':'passed','comparisons':len(comparisons),'assigned_datasets':len(frame),
+            'task_identities':sum(r['tasks'] for r in census),'complete_suffix_pairs':len(complete),
+            'claim_anchors':len(claims),'raw_source_qualification':'not reproduced by this check',
+            'independent_manuscript_review':'pending','public_evidence_closure':False}
+
+def tex_numbers():
+    rows=['% Generated by check.py --generate; exact rational displays.']
+    for key,n in read('numbers.json')['entries'].items():
+        f=Fraction(n['value'])
+        value=str(f.numerator) if f.denominator==1 else (('-' if f<0 else '')+r'\frac{'+str(abs(f.numerator))+'}{'+str(f.denominator)+'}')
+        rows.append(r'\expandafter\def\csname nm@'+key+r'\endcsname{\ensuremath{'+value+'}}')
+    return '\n'.join(rows)+'\n'
+
+def tex_bounds():
+    rows=[r'\begin{tikzpicture}[x=2.5cm,y=.55cm,font=\small]',
+          r'\draw[gray,dashed] (0,.5)--(0,6.7);',r'\draw[gray,->] (-1,0)--(1.08,0);']
+    for x in (-1,0,1):
+        rows.append(fr'\draw ({x},.08)--({x},-.08) node[below] {{$'+str(x)+'$};')
+    labels=['Delivery: benefit','Delivery: overreach','Stock: benefit','Stock: overreach','MAT: benefit','MAT: overreach']
+    for i,r in enumerate(read('figure-data.json')['rows']):
+        y=6-i;lo=float(Fraction(r['lower_fraction']));hi=float(Fraction(r['upper_fraction']))
+        color='auditblue' if 'benefit' in r['comparison'] else 'auditred'
+        rows.extend([fr'\node[anchor=east] at (-1.06,{y}) {{{labels[i]}}};',
+            fr'\draw[{color},line width=1.5pt] ({lo},{y})--({hi},{y});',
+            fr'\draw[{color}] ({lo},{y}-.12)--({lo},{y}+.12);',
+            fr'\draw[{color}] ({hi},{y}-.12)--({hi},{y}+.12);',
+            fr'\node[anchor=west] at (1.1,{y}) {{$[\nm{{{r["comparison"]}.lower}},\nm{{{r["comparison"]}.upper}}]$}};'])
+    rows.append(r'\end{tikzpicture}')
+    return '\n'.join(rows)+'\n'
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--generate',action='store_true');a=p.parse_args()
+    receipt=check()
+    for name,content in (('numbers.tex',tex_numbers()),('bounds.tex',tex_bounds())):
+        if a.generate:(HERE/name).write_text(content,encoding='utf8')
+        else:require((HERE/name).read_text(encoding='utf8')==content,'stale generated '+name)
+    receipt['inputs']={name:sha256((HERE/name).read_bytes()).hexdigest() for name in (
+        'cohort.json','numbers.json','coverage.json','suffixes.json','claims.json','sources.json','figure-data.json')}
+    print(json.dumps(receipt,indent=2))
+
+if __name__=='__main__':main()

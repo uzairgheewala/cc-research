@@ -1,5 +1,11 @@
 # W1 hand-off: the Q1 paper (DLV-05 checkpoint, DLV-06 final) — resume point
 
+**Full-report continuation, 25 November 2026:** the completed-study first draft
+and shorter ICML 2027 candidate now live in `../final/`; resume through
+`../final/HANDOFF.md`. The submitted checkpoint and its frozen numerical
+contract remain unchanged. The final-report candidates are local drafts,
+pending scientific qualification, independent review and release evidence.
+
 Tickets: DLV-05, DLV-06, DLV-07, DLV-11, BND-13, PRG-01
 Written 3 Nov 2026 by W1 (the paper workstream, a Claude chat) so the work can continue in Codex and come back.
 **This file is the single resume point.** A session that picks up W1 reads it first, works from section 6, and before

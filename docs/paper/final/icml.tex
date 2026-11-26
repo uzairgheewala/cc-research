@@ -1,0 +1,29 @@
+% !TEX TS-program = pdflatex
+% Tickets: DLV-06, DLV-11. Anonymous-format candidate, not a submission release.
+\documentclass{article}
+\usepackage{microtype,graphicx,booktabs,hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+\usepackage{icml2027}
+\usepackage{amsmath,amssymb}
+\newif\iffullreport\fullreportfalse
+\input{macros}
+\icmltitlerunning{Auditing What Causal-Discovery Systems Answer, Support, and Change}
+\begin{document}
+\twocolumn[
+\icmltitle{Crucis: Auditing What Causal-Discovery Systems Answer, Support, and Change}
+\begin{icmlauthorlist}\icmlauthor{Anonymous Authors}{anon}\end{icmlauthorlist}
+\icmlaffiliation{anon}{Anonymous Institution}
+\icmlcorrespondingauthor{Anonymous Author}{anonymous@anonymous.invalid}
+\icmlkeywords{causal discovery, evaluation, evidence, auditing}
+\vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+\begin{abstract}\input{abstract}\end{abstract}
+\input{manuscript}
+\label{end:main}
+\input{disclosures}
+\bibliographystyle{icml2027}
+\bibliography{references}
+\clearpage\appendix\onecolumn
+\input{appendices}
+\end{document}

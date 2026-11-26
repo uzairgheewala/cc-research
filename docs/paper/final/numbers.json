@@ -1,0 +1,397 @@
+{
+  "schema": "q1.final.numbers/v1",
+  "entries": {
+    "delivery_benefit.lower": {
+      "value": "1/5",
+      "source": "S039",
+      "selector": "/rows/0/lower_fraction",
+      "operation": "exact readback"
+    },
+    "delivery_benefit.upper": {
+      "value": "29/30",
+      "source": "S039",
+      "selector": "/rows/0/upper_fraction",
+      "operation": "exact readback"
+    },
+    "delivery_overreach_harm.lower": {
+      "value": "3/5",
+      "source": "S039",
+      "selector": "/rows/1/lower_fraction",
+      "operation": "exact readback"
+    },
+    "delivery_overreach_harm.upper": {
+      "value": "9/10",
+      "source": "S039",
+      "selector": "/rows/1/upper_fraction",
+      "operation": "exact readback"
+    },
+    "stock_benefit.lower": {
+      "value": "-11/15",
+      "source": "S039",
+      "selector": "/rows/2/lower_fraction",
+      "operation": "exact readback"
+    },
+    "stock_benefit.upper": {
+      "value": "1/30",
+      "source": "S039",
+      "selector": "/rows/2/upper_fraction",
+      "operation": "exact readback"
+    },
+    "stock_overreach_harm.lower": {
+      "value": "-1/6",
+      "source": "S039",
+      "selector": "/rows/3/lower_fraction",
+      "operation": "exact readback"
+    },
+    "stock_overreach_harm.upper": {
+      "value": "2/15",
+      "source": "S039",
+      "selector": "/rows/3/upper_fraction",
+      "operation": "exact readback"
+    },
+    "matmcd_benefit.lower": {
+      "value": "4/5",
+      "source": "S039",
+      "selector": "/rows/4/lower_fraction",
+      "operation": "exact readback"
+    },
+    "matmcd_benefit.upper": {
+      "value": "29/30",
+      "source": "S039",
+      "selector": "/rows/4/upper_fraction",
+      "operation": "exact readback"
+    },
+    "matmcd_overreach_harm.lower": {
+      "value": "-1/30",
+      "source": "S039",
+      "selector": "/rows/5/lower_fraction",
+      "operation": "exact readback"
+    },
+    "matmcd_overreach_harm.upper": {
+      "value": "2/5",
+      "source": "S039",
+      "selector": "/rows/5/upper_fraction",
+      "operation": "exact readback"
+    },
+    "main_task_identities": {
+      "value": "725",
+      "source": "S038",
+      "selector": "/main_task_identities",
+      "operation": "exact readback"
+    },
+    "retained_case_identities": {
+      "value": "10",
+      "source": "S038",
+      "selector": "/retained_case_identities",
+      "operation": "exact readback"
+    },
+    "retained_question_accounts": {
+      "value": "11",
+      "source": "S038",
+      "selector": "/retained_question_accounts",
+      "operation": "exact readback"
+    },
+    "core_input_datasets": {
+      "value": "30",
+      "source": "S038",
+      "selector": "/core_input_datasets",
+      "operation": "exact readback"
+    },
+    "fixed_core_mechanisms": {
+      "value": "3",
+      "source": "S038",
+      "selector": "/fixed_core_mechanisms",
+      "operation": "exact readback"
+    },
+    "addendum_component_admitted": {
+      "value": "74",
+      "source": "S038",
+      "selector": "/addendum_component_admitted",
+      "operation": "exact readback"
+    },
+    "addendum_component_held": {
+      "value": "20",
+      "source": "S038",
+      "selector": "/addendum_component_held",
+      "operation": "exact readback"
+    },
+    "I04_assigned_common_settings": {
+      "value": "16",
+      "source": "S038",
+      "selector": "/I04_assigned_common_settings",
+      "operation": "exact readback"
+    },
+    "I04_assigned_suffixes": {
+      "value": "32",
+      "source": "S038",
+      "selector": "/I04_assigned_suffixes",
+      "operation": "exact readback"
+    },
+    "I04_returned_graphs": {
+      "value": "22",
+      "source": "S038",
+      "selector": "/I04_returned_graphs",
+      "operation": "exact readback"
+    },
+    "I04_complete_pairs": {
+      "value": "11",
+      "source": "S038",
+      "selector": "/I04_complete_pairs",
+      "operation": "exact readback"
+    },
+    "I04_unresolved_common_sessions": {
+      "value": "5",
+      "source": "S038",
+      "selector": "/I04_unresolved_common_sessions",
+      "operation": "exact readback"
+    },
+    "tasks.copilot_delivery.core": {
+      "value": "120",
+      "source": "S038",
+      "selector": "/main_task_counts/0/tasks",
+      "operation": "exact readback"
+    },
+    "tasks.copilot_stock.core": {
+      "value": "120",
+      "source": "S038",
+      "selector": "/main_task_counts/1/tasks",
+      "operation": "exact readback"
+    },
+    "tasks.copilot_stock.frontier": {
+      "value": "24",
+      "source": "S038",
+      "selector": "/main_task_counts/2/tasks",
+      "operation": "exact readback"
+    },
+    "tasks.copilot_stock.harder": {
+      "value": "16",
+      "source": "S038",
+      "selector": "/main_task_counts/3/tasks",
+      "operation": "exact readback"
+    },
+    "tasks.copilot_stock.measured": {
+      "value": "7",
+      "source": "S038",
+      "selector": "/main_task_counts/4/tasks",
+      "operation": "exact readback"
+    },
+    "tasks.fci.core": {
+      "value": "30",
+      "source": "S038",
+      "selector": "/main_task_counts/5/tasks",
+      "operation": "exact readback"
+    },
+    "tasks.fci.frontier": {
+      "value": "24",
+      "source": "S038",
+      "selector": "/main_task_counts/6/tasks",
+      "operation": "exact readback"
+    },
+    "tasks.fci.harder": {
+      "value": "18",
+      "source": "S038",
+      "selector": "/main_task_counts/7/tasks",
+      "operation": "exact readback"
+    },
+    "tasks.fci.measured": {
+      "value": "7",
+      "source": "S038",
+      "selector": "/main_task_counts/8/tasks",
+      "operation": "exact readback"
+    },
+    "tasks.ges.core": {
+      "value": "30",
+      "source": "S038",
+      "selector": "/main_task_counts/9/tasks",
+      "operation": "exact readback"
+    },
+    "tasks.ges.frontier": {
+      "value": "24",
+      "source": "S038",
+      "selector": "/main_task_counts/10/tasks",
+      "operation": "exact readback"
+    },
+    "tasks.ges.harder": {
+      "value": "18",
+      "source": "S038",
+      "selector": "/main_task_counts/11/tasks",
+      "operation": "exact readback"
+    },
+    "tasks.ges.measured": {
+      "value": "7",
+      "source": "S038",
+      "selector": "/main_task_counts/12/tasks",
+      "operation": "exact readback"
+    },
+    "tasks.gies.core": {
+      "value": "30",
+      "source": "S038",
+      "selector": "/main_task_counts/13/tasks",
+      "operation": "exact readback"
+    },
+    "tasks.gies.frontier": {
+      "value": "24",
+      "source": "S038",
+      "selector": "/main_task_counts/14/tasks",
+      "operation": "exact readback"
+    },
+    "tasks.gies.harder": {
+      "value": "18",
+      "source": "S038",
+      "selector": "/main_task_counts/15/tasks",
+      "operation": "exact readback"
+    },
+    "tasks.gies.measured": {
+      "value": "7",
+      "source": "S038",
+      "selector": "/main_task_counts/16/tasks",
+      "operation": "exact readback"
+    },
+    "tasks.matmcd_azure.core": {
+      "value": "120",
+      "source": "S038",
+      "selector": "/main_task_counts/17/tasks",
+      "operation": "exact readback"
+    },
+    "tasks.matmcd_azure.harder": {
+      "value": "2",
+      "source": "S038",
+      "selector": "/main_task_counts/18/tasks",
+      "operation": "exact readback"
+    },
+    "tasks.pc.core": {
+      "value": "30",
+      "source": "S038",
+      "selector": "/main_task_counts/19/tasks",
+      "operation": "exact readback"
+    },
+    "tasks.pc.frontier": {
+      "value": "24",
+      "source": "S038",
+      "selector": "/main_task_counts/20/tasks",
+      "operation": "exact readback"
+    },
+    "tasks.pc.harder": {
+      "value": "18",
+      "source": "S038",
+      "selector": "/main_task_counts/21/tasks",
+      "operation": "exact readback"
+    },
+    "tasks.pc.measured": {
+      "value": "7",
+      "source": "S038",
+      "selector": "/main_task_counts/22/tasks",
+      "operation": "exact readback"
+    },
+    "tasks.core": {
+      "value": "480",
+      "source": "S038",
+      "selector": "/main_task_counts/*[lane=core]/tasks",
+      "operation": "sum over selected lane"
+    },
+    "tasks.harder": {
+      "value": "90",
+      "source": "S038",
+      "selector": "/main_task_counts/*[lane=harder]/tasks",
+      "operation": "sum over selected lane"
+    },
+    "tasks.measured": {
+      "value": "35",
+      "source": "S038",
+      "selector": "/main_task_counts/*[lane=measured]/tasks",
+      "operation": "sum over selected lane"
+    },
+    "tasks.frontier": {
+      "value": "120",
+      "source": "S038",
+      "selector": "/main_task_counts/*[lane=frontier]/tasks",
+      "operation": "sum over selected lane"
+    },
+    "tasks.copilot_delivery.total": {
+      "value": "120",
+      "source": "S038",
+      "selector": "/main_task_counts/*[product_variant=copilot_delivery]/tasks",
+      "operation": "sum over selected product"
+    },
+    "tasks.copilot_stock.total": {
+      "value": "167",
+      "source": "S038",
+      "selector": "/main_task_counts/*[product_variant=copilot_stock]/tasks",
+      "operation": "sum over selected product"
+    },
+    "tasks.fci.total": {
+      "value": "79",
+      "source": "S038",
+      "selector": "/main_task_counts/*[product_variant=fci]/tasks",
+      "operation": "sum over selected product"
+    },
+    "tasks.ges.total": {
+      "value": "79",
+      "source": "S038",
+      "selector": "/main_task_counts/*[product_variant=ges]/tasks",
+      "operation": "sum over selected product"
+    },
+    "tasks.gies.total": {
+      "value": "79",
+      "source": "S038",
+      "selector": "/main_task_counts/*[product_variant=gies]/tasks",
+      "operation": "sum over selected product"
+    },
+    "tasks.matmcd_azure.total": {
+      "value": "122",
+      "source": "S038",
+      "selector": "/main_task_counts/*[product_variant=matmcd_azure]/tasks",
+      "operation": "sum over selected product"
+    },
+    "tasks.pc.total": {
+      "value": "79",
+      "source": "S038",
+      "selector": "/main_task_counts/*[product_variant=pc]/tasks",
+      "operation": "sum over selected product"
+    },
+    "cohort.per-mechanism": {
+      "value": "10",
+      "source": "S038",
+      "selector": "/core_input_datasets / /fixed_core_mechanisms",
+      "operation": "exact division"
+    },
+    "suffix.final_target_change_count": {
+      "value": "1",
+      "source": "S048",
+      "selector": "/final_target_change_count",
+      "operation": "exact readback"
+    },
+    "suffix.any_final_matrix_change_count": {
+      "value": "1",
+      "source": "S048",
+      "selector": "/any_final_matrix_change_count",
+      "operation": "exact readback"
+    },
+    "suffix.unchanged": {
+      "value": "10",
+      "source": "S048",
+      "selector": "/complete_paired_graphs - /final_target_change_count",
+      "operation": "exact subtraction"
+    },
+    "core_copilot.captured_graph_slots": {
+      "value": "172",
+      "source": "S-CLOSEOUT",
+      "selector": "/core_Copilot_only/captured_graph_slots",
+      "operation": "exact readback"
+    },
+    "core_copilot.censored_slots": {
+      "value": "64",
+      "source": "S-CLOSEOUT",
+      "selector": "/core_Copilot_only/censored_slots",
+      "operation": "exact readback"
+    },
+    "core_copilot.settled_native_no_selected_answer_slots": {
+      "value": "4",
+      "source": "S-CLOSEOUT",
+      "selector": "/core_Copilot_only/settled_native_no_selected_answer_slots",
+      "operation": "exact readback"
+    }
+  },
+  "checkpoint_contract_unchanged": true,
+  "sampling_coverage": null
+}

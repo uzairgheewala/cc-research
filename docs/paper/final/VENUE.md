@@ -1,0 +1,34 @@
+# Course and ICML requirements used for this draft
+
+Tickets: DLV-06. Accessed 25 November 2026. Current web pages are mutable;
+recheck submission policies before release.
+
+The [Q1 assignment](https://dsc-capstone.org/2026-27/assignments/projects/q1/)
+requires the final report PDF in the linked course LaTeX template and reproducible
+public code. It gives 4 December 2026 as the final due date; an exact Gradescope
+submission time was not verified in this pass. The checkpoint's limited section
+requirements do not define the full report's scope. The current source uses the
+previously preserved course styles and retains author-year citations.
+
+The [ICML 2027 call](https://icml.cc/Conferences/2027/CallForPapers) and
+[author instructions](https://icml.cc/Conferences/2027/AuthorInstructions)
+specify an eight-page submitted main paper, with references, impact statement
+and appendices outside that limit. AI disclosure precedes references and is
+outside the main-page limit. The abstract and paper deadlines are 14 and
+22 January 2027 respectively; consult the live call for the applicable time.
+The draft uses the official template archive pinned in `templates.json`.
+Its header contains a future-dated version comment; that comment is preserved,
+not treated as an independently verified release date.
+
+The [contribution guidance](https://icml.cc/Conferences/2027/ContributionTypes)
+makes Datasets, Evaluations and Benchmarks the current candidate framing.
+The [review instructions](https://icml.cc/Conferences/2027/ReviewerInstructions)
+separately assess soundness, presentation, significance and originality. These
+dimensions guide investigations in REVIEW.md; this draft has no new independent
+scores. Panel ratings would not be calibrated acceptance probabilities.
+
+Anonymous formatting is only one part of compliance. A final scientific and
+supplementary-material anonymity review, lawful handling of third-party license
+notices, prior-publication/overlap check, eligibility and reciprocal-reviewing
+check remain open. No author list beyond the known course author is inferred.
+Nothing in this draft constitutes conference submission or public release.
