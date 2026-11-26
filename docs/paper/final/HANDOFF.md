@@ -2,6 +2,26 @@
 
 Tickets: DLV-06, DLV-11. 25 November 2026.
 
+## Latest planning: strengthening Q1 separately from Q2
+
+ICML_STRENGTHENING_PLAN.md and ICML_STUDY_GATES.json define a proposed recovery,
+residual-novelty challenge, held-out auditor validation, prospective native audit
+and conditional diagnostic panel. They reserve portable decision-policy efficacy,
+final supported-claim management and adaptive evidence acquisition for Q2. Nothing
+in them is a paid-run authorization, adopted risk tolerance or preregistration.
+ICML_DESIGN_REVIEW.md records two fresh proposal challenges and root v2 amendments.
+The same-information residual comparison is the first decisive local novelty gate,
+not a completed experiment or proof of future ICML competitiveness.
+
+All 59 selected original source pins remain exact; scientific and audience
+qualification still need closure. Private design/source/retention/math/review
+receipts are in the sibling workspace's
+`.tooling/q1-icml-gap-closure-design-2026-11-25/`. No private IP access, provider
+run, new study outcome, human outreach or manuscript edit occurred in this design
+turn. Existing PDFs, numerical/source contracts and reviewed builds remain at
+0919c18; their unchanged checks are reused. Do not count proposal reviewers as
+additional manuscript reviews. Human scientific validation is not yet recorded.
+
 ## Latest: methods-incorporated revision and fresh review
 
 Both editions now incorporate the indispensable source/condition/support/rule

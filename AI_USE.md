@@ -184,3 +184,17 @@ Final human scientific approval, source-rights and audience-complete empirical
 reproduction remain explicit obligations. The original AI_USE sections retain
 historical task and important-prompt records; this update does not claim a
 complete verbatim transcript inventory or undocumented human verification.
+
+
+## Q1 strengthening design — 25 November 2026
+
+The author asked to distinguish recoverable evidence, new Q1 experiments and
+work that would effectively implement Q2, requiring a reasoned case for material
+scientific value before spending. AI inspected the existing evidence/claim and
+Q2 scope, checked selected primary prior work, verified retention of selected
+source pins and independently calculated illustrative sizing bounds. Two fresh
+in-app proposal challenges addressed the Q1/Q2/novelty boundary and statistics.
+The resulting plan makes the strongest same-information comparison a local gate
+before any paid scaling. It is a proposal, not a new study result or a guarantee
+of competitiveness; no native/provider experiment, manuscript change or human
+outreach occurred. New budgets, data scopes and scientific freezes remain explicit.
