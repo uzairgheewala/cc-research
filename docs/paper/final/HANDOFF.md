@@ -2,6 +2,24 @@
 
 Tickets: DLV-06, DLV-11. 25 November 2026.
 
+## Current operational handoff: remaining Q1 work
+
+Q1_ACTION_PLAN.md and Q1_ACTION_DAG.json turn the strengthening proposal into an
+owned execution order and conditional study decision. Recover/qualify existing
+records, settle the residual comparison, validate the local auditor, then decide
+whether existing evidence suffices, a prospective native audit is needed, a small
+diagnostic panel suffices, or scientific repair must come first. A second native
+study is not mandatory. The earlier ICML_STUDY_GATES.json is its conditional route.
+
+Canonical manuscript/claim/number integration stays with the paper workstream;
+the dedicated study chat owns recovery, validation and any approved study returns.
+Q2's current portable-policy proposal and A/D/E/B efficacy study remain separate.
+No Q2 test assets or runtime policy work are absorbed. Private paste-ready handoff
+and read-only chat/source coordination notes are in the sibling workspace's
+`.tooling/q1-action-handoff-2026-11-25/`. The user will start that chat; no message
+or paid experiment was dispatched. Current numerical/source/build inputs remain
+unchanged. This work order does not adopt N, risk margins, protocols or budgets.
+
 ## Latest planning: strengthening Q1 separately from Q2
 
 ICML_STRENGTHENING_PLAN.md and ICML_STUDY_GATES.json define a proposed recovery,

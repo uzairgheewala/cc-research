@@ -1,0 +1,261 @@
+{
+  "schema": "q1.action-work-order/v1",
+  "date": "2026-11-25",
+  "tickets": [
+    "DLV-06",
+    "DLV-11"
+  ],
+  "baseline_paper_commit": "0919c18b0c3697bdd5860e1b10b7d03845fa4954",
+  "baseline_design_commit": "bb701ba065185e9975c387a52b5f1f1aa5375492",
+  "state": "work-order-prepared-scientific-freezes-unadopted",
+  "authority": {
+    "local_preparation": true,
+    "paid_launch": false,
+    "scientific_protocol_adopted": false,
+    "human_outreach": false,
+    "remote_publication": false,
+    "study_chat_start": "user-controlled"
+  },
+  "decision_values": [
+    "existing_evidence",
+    "prospective_audit",
+    "targeted_diagnostic",
+    "scientific_repair"
+  ],
+  "nodes": [
+    {
+      "id": "BASE",
+      "depends_on": [],
+      "owner": "study-and-paper",
+      "when": "always",
+      "state": "pending"
+    },
+    {
+      "id": "REC",
+      "depends_on": [
+        "BASE"
+      ],
+      "owner": "study",
+      "when": "always",
+      "state": "pending"
+    },
+    {
+      "id": "LIT",
+      "depends_on": [
+        "BASE"
+      ],
+      "owner": "paper",
+      "when": "always",
+      "state": "pending"
+    },
+    {
+      "id": "RES",
+      "depends_on": [
+        "REC",
+        "LIT"
+      ],
+      "owner": "study-with-paper-adjudication",
+      "when": "always",
+      "state": "pending"
+    },
+    {
+      "id": "VDEV",
+      "depends_on": [
+        "RES"
+      ],
+      "owner": "study",
+      "when": "always",
+      "state": "pending"
+    },
+    {
+      "id": "VFREEZE",
+      "depends_on": [
+        "VDEV"
+      ],
+      "owner": "study",
+      "when": "always",
+      "state": "pending",
+      "requires": "Independent reference qualification; human review before use where formal qualification is insufficient"
+    },
+    {
+      "id": "VTEST",
+      "depends_on": [
+        "VFREEZE"
+      ],
+      "owner": "study-independent-test-custodian",
+      "when": "always",
+      "state": "pending"
+    },
+    {
+      "id": "HPACKET",
+      "depends_on": [
+        "REC",
+        "LIT"
+      ],
+      "owner": "paper-with-study",
+      "when": "always",
+      "state": "pending"
+    },
+    {
+      "id": "HREVIEW",
+      "depends_on": [
+        "HPACKET"
+      ],
+      "owner": "human-author-and-scientific-readers",
+      "when": "always",
+      "state": "pending"
+    },
+    {
+      "id": "REPRO",
+      "depends_on": [
+        "REC",
+        "VTEST"
+      ],
+      "owner": "independent-reconstruction-reader",
+      "when": "always",
+      "state": "pending",
+      "scope": "Actual released-record reconstruction; local self-check and human outside review labeled separately"
+    },
+    {
+      "id": "DECIDE",
+      "depends_on": [
+        "REC",
+        "LIT",
+        "RES",
+        "VTEST",
+        "REPRO"
+      ],
+      "owner": "paper-author-with-study",
+      "when": "always",
+      "state": "pending",
+      "output": "decision-memo",
+      "human_status_must_be_visible": true
+    },
+    {
+      "id": "PILOT",
+      "depends_on": [
+        "DECIDE"
+      ],
+      "owner": "study",
+      "when": "new_native_work",
+      "state": "pending",
+      "requires_concrete_paid_approval": true,
+      "requires_independently_qualified_references": true
+    },
+    {
+      "id": "FREEZE",
+      "depends_on": [
+        "PILOT"
+      ],
+      "owner": "study-with-human-scientific-adoption",
+      "when": "new_native_work",
+      "state": "pending",
+      "requires_concrete_paid_approval": true,
+      "requires_human_review_if_reference_assumptions_unclosed": true
+    },
+    {
+      "id": "NATIVE",
+      "depends_on": [
+        "FREEZE"
+      ],
+      "owner": "study",
+      "when": "prospective_audit",
+      "state": "pending",
+      "requires_concrete_paid_approval": true
+    },
+    {
+      "id": "DIAG",
+      "depends_on": [
+        "FREEZE"
+      ],
+      "owner": "study",
+      "when": "targeted_diagnostic_or_prespecified_subset",
+      "state": "pending",
+      "requires_concrete_paid_approval": true,
+      "optional_in_prospective_audit": true
+    },
+    {
+      "id": "REPAIR",
+      "depends_on": [
+        "DECIDE"
+      ],
+      "owner": "owner-of-affected-scientific-component",
+      "when": "scientific_repair",
+      "state": "pending",
+      "release_allowed": false,
+      "reroute": "New versioned decision after explicit repair; exposed tests are development"
+    },
+    {
+      "id": "RETURN",
+      "depends_on": [
+        "DECIDE"
+      ],
+      "owner": "study",
+      "when": "always",
+      "state": "pending",
+      "conditional_required": {
+        "existing_evidence": [],
+        "prospective_audit": [
+          "NATIVE"
+        ],
+        "targeted_diagnostic": [
+          "DIAG"
+        ],
+        "scientific_repair": [
+          "REPAIR"
+        ]
+      },
+      "scientific_repair_return_is_repair_only": true,
+      "conditional_optional_required": {
+        "diagnostic_subset_selected": [
+          "DIAG"
+        ]
+      }
+    },
+    {
+      "id": "INTEGRATE",
+      "depends_on": [
+        "RETURN"
+      ],
+      "owner": "paper",
+      "when": "nonrepair_return",
+      "state": "pending",
+      "requires": "Source-based adjudication, affected-claim and number/source amendment before manuscript edits"
+    },
+    {
+      "id": "RELEASE",
+      "depends_on": [
+        "INTEGRATE",
+        "HREVIEW",
+        "REPRO"
+      ],
+      "owner": "human-author-and-paper",
+      "when": "nonrepair_return",
+      "state": "pending",
+      "requires": "Actual current scientific/readability review, reviewed source/PDF binding and human release decision",
+      "publication_still_requires_authorization": true
+    }
+  ],
+  "conditions": {
+    "always": "Active in all modes",
+    "new_native_work": "Decision is prospective_audit or targeted_diagnostic",
+    "prospective_audit": "Decision is prospective_audit",
+    "targeted_diagnostic_or_prespecified_subset": "Decision is targeted_diagnostic, or a separately prespecified diagnostic subset is selected in prospective_audit",
+    "scientific_repair": "Decision is scientific_repair",
+    "nonrepair_return": "A nonrepair decision has a complete reviewed return; repair-only return cannot activate integration/release"
+  },
+  "preservation": [
+    "No manuscript copy in workbench or study folder",
+    "Original cohort/checkpoint remain version-bound and unchanged absent explicit reviewed amendment",
+    "Study and Q2 test exposure must be separated and recorded",
+    "Q1Cmp.prior/Q1Cmp.shared/Q1Ref are not Q2 A/D/E/B policy arms"
+  ],
+  "remaining_study_freeze_decisions": [
+    "Residual scientific question after REC/LIT/RES",
+    "Supported reference profiles, native host/model variants and approved data",
+    "Source-unit/opportunity definitions, origins and independent holdouts",
+    "Joint error/coverage/consequence criteria, N and uncertainty procedure",
+    "Physical work/cost cap, retries, drift/order/repetitions and stop rules"
+  ],
+  "execution_status": "No follow-up experiment, paid job, outside message or human participation has been completed by creating this work order."
+}
