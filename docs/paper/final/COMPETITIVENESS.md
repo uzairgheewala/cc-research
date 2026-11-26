@@ -9,6 +9,27 @@ connection and audience-complete evidence qualification. Additional polish or
 agreement from related AI reviewers cannot establish either. This is an
 internal author-side judgment, not a committee review or calibrated probability.
 
+## Follow-up evidence update, same date
+
+FOLLOWUP_ADJUDICATION.md records new source recovery and two limited fresh-context
+review sequences. The recorded producer chain for the original missing-input
+case is now stronger, but five native parser gaps and audience-access/qualification
+limits persist. Original null projection fields and numerical results are unchanged.
+
+The repaired adapted comparator and structured research prototype tie in the
+replayed finite development profile. This supports scoped conformance, not extra
+inference advantage, independent holdout accuracy or automatic scientific warrant
+qualification. A fresh reference/availability corner and route/identity boundaries
+remain to resolve before broader local-profile validation claims.
+
+This improves defensibility of the existing bounded account. It does not yet
+establish the substantial originality/significance or external validation needed
+for the intended strong ICML case. The recommendation to avoid a new paid
+native diagnostic concerns preserving current qualified claims; a genuinely
+stronger material claim can still require new evidence. Human scrutiny, independent
+challenge and outside reconstruction remain priorities. The revision2 assessments
+below are historical version-bound judgments, not silently upgraded scores.
+
 ## What the paper now earns
 
 The scientific question is precise: what does designated evidence support at a

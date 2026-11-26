@@ -2,6 +2,31 @@
 
 Tickets: DLV-06, DLV-11. 25 November 2026.
 
+## Current: follow-up evidence adjudicated, initial reviews preserved
+
+Read FOLLOWUP_ADJUDICATION.md and FOLLOWUP_REVIEW.json. Two fresh-context
+scientific/reconstruction readers saved initial derivations before receiving
+author conclusions, then completed separate author-comparison stages. These
+are author-side AI investigations, not human or outside-reader validation.
+
+The source return strengthens recorded input/stop closure; original six ranges
+and all assigned units remain unchanged. Both local methods tie on the replayed
+exposed panel. One new reference/availability corner is confirmed; external
+subject/identity guards and null-route semantics remain specific qualification
+holds. The frozen panel is not a fresh holdout or a public runtime capability.
+
+Existing-evidence completion is supported for retaining the current nine bounded
+claims; no new paid native diagnostic is identified for that scope. This does
+not close all work-order/release gates or establish strong ICML competitiveness.
+Fresh instrument cases, real human scrutiny, audience-ready reconstruction and
+contribution significance remain open. No manuscript, numerical/source binding,
+original corpus, protected store, Q2 policy or reviewed PDF changed here.
+
+Private initial packets, sealed reviewer outputs, comparison replay, source checks,
+root probes and human/study-owner follow-up briefs are in the sibling workspace's
+`.tooling/q1-paper-adjudication-2026-11-25/`. Initial outputs must not be overwritten.
+The original study return is `.tooling/q1-audit-followup-2026-11-25/`.
+
 ## Current operational handoff: remaining Q1 work
 
 Q1_ACTION_PLAN.md and Q1_ACTION_DAG.json turn the strengthening proposal into an
