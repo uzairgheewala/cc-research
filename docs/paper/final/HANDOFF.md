@@ -1,5 +1,19 @@
 # Full-report manuscript handoff
 
+## Current closure investigation — 25 November 2026
+
+Tickets: DLV-06, DLV-11. See Q1_GAP_INVESTIGATION.md and Q1_ACTION_DAG.json v2.
+New local checker4.1, independently constructed challenge and restricted outside/
+human packets are implemented/prepared. Original V4 parser failure and all old
+results are retained. analysis/q1_checker_v4/VALIDATION.json binds actual scope.
+Human scrutiny, disclosure rights, full raw suffix/CI reconstruction and a strong
+comparative contribution remain open. Both manuscript editions and reviewed PDFs
+remain unchanged; no new native/paid study, outreach or publication occurred.
+Private exact locators, archives and study-chat handoff live in the sibling
+workspace campaign q1-closure-investigation-2026-11-25. Do not restart completed
+REC work from the original pending-state DAG or treat prepared packets as review.
+
+
 Tickets: DLV-06, DLV-11. 25 November 2026.
 
 ## Current: follow-up evidence adjudicated, initial reviews preserved

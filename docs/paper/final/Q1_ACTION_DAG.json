@@ -1,5 +1,5 @@
 {
-  "schema": "q1.action-work-order/v1",
+  "schema": "q1.action-work-order/v2",
   "date": "2026-11-25",
   "tickets": [
     "DLV-06",
@@ -7,7 +7,7 @@
   ],
   "baseline_paper_commit": "0919c18b0c3697bdd5860e1b10b7d03845fa4954",
   "baseline_design_commit": "bb701ba065185e9975c387a52b5f1f1aa5375492",
-  "state": "work-order-prepared-scientific-freezes-unadopted",
+  "state": "executed-local-repairs-and-challenge; restricted-packets-prepared; residual-study-decision-open",
   "authority": {
     "local_preparation": true,
     "paid_launch": false,
@@ -28,7 +28,10 @@
       "depends_on": [],
       "owner": "study-and-paper",
       "when": "always",
-      "state": "pending"
+      "state": "local_complete",
+      "must_show": [
+        "Current versions, owned files, original source/build pins and exclusions retained."
+      ]
     },
     {
       "id": "REC",
@@ -37,7 +40,11 @@
       ],
       "owner": "study",
       "when": "always",
-      "state": "pending"
+      "state": "scoped_complete",
+      "must_show": [
+        "Reuse accepted producer-chain, four conditional no-answer accounts, six cohort enclosures and joint C/T/W receipts.",
+        "Five parser captures absent; no claim of recovered native reads. Missing historical MAT stage remains absent."
+      ]
     },
     {
       "id": "LIT",
@@ -46,7 +53,11 @@
       ],
       "owner": "paper",
       "when": "always",
-      "state": "pending"
+      "state": "partial",
+      "must_show": [
+        "Versioned primary-passage overlap against Evidence Binding, ACED, Heuresis and CausalVerify.",
+        "Complete only the chosen residual frontier and executable applicability; negative search is not absence."
+      ]
     },
     {
       "id": "RES",
@@ -56,7 +67,12 @@
       ],
       "owner": "study-with-paper-adjudication",
       "when": "always",
-      "state": "pending"
+      "state": "partial",
+      "must_show": [
+        "Adapted same-information comparator parity retained.",
+        "Produce one original native minimal witness against strongest compatible combination, or explicit no-witness result.",
+        "Account for every supplied scientific qualification and comparable effort; do not handicap prior comparator."
+      ]
     },
     {
       "id": "VDEV",
@@ -65,7 +81,11 @@
       ],
       "owner": "study",
       "when": "always",
-      "state": "pending"
+      "state": "local_complete",
+      "must_show": [
+        "Version4.1 fixes receiving-reference precedence, null route semantics and covariance array grammar; separate pinned-binding wrapper.",
+        "Retain V3/V4 failures and82 explicit route migrations; no original scientific number changed."
+      ]
     },
     {
       "id": "VFREEZE",
@@ -74,8 +94,12 @@
       ],
       "owner": "study",
       "when": "always",
-      "state": "pending",
-      "requires": "Independent reference qualification; human review before use where formal qualification is insufficient"
+      "state": "local_complete",
+      "requires": "Independent reference qualification; human review before use where formal qualification is insufficient",
+      "must_show": [
+        "V4 frozen before independent expected outputs opened. V4.1 versioned after exposed grammar repair.",
+        "Sealed constructor/reference provenance; shared-model/class assumptions explicit."
+      ]
     },
     {
       "id": "VTEST",
@@ -84,7 +108,12 @@
       ],
       "owner": "study-independent-test-custodian",
       "when": "always",
-      "state": "pending"
+      "state": "scoped_complete",
+      "must_show": [
+        "1226 independent constructed packets:1160 valid+66 grammar controls; all4 fields matched per method.",
+        "Three post-freeze shape witnesses exposed one shared parser defect; repaired9 method-probe rejections.",
+        "1221 exposed regression scientific outputs preserved; no native reliability estimate."
+      ]
     },
     {
       "id": "HPACKET",
@@ -94,7 +123,11 @@
       ],
       "owner": "paper-with-study",
       "when": "always",
-      "state": "pending"
+      "state": "prepared",
+      "must_show": [
+        "Actual neutral first-pass archive, actual selected source excerpts, scope/rights matrix, questions and review form.",
+        "Author answers/rebuttals and other verdicts physically separate."
+      ]
     },
     {
       "id": "HREVIEW",
@@ -103,33 +136,44 @@
       ],
       "owner": "human-author-and-scientific-readers",
       "when": "always",
-      "state": "pending"
+      "state": "pending_external",
+      "must_show": [
+        "Actual identity/expertise/conflicts/access, independent initial scientific assessment before author comparison.",
+        "Adjudicate premises/countermodels and disagreement; same-model AI cannot fill human gate."
+      ]
     },
     {
       "id": "REPRO",
       "depends_on": [
-        "REC",
+        "EXPORT",
         "VTEST"
       ],
       "owner": "independent-reconstruction-reader",
       "when": "always",
-      "state": "pending",
-      "scope": "Actual released-record reconstruction; local self-check and human outside review labeled separately"
+      "state": "partial",
+      "scope": "Actual released-record reconstruction; local self-check and human outside review labeled separately",
+      "must_show": [
+        "Detached archive test derives numbers from condition records and inspects selected actual complete/no-answer material.",
+        "Record scope separately for local detached AI, actual outside access and human reconstruction.",
+        "Every indispensable headline inference needs source access or explicit narrowed statement."
+      ]
     },
     {
       "id": "DECIDE",
       "depends_on": [
-        "REC",
-        "LIT",
-        "RES",
-        "VTEST",
+        "GAPMAP",
         "REPRO"
       ],
       "owner": "paper-author-with-study",
       "when": "always",
       "state": "pending",
       "output": "decision-memo",
-      "human_status_must_be_visible": true
+      "human_status_must_be_visible": true,
+      "must_show": [
+        "Claim-by-claim intended maximum statement and surviving rival explanations after free investigations.",
+        "Choose existing_evidence, targeted_diagnostic, prospective_audit or scientific_repair with an exact deciding observation.",
+        "Report human/rights gaps explicitly. More experiments cannot substitute for invalid references or absent novelty."
+      ]
     },
     {
       "id": "PILOT",
@@ -138,9 +182,13 @@
       ],
       "owner": "study",
       "when": "new_native_work",
-      "state": "pending",
+      "state": "conditional_unapproved",
       "requires_concrete_paid_approval": true,
-      "requires_independently_qualified_references": true
+      "requires_independently_qualified_references": true,
+      "must_show": [
+        "Only after positive material-gap decision and concrete approved cost/data/physical-work cap.",
+        "Test capture/reference/interface feasibility; favorable effects are not pilot success criterion."
+      ]
     },
     {
       "id": "FREEZE",
@@ -149,9 +197,13 @@
       ],
       "owner": "study-with-human-scientific-adoption",
       "when": "new_native_work",
-      "state": "pending",
+      "state": "conditional_unapproved",
       "requires_concrete_paid_approval": true,
-      "requires_human_review_if_reference_assumptions_unclosed": true
+      "requires_human_review_if_reference_assumptions_unclosed": true,
+      "must_show": [
+        "Qualified independent units, reference profiles and fair comparable inputs.",
+        "Endpoints/uncertainty, holdouts, native variants/order/repeats/drift, retries/unknown-charge/stop rules and approved cap frozen before output."
+      ]
     },
     {
       "id": "NATIVE",
@@ -160,8 +212,12 @@
       ],
       "owner": "study",
       "when": "prospective_audit",
-      "state": "pending",
-      "requires_concrete_paid_approval": true
+      "state": "conditional_unapproved",
+      "requires_concrete_paid_approval": true,
+      "must_show": [
+        "Fresh untuned native audit only for approved applicability/reliability question.",
+        "All assigned opportunities, qualified/unqualified references, misses/false allegations/useful coverage and adverse outcomes retained."
+      ]
     },
     {
       "id": "DIAG",
@@ -170,9 +226,13 @@
       ],
       "owner": "study",
       "when": "targeted_diagnostic_or_prespecified_subset",
-      "state": "pending",
+      "state": "conditional_unapproved",
       "requires_concrete_paid_approval": true,
-      "optional_in_prospective_audit": true
+      "optional_in_prospective_audit": true,
+      "must_show": [
+        "Smallest justified paired boundary consequence contrast with sound/independent-support/masking controls.",
+        "Preserve null/contrary/missing outcomes; no policy/admission/final-view efficacy build."
+      ]
     },
     {
       "id": "REPAIR",
@@ -181,9 +241,13 @@
       ],
       "owner": "owner-of-affected-scientific-component",
       "when": "scientific_repair",
-      "state": "pending",
+      "state": "conditional",
       "release_allowed": false,
-      "reroute": "New versioned decision after explicit repair; exposed tests are development"
+      "reroute": "New versioned decision after explicit repair; exposed tests are development",
+      "must_show": [
+        "Repair or narrow invalid scientific construct/reference, unfair comparator or failed instrument.",
+        "New version and new decision; repair-only return cannot claim release."
+      ]
     },
     {
       "id": "RETURN",
@@ -210,7 +274,11 @@
         "diagnostic_subset_selected": [
           "DIAG"
         ]
-      }
+      },
+      "must_show": [
+        "Immutable source/code/reference/protocol and result manifests, full failures/cost/access/scientific-limit record.",
+        "Affected-claim maximum statements and source-to-export map; no second manuscript or gold leak."
+      ]
     },
     {
       "id": "INTEGRATE",
@@ -220,20 +288,114 @@
       "owner": "paper",
       "when": "nonrepair_return",
       "state": "pending",
-      "requires": "Source-based adjudication, affected-claim and number/source amendment before manuscript edits"
+      "requires": "Source-based adjudication, affected-claim and number/source amendment before manuscript edits",
+      "must_show": [
+        "Paper owner adjudicates return; final-only claim/number/source amendments before prose.",
+        "Preserve frozen checkpoint and original six bounds; do not pool local/native/historical/Q2 evidence."
+      ]
     },
     {
       "id": "RELEASE",
       "depends_on": [
-        "INTEGRATE",
+        "BUILD",
         "HREVIEW",
-        "REPRO"
+        "REPRO",
+        "EXPORT"
       ],
       "owner": "human-author-and-paper",
       "when": "nonrepair_return",
       "state": "pending",
       "requires": "Actual current scientific/readability review, reviewed source/PDF binding and human release decision",
-      "publication_still_requires_authorization": true
+      "publication_still_requires_authorization": true,
+      "must_show": [
+        "Fresh affected scientific and readability assessments, complete page inspection and matching source/PDF manifests.",
+        "Actual human scientific approval and rights/audience/anonymity/policy checks. Local readiness is not publication/submission."
+      ],
+      "rights_clearance_required": true
+    },
+    {
+      "id": "EXPORT",
+      "depends_on": [
+        "REC"
+      ],
+      "owner": "paper-with-study-custodian",
+      "when": "always",
+      "state": "prepared_restricted",
+      "must_show": [
+        "Actual portable ZIPs, standardlib commands, member digests and32 source/field transformation joins.",
+        "Rights and disclosure reviewed before external sharing. Restricted local packet is not a cleared public artifact."
+      ]
+    },
+    {
+      "id": "RAW",
+      "depends_on": [
+        "REC"
+      ],
+      "owner": "study",
+      "when": "always",
+      "state": "pending",
+      "must_show": [
+        "Reparse all32 assigned suffix branch artifacts against16 frozen assignments; retain missing/unavailable branches.",
+        "Replay exact saved-CI procedure/vector from retained inputs and actual historical environment or state explicit irreproducibility.",
+        "Graph route, prospective continuation, replay and historical MAT unknown remain distinct."
+      ]
+    },
+    {
+      "id": "SCOPE",
+      "depends_on": [
+        "RES",
+        "RAW"
+      ],
+      "owner": "study-with-paper",
+      "when": "always",
+      "state": "pending",
+      "must_show": [
+        "Executable native question/subject/variable-map/selected-field/receipt/reference crosswalk on actual records.",
+        "List implemented tested external profiles and excluded/unsupported meanings. No finite-three-variable transfer to five-variable CSVs.",
+        "A surviving contract or consequential empirical insight, or explicit failure to establish one."
+      ]
+    },
+    {
+      "id": "GAPMAP",
+      "depends_on": [
+        "LIT",
+        "SCOPE",
+        "VTEST"
+      ],
+      "owner": "study-with-paper",
+      "when": "always",
+      "state": "pending",
+      "must_show": [
+        "Recoverable vs irrecoverable vs rights-restricted vs new-observation gaps for each maximum claim.",
+        "Remove each component and identify lost inference; compare strongest prior combination at equal premises.",
+        "Cost-free deciding analysis exhausted before native study design; Q2 questions routed separately."
+      ]
+    },
+    {
+      "id": "DRAFT_REVIEW",
+      "depends_on": [
+        "INTEGRATE"
+      ],
+      "owner": "fresh-reviewers-with-paper",
+      "when": "nonrepair_return",
+      "state": "pending",
+      "must_show": [
+        "Anchored findings by correctness,statistics,design,novelty,software,significance,exposition.",
+        "Actual investigations/depth/access, no-finding, resolved or justified blocking dispositions; human distinction visible."
+      ]
+    },
+    {
+      "id": "BUILD",
+      "depends_on": [
+        "DRAFT_REVIEW"
+      ],
+      "owner": "paper",
+      "when": "nonrepair_return",
+      "state": "pending",
+      "must_show": [
+        "Both edition sources/macros/references and appendix match current evidence.",
+        "Scratch builds, all-page inspection, reproducible sourceZIPs and release manifest; preserve last good PDFs."
+      ]
     }
   ],
   "conditions": {
@@ -257,5 +419,26 @@
     "Joint error/coverage/consequence criteria, N and uncertainty procedure",
     "Physical work/cost cap, retries, drift/order/repetitions and stop rules"
   ],
-  "execution_status": "No follow-up experiment, paid job, outside message or human participation has been completed by creating this work order."
+  "execution_status": "No follow-up experiment, paid job, outside message or human participation has been completed by creating this work order.",
+  "supersedes": "q1.action-work-order/v1 at 711f295",
+  "baseline_adjudication_commit": "fddbb9b2702329f3e83cf57d35da11709bd35f66",
+  "execution_semantics": "States are scoped receipts, not automatic completions. Structural planner validates dependencies only; humans adjudicate scientific must-show evidence. Actual completed set is explicit and cannot be inferred from a prepared packet.",
+  "study_selection_tests": [
+    {
+      "condition": "Existing qualified records plus scoped validation establish surviving empirical/protocol contribution; no unseen-host/population claim",
+      "route": "existing_evidence"
+    },
+    {
+      "condition": "Material boundary consequence distinguishes live explanations and existing raw suffix/CI cannot supply it",
+      "route": "targeted_diagnostic"
+    },
+    {
+      "condition": "Desired claim requires new mechanisms or untuned native opportunities and independently qualified references are feasible",
+      "route": "prospective_audit"
+    },
+    {
+      "condition": "Reference invalid, comparator unfair, central instrument fails, or no material residual survives",
+      "route": "scientific_repair"
+    }
+  ]
 }

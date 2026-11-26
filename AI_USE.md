@@ -198,3 +198,25 @@ The resulting plan makes the strongest same-information comparison a local gate
 before any paid scaling. It is a proposal, not a new study result or a guarantee
 of competitiveness; no native/provider experiment, manuscript change or human
 outreach occurred. New budgets, data scopes and scientific freezes remain explicit.
+
+## Q1 checker and audience preparation — 25 November 2026
+
+The author asked to “proceed autonomously with the checker fixes and fresh
+independent tests, prepare the outside reproduction and human review packets”.
+AI implemented new-version receiving, route and source-pin contracts, preserved
+older failures and tested exact mathematical controls. A fresh-context constructor
+received only a scientific/input specification before generating a sealed
+challenge; later code inspection found a shared malformed-covariance parser
+failure, which was repaired and retained as exposed regression. A separate
+primary-source investigation assessed the surviving contribution. Packet
+preparation and a fresh detached reconstruction reader were separate roles;
+neutral human first-pass evidence and author comparison material are separated.
+
+Testing includes full output/rejection comparison, affected unit tests, structural
+DAG branch tests, detached standard-library execution and repository staged-tree
+gates. Counts, actual defects and limits are in analysis/q1_checker_v4/VALIDATION.json
+and docs/paper/final/Q1_GAP_INVESTIGATION.md. The contexts share a model and tools;
+preparation is not completed human review or independent-laboratory validation.
+No new native/provider study, paid dispatch, outreach or public release occurred.
+Original cohort/checkpoint numbers and manuscript builds were preserved. Human
+scientific judgment, rights/access and any material study budget remain explicit.

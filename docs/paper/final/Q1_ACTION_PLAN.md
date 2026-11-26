@@ -1,5 +1,16 @@
 # Remaining Q1 work: execution order and study handoff
 
+## Executed update and revised order
+
+Tickets: DLV-06, DLV-11. The current source of truth is Q1_ACTION_DAG.json v2
+and Q1_GAP_INVESTIGATION.md. The earlier order below is retained as rationale,
+not an instruction to repeat completed recovery. Local checker repair/challenge
+and actual restricted review packets now exist. Remaining parallel work is
+focused closest-work/native witness, raw suffix/CI reconstruction, rights/access
+and actual human premise review; join at SCOPE/GAPMAP/DECIDE. Any native study
+remains conditional on a material question and concrete approved cap.
+
+
 Tickets: DLV-06, DLV-11. 25 November 2026.
 Paper/evidence baseline: 0919c18b0c3697bdd5860e1b10b7d03845fa4954.
 Strengthening-design baseline: bb701ba065185e9975c387a52b5f1f1aa5375492.

@@ -1,5 +1,11 @@
 # Follow-up adjudication: stronger evidence, unchanged bounded results
 
+Current repair/execution update: Q1_GAP_INVESTIGATION.md and
+analysis/q1_checker_v4/VALIDATION.json supersede the local repair holds below
+at their stated scope. Earlier findings and evidence dispositions are preserved.
+No original manuscript/numerical claim has been amended.
+
+
 Tickets: DLV-06, DLV-11. 25 November 2026.
 Paper baseline: 0919c18. Work-order baseline: 711f295.
 Private return: q1-audit-followup-2026-11-25, original V1/V2 manifests.

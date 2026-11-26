@@ -1,5 +1,20 @@
 # ICML2027 competitiveness: evidence-based author assessment
 
+## Latest evidence update — 25 November 2026
+
+Tickets: DLV-06, DLV-11. Q1_GAP_INVESTIGATION.md records executed local checker
+repairs, independent construction and prepared actual-record review packets.
+Within the declared small mathematical class, all initial outputs matched; later
+inspection found and repaired a shared covariance grammar defect. Preserved
+failures and finite-profile scope matter more than the passing count. Selected
+actual-record detached reconstruction strengthens portability but does not close
+all native qualifications, outside-human access or rights. The strongest case
+remains a protocol/empirical contribution; same-information comparator parity
+does not establish a new superior inference method. Strong Q1-only ICML
+competitiveness remains unestablished pending the residual investigation and
+human scientific assessment. No acceptance forecast or manuscript grade changed.
+
+
 Tickets: DLV-06, DLV-11. 25 November2026. Revision2.
 
 The revised paper is more defensible and easier to assess. I would **not yet
