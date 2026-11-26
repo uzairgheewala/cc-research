@@ -1,5 +1,21 @@
 # Full-report manuscript handoff
 
+## Current: fresh prompt diagnostic reviewed — 26 November 2026
+
+Tickets: DLV-06, DLV-11. Read PROMPT_DIAGNOSTIC_REVIEW.md and its JSON bindings.
+The closed study adds96 fresh responses/48 completed chains on one exposed source,
+with mixed outcomes and preserved failures. Two fresh-context AI initial/compare
+stages substantiate scoped science and raw reconstruction; one single-chain
+assessment exposure in reconstruction remains explicit. This is not human review.
+The new result closes the earlier changed-prompt-response gap. Original pilot/PC
+cutoffs and historical missingness stay intact; no observed end-to-end repair.
+D/T-only excludes stronger ordering/graph premises and is not workflow warrant.
+Canonical manuscripts/claim/number/source registries and PDFs remain unchanged.
+Current independent-review readiness and comparative significance are assessed
+at the top of COMPETITIVENESS.md. Private packet/reviews/locators are in sibling
+.tooling/q1-prompt-paper-review-2026-11-26. No new calls/fits/outreach/push/Q2 work.
+
+
 ## Current closure investigation — 25 November 2026
 
 Tickets: DLV-06, DLV-11. See Q1_GAP_INVESTIGATION.md and Q1_ACTION_DAG.json v2.

@@ -220,3 +220,18 @@ preparation is not completed human review or independent-laboratory validation.
 No new native/provider study, paid dispatch, outreach or public release occurred.
 Original cohort/checkpoint numbers and manuscript builds were preserved. Human
 scientific judgment, rights/access and any material study budget remain explicit.
+
+## Corrected-prompt review integration — 26 November 2026
+
+Important author instruction: "integrate the supported findings into the Q1
+review with exact source bindings, retaining adverse outcomes and earlier
+failures/missingness." AI inspected the closed diagnostic and related records,
+prepared a neutral all-chain packet and separate scientific/reconstruction
+initial and author-comparison stages. It checked source pins and selectors,
+clarified D/T versus stronger graph/order premises, preserved mixed and malformed
+format outcomes, and assessed the remaining combined-contribution argument.
+The reconstruction context accidentally saw one raw chain's author assessment
+after deriving counts; that access deviation is preserved. Same-model contexts
+and conditional references remain limits; no human validation is asserted.
+No new paid/provider/Native execution or Q2 policy work occurred in the paper
+review. Manuscript/number/source registries and prior builds were unchanged.

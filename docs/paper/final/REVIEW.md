@@ -1,5 +1,23 @@
 # Review history and current dispositions
 
+## New diagnostic review, separate from a revised manuscript
+
+Tickets: DLV-06, DLV-11.26 November2026. PROMPT_DIAGNOSTIC_REVIEW.md/JSON binds
+fresh scientific and reconstruction initial/comparison stages, exact findings
+and limitations. These two same-model AI contexts are not human review or four
+reviewers. The reconstruction context exposed one chain's author assessment
+after deriving counts; its initial is not fully author-blind. Initial seals,
+comparison stages, all failures and access records are retained.
+
+Accept descriptive mixed responses, strict-format exception and reported-
+uncertainty/binary conversion at the declared scope. Require explicit D/T-only
+premises; ordering, true skeleton/CPDAG and whole-workflow support are distinct.
+The new prompt result supersedes only the old absence of changed-prompt replies.
+Separate PC arms and prompt chains cannot certify an unobserved repair chain.
+Fresh full-manuscript review must follow actual source/number/prose integration.
+External human domain/reference/statistical and reconstruction tasks remain open.
+
+
 Tickets: DLV-06, DLV-11. Revision2, 25 November2026.
 
 ## Current round

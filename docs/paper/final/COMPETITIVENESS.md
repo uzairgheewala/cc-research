@@ -1,5 +1,106 @@
 # ICML2027 competitiveness: evidence-based author assessment
 
+## Current assessment after fresh component observations — 26 November 2026
+
+Tickets: DLV-06, DLV-11. PROMPT_DIAGNOSTIC_REVIEW.md/JSON records the actual
+adjudication, sources, adverse cases, review access and limits. Earlier
+assessments below remain historical, not silently regraded acceptance scores.
+
+Q1 now has a substantially better evidenced evaluation argument. It has fresh
+changed-prompt responses as well as source reconstruction and a separate observed
+PC intervention. This closes a real behavioral-evidence gap. It does not settle
+the originality/significance of the combined contribution or make the old draft
+current. The strongest Q1-only ICML case remains plausible and unestablished.
+
+| Original ambition | Current evidence | Remaining obligation |
+|---|---|---|
+| Reusable independent framework | Standalone Crucis lifecycle machinery plus scoped executable research procedures for source/subject selection, answer meaning, reference/support, route and structure checks. | Demonstrate supported interfaces/profiles and scientific value; research-consumer procedures are not automatically registered core procedures or universal support. |
+| Validate the auditor itself | Independent-context case construction, retained instrument defects/repairs, sound/ambiguous/adverse controls, exact source reconstruction and fair same-information comparison. | Qualify actual reference/application assumptions, retain shared-helper/model dependence, and obtain real expert scrutiny. No universal error rate or unique inference advantage. |
+| Convincing multi-system empirical argument | Original fixed-cohort comparisons, heterogeneous retained audits, consequential changed/unchanged continuations, plus the new one-context component diagnostics. | Keep products, populations and experiment identities separate; show what the connected findings teach beyond familiar tracing/support principles. Broad untuned-system or population reliability is unestablished. |
+
+### Strongest supported findings
+
+1. Useful designated evidence and unsupported commitments can coexist. Original
+   positive resolution contrasts remain record-relative; changes in warrant can
+   improve that endpoint without changing an answer. No net utility, isolated
+   uptake or architecture ranking follows.
+2. A representation boundary can alter the scientific question presented to a
+   model: exact source replay finds undirected adjacencies rendered as opposing
+   cause sentences and a cached first-pair hypothesis in later questions.
+   Fresh corrected-prompt responses now exist, including adverse changes. This
+   establishes observations at the response boundary, not a stable repair effect.
+3. Reported uncertainty can become a definite represented negative: one exact
+   explanation-to-binary chain contains unresolved direction followed by No.
+   Reference-correct negatives also need their evidence premises examined.
+4. Constraint bundles have observed downstream consequences in a separate fixed-
+   input PC experiment. Restored adjacency can be reversed or unoriented, and
+   other releases introduce false adjacencies. Structural compliance and local
+   edge recovery are inadequate definitions of successful repair.
+5. Missing output, abstention, uncertain evidence and causal absence require
+   distinct contracts. New operational failures remain assigned and missing;
+   successful arithmetic or closed processes do not prove scientific support.
+
+The first four observations form a useful connected audit account: evidence
+meaning, response interpretation and program consequences can diverge. The
+prompt and PC interventions were not executed as one end-to-end repair chain.
+The original historical mechanisms remain separately scoped. None of this
+establishes historical private reasoning, human savings or a new superior
+inference algorithm. Same-information comparator parity remains counterevidence
+to the latter; it need not invalidate a useful empirical/protocol contribution.
+
+### What is needed for a current independent-review draft
+
+- Adjudicated final-only source/number amendments and manuscript synthesis in
+  both editions. Put the mixed prompt table and complete PC arm account in an
+  accessible appendix; show observed and unobserved joins explicitly in a figure.
+  Preserve original results, all missingness and earlier cutoffs.
+- One version-bound current packet: manuscript, indispensable methods/premises,
+  exact records/calculations and scoped reconstruction commands. The November25
+  packet does not automatically contain this new source and96 responses.
+- Recipient-specific source/response/code rights and usable outside access,
+  plus actual human domain/statistical and reconstruction assessment. Source
+  possession, AI review and a prepared archive do not complete these steps.
+- Fresh draft-bound review of correctness, statistics/design, closest work,
+  significance, reproducibility and readability, followed by adjudication and
+  inspected matching builds. New component review is not review of an unbuilt
+  amended paper. The existing reviewed PDFs remain the earlier version.
+
+### What would make the ICML case strong
+
+The paper must show that the reusable qualification protocol and connected
+empirical findings materially advance evaluation of external discovery systems.
+Truth/support separation is already present in Evidence Binding; evidence and
+trajectory/repair analysis in ACED; discovery traces and instrument checks in
+Heuresis; layered upstream/downstream verification in CausalVerify. These exact
+primary versions were checked again on26 November2026 at relevant passages:
+[Evidence Binding v1](https://arxiv.org/html/2610.09581v1),
+[ACED v2](https://arxiv.org/html/2610.14381v2),
+[Heuresis v1](https://arxiv.org/html/2610.22846v1),
+[CausalVerify v2](https://arxiv.org/html/2609.07944v2).
+This is a scoped overlap assessment, not an exhaustive priority determination.
+
+The strongest rival explanation remains careful integration and selected cases
+of known principles. Resolve it with a precise contract/empirical comparison and
+clear scientific consequences, not inflated language or an artificially weaker
+comparator. Judge the combined argument: what indispensable inference is lost
+when each component is removed, and why should another researcher use it?
+
+ICML2027 explicitly includes audits, evaluation tools and substantive evaluation
+insights under its [Datasets, Evaluations and Benchmarks guidance](https://icml.cc/Conferences/2027/ContributionTypes).
+A new learning algorithm or general repair claim is unnecessary. Its
+[review instructions](https://icml.cc/Conferences/2027/ReviewerInstructions)
+assess soundness, presentation, significance and originality separately. Correct
+counts and careful qualification strengthen soundness; they do not settle the
+last two dimensions. Official pages accessed26 November2026.
+
+Close this bounded diagnostic. Prioritize synthesis, a current evidence packet,
+actual expert scrutiny and the closest-work/significance test. Additional paid
+work needs an indispensable stronger claim with a specific missing observation.
+Broad transfer requires new independent contexts/interfaces; final-graph repair
+requires an actual qualified continuation. Neither is an automatic requirement
+for a bounded Q1 audit contribution. Q2 policy efficacy stays with its owners.
+
+
 ## Latest evidence update — 25 November 2026
 
 Tickets: DLV-06, DLV-11. Q1_GAP_INVESTIGATION.md records executed local checker

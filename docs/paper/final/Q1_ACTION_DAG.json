@@ -226,13 +226,14 @@
       ],
       "owner": "study",
       "when": "targeted_diagnostic_or_prespecified_subset",
-      "state": "conditional_unapproved",
+      "state": "executed_scoped_components; no further launch approved",
       "requires_concrete_paid_approval": true,
       "optional_in_prospective_audit": true,
       "must_show": [
         "Smallest justified paired boundary consequence contrast with sound/independent-support/masking controls.",
         "Preserve null/contrary/missing outcomes; no policy/admission/final-view efficacy build."
-      ]
+      ],
+      "executed_scope_record": "PROMPT_DIAGNOSTIC_REVIEW.json"
     },
     {
       "id": "REPAIR",
@@ -440,5 +441,10 @@
       "condition": "Reference invalid, comparator unfair, central instrument fails, or no material residual survives",
       "route": "scientific_repair"
     }
-  ]
+  ],
+  "later_review_supplement": {
+    "date": "2026-11-26",
+    "record": "PROMPT_DIAGNOSTIC_REVIEW.json",
+    "scope": "Approved one-context prompt diagnostic closed; separate PC intervention and original pilot remain at their own cutoffs. No whole-workorder/release completion."
+  }
 }
