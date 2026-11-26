@@ -1,0 +1,66 @@
+{
+  "schema": "q1.final.historical_endpoints/v1",
+  "tickets": [
+    "DLV-06",
+    "DLV-11"
+  ],
+  "source_rule": {
+    "repository_path": "analysis/s2_analysis.py",
+    "sha256": "d15c1869bc8452b2548d7c8bb209a2d2ec098672ee661baacf58fcc00c4c5acf",
+    "pin_manifest": "manifests/evidence/bnd08_prereg_2026-10-11.sha256",
+    "qualification": "matches preserved pre-run file pin; public timing not established"
+  },
+  "source_replay_sha256": "b05b4c3e1556d0dffc9f1dae5e8155e75ea82c2eded3fca582b41b527da99d0b",
+  "implementation_commit": "2db1021c98c7aeeb234cee9b53d32b4f1c3b3879",
+  "endpoints": {
+    "pre_cycle_all": {
+      "stage": "S2",
+      "labels_only": 86,
+      "data_only": 23,
+      "neither": 77,
+      "both": 0,
+      "n": 109,
+      "share_following_labels": 0.7889908256880734,
+      "units": 109,
+      "q95_data_only": 63,
+      "swapped_runs": 10
+    },
+    "pre_cycle_completed": {
+      "stage": "S2",
+      "labels_only": 81,
+      "data_only": 20,
+      "neither": 74,
+      "both": 0,
+      "n": 101,
+      "share_following_labels": 0.801980198019802,
+      "units": 101,
+      "q95_data_only": 59,
+      "swapped_runs": 9
+    },
+    "final_completed": {
+      "stage": "S2",
+      "labels_only": 81,
+      "data_only": 20,
+      "neither": 74,
+      "both": 0,
+      "n": 101,
+      "share_following_labels": 0.801980198019802,
+      "units": 101,
+      "q95_data_only": 59,
+      "swapped_runs": 9
+    }
+  },
+  "parameters": {
+    "pre_labels": 86,
+    "pre_data": 23,
+    "pre_n": 109,
+    "pre_q95": 63,
+    "completed_q95": 59,
+    "minimum_n": 30,
+    "supported_share": "0.8",
+    "refuted_share": "0.5",
+    "null_probability": "0.5",
+    "percentile_percent": "95"
+  },
+  "scope": "Historical diagnostic endpoint reconstruction; not a new protocol or inferential independence claim."
+}

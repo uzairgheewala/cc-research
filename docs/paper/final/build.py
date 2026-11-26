@@ -12,6 +12,14 @@ import tempfile
 import zipfile
 
 HERE=Path(__file__).resolve().parent
+PROJECTIONS={'numbers.json','sources.json','cohort.json','coverage.json',
+    'claims.json','suffixes.json','figure-data.json','methods.json',
+    'historical-bridge.json','historical-lock-snapshot.json','historical-endpoints.json',
+    'templates.json','literature.json'}
+TEX_INPUTS={'report.tex','icml.tex','macros.tex','abstract.tex','manuscript.tex',
+    'appendices.tex','method-appendix.tex','historical-appendix.tex','coverage-table.tex',
+    'disclosures.tex','numbers.tex','bounds.tex'}
+BUILD_INPUTS=PROJECTIONS|TEX_INPUTS|{'references.bib','check.py','build.py','README.md','VENUE.md'}
 
 def digest(path):
     return sha256(Path(path).read_bytes()).hexdigest()
@@ -38,14 +46,18 @@ def main():
     editions=('report','icml') if a.edition=='both' else (a.edition,)
     receipt={'schema':'q1.final.build/v1','utc':datetime.now(timezone.utc).isoformat(),
         'state':'compiled-unreviewed','scientific_release':False,'submitted':False,'published':False,
-        'independent_manuscript_review':'pending','visual_review':'pending','editions':{},
+        'independent_manuscript_review':'not certified by compiler','visual_review':'pending','editions':{},
         'checks':json.loads(checks),'source_inputs':{}}
+    requested=BUILD_INPUTS-{name+'.tex'for name in ('report','icml')if name not in editions}
+    frozen={name:(HERE/name).read_bytes()for name in sorted(requested)}
+    for name in ('check.py','admission.py'):
+        source=HERE/'preparation'/name
+        if source.exists():frozen['preparation/'+name]=source.read_bytes()
+    receipt['source_inputs']={name:sha256(raw).hexdigest() for name,raw in frozen.items()}
     for edition in editions:
         work=root/edition;work.mkdir()
-        inputs=[p for p in HERE.iterdir() if p.suffix in ('.tex','.bib','.json','.py','.md') and p.is_file()]
-        for source in inputs:
-            shutil.copy2(source,work/source.name)
-            receipt['source_inputs'][source.name]=digest(source)
+        for name,raw in frozen.items():
+            target=work/name;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(raw)
         if edition=='report':
             for name,expected in template['course']['files'].items():
                 source=HERE/name if (HERE/name).exists() else HERE.parent/'q1'/name
@@ -88,10 +100,11 @@ def main():
             require(m is not None,'Missing main-body page boundary')
             main_page=int(m.group(1));require(main_page<=8,'ICML main body exceeds eight pages')
         pdf=work/(edition+'.pdf')
+        (work/'.latexmkrc').write_text('$pdf_mode = '+('5' if edition=='report'else '1')+';\n',encoding='utf8')
         bundle=work/(edition+'-sources.zip')
         with zipfile.ZipFile(bundle,'w',zipfile.ZIP_DEFLATED) as z:
             for source in sorted(work.rglob('*')):
-                allowed=(source.suffix in ('.tex','.bib','.sty','.bst','.json') or source.name in ('check.py','build.py','README.md','VENUE.md'))
+                allowed=(source.suffix in ('.sty','.bst') or source.name in BUILD_INPUTS or source.name in ('.latexmkrc','admission.py'))
                 if source.is_file() and allowed:
                     if source.name in ('report.tex','icml.tex') and source.name!=edition+'.tex':continue
                     z.write(source,source.relative_to(work))
@@ -99,6 +112,7 @@ def main():
             'main_last_page':main_page,'source_zip_sha256':digest(bundle),'engine':Path(binary).name,
             'layout_warnings':re.findall(r'(?:Overfull|Underfull) [^\n]+',log)}
         shutil.copy2(pdf,root/(edition+'.pdf'));shutil.copy2(bundle,root/(edition+'-sources.zip'))
+    require(all((HERE/name).read_bytes()==raw for name,raw in frozen.items()),'Source changed during build; outputs are not current')
     (root/'build-receipt.json').write_text(json.dumps(receipt,indent=2)+'\n',encoding='utf8')
     print(json.dumps({'build_directory':str(root),'editions':receipt['editions'],'state':receipt['state']},indent=2))
 

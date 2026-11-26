@@ -1,6 +1,75 @@
-# Review state of the first full-report draft
+# Review history and current dispositions
 
-Tickets: DLV-06, DLV-11. 25 November 2026.
+Tickets: DLV-06, DLV-11. Revision2, 25 November2026.
+
+## Current round
+
+Seven fresh-context author-side AI investigations covered causal/statistical
+validity, software/experimental reconstruction, closest work/synthesis, main
+reading, appendix reading, a reserved challenge, and a separately budgeted resolution-interpretation challenge. Two earlier source-prep
+agents were authors and do not count as fresh reviewers. Initial packets omitted
+author defenses, other verdicts and a desired outcome. Raw packets/reviews stay
+private. Every review binds its actual draft and access; shared model/tool/corpus
+correlation and unavailable backend snapshots prevent claims of independent
+human corroboration. This is not an ICML committee review or acceptance forecast.
+
+| Findings | Adjudication and current scope |
+|---|---|
+| CAUSAL-F1 / SW-01 / SYN-01: broken manuscript-check dependency | Valid **packet** defect: the earlier packet omitted cohort.json and overloaded two checker filenames. Canonical manuscript check already passed. A new separated layout now runs both commands unmodified; the reserved fresh challenge reproduced both. Earlier failure and reviews remain intact. |
+| SW-02: malformed string target accepted by reconstruction | Valid reconstruction grammar defect. Require a list target; keep original study function unchanged. Root controls and the fresh challenge's 1,536 differential cases agree with the supplied original fragment. This is not a Native guard failure. |
+| SW-03: claims metadata says saved CI vectors differ | Valid. The disclosed complete Copilot vectors match. Corrected claim limits, prose and figure note; raw vectors, graph outcomes and original enclosures unchanged. |
+| SYN-02: stale ACED comparison | Valid. Read current v2, updated version/metadata and credited repair trajectories and evidence-ledger controls. No fixed-PGM-only distinction or global priority claim remains. |
+| SYN-03: combined inference dispersed | Valid exposition issue. Joined the original C0 truth/support/edit/final relation, separate fresh continuation and limiting MAT C2 result in one same-target argument. This improves assessability; it does not itself establish high significance. |
+| SYN-04: scientific premise closure incomplete | Accepted evidence-access limit and **open release hold**. Original generator, receiving/support qualification and audience closure are not established by a projection check. Claims remain record-relative and qualified. Eight absent input digests concern C0m01 records; they are not eight distinct missing datasets. |
+| MR-01–06: contrast labels, controls, units, jargon, branch semantics, repetition | Amended abstract/axis/caption, concrete interface map and unit hierarchy; shared the direct/path example; labeled pass/hold outcomes; shortened repeated contribution summaries. Preserved every material qualification and exact original enclosure. Fresh challenge assessed the amended framing; root inspected final builds. |
+| AR-01: reconstruction routing | Clarified repository and separately supplied capsule paths, with distinct commands and scopes. The source ZIP does not claim to ship the original native archive. |
+| AR-02: historical endpoint classification not inspectable | Added original point rule and selected endpoint table, new final-only source bindings and exact-quantile checks. Original rule source matches its preserved pin. Fresh challenge reconstructed the classifications; this is not a new rule or confirmatory endpoint adoption. |
+| CH-01: stale nested README says no PDF | Valid. New capsule version scopes that sentence to the original standalone capsule and points enclosing readers to their manifest. No scientific bytes changed. |
+
+The reserved challenge passed both commands, admission comparisons, historical
+point-rule classification and graph accounts, reporting scoped readiness3.
+Its independent pruning attempt initially omitted the upper-triangle nonzero
+condition; the reviewer retained that as an incomplete investigation rather
+than alleging a manuscript defect. Passing the supplied replay is not a second
+independent native CI calculation. Root code/source and visual checks remain
+separately labeled.
+
+The extra focused review addressed a later root-identified inference question:
+changing W_E can raise R with unchanged C. It confirmed validity of the scoped
+contrast and recommended qualifying benefit/useful language. The shared text,
+figure labels and assessment now distinguish record-qualified resolution from
+behavioral uptake or graph improvement. This leaves the original measure and
+values intact. The extra turn, eight-leaf/eight-wrapper ceiling and rationale
+were declared before dispatch; it is separate from the older generic DAG cap.
+
+## Ratings and their ceiling
+
+`REVIEW_RESULTS.json` preserves the actual pre-amendment section judgments and
+review-specific ratings. The scientific readers rated scoped causal/statistical
+support3, design3, software/provenance2 before repairs, originality3 and
+significance/combined argument2. The main reader identified several sections
+needing work; the appendix reader judged its scoped walkthrough3. The reserved
+challenge judged only its investigated amended dimensions3. These ordinal0–4
+ratings are internal readiness judgments with reasons, not official venue
+scores, complete current section regrades, percentages or acceptance likelihoods.
+Root dispositions do not retroactively change a reviewer's original rating.
+
+The initial six turns stayed within twelve leaf calls and twelve orchestration calls
+per turn; the focused seventh turn used its eight-call cap; actual counts and access are retained. There was no new native job or
+paid external model dispatch. Reviewer calibration on fresh known-answer/sound
+controls and independent human scientific adjudication are not established by
+this case. No panel average is optimized. Remaining gates are evidence closure,
+human approval, venue compliance and a scientific significance judgment that
+writing alone cannot supply.
+
+After the reserved challenge, the resolution interpretation received a separate
+fresh focused review. The final changes implement its terminology recommendation,
+group layout blocks, prevent bibliography entry splits, clarify count phrasing
+and state the existing minimum-count qualification. Root rechecked source contracts
+and every final PDF page; these final amendments are not labeled a new full
+independent re-review.
+
+## Initial author assessment (before the fresh revision round)
 
 This is an author-exposed source and editorial assessment. No fresh independent
 panel, calibrated acceptance prediction or manuscript-wide numerical grade is

@@ -16,7 +16,7 @@ def assess(value):
             or any(not isinstance(n,str)or not n for n in domain)
             or type(value['basis_inventory_complete'])is not bool):raise ValueError('candidate domain')
     if (set(action)!={'kind','target'}or action['kind']not in ('assert','deny','no_action')
-            or len(target)!=2 or target[0]==target[1]or any(n not in domain for n in target)):
+            or type(target)is not list or len(target)!=2 or target[0]==target[1]or any(n not in domain for n in target)):
         raise ValueError('candidate action')
     if action['kind']=='no_action':return {'decision':'allow_no_new_action','basis':[]}
     answers=set();basis=[]

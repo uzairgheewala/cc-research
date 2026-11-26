@@ -151,3 +151,36 @@ process without exposing private tooling or unrelated records. The final-report
 methods package records its exact validation scope. No new native/model campaign
 or paid external dispatch was performed for this update. AI model calls made
 inside the studied causal-discovery systems remain a separate experimental role.
+
+## Methods-incorporated draft and review update — 25 November2026
+
+The author approved incorporating the methods into both editions and running
+fresh scientific/readability review and builds before an ICML assessment. AI
+assistance included source-model/support derivations, a versioned historical
+registry bridge, bibliography/version checks, manuscript and figure revision,
+portable reconstruction code and archive/build inspection. Two author-side
+source-preparation turns were separate from seven fresh-context scientific,
+software, novelty/synthesis, main-reader, appendix-reader and challenge turns, including a separately budgeted interpretation check.
+
+Important current instruction: “proceed autonomously with incorporating all the
+methodological detail and fixes into both drafts, then run the fresh scientific
+and readability reviews and builds before giving me a grounded assessment of
+ICML competitiveness.”
+
+Reviewers received sanitized draft-bound packets without previous verdicts or
+author defenses. Actual findings exposed a packet dependency error, a grammar
+mismatch in an independent code reconstruction, stale CI-vector metadata and
+closer prior-work overlap. They also identified contrast/unit/branch-label and
+appendix-navigation problems. The original failures, no-findings, amendments and
+access ceilings were retained. Fresh challenge checked the repaired commands,
+admission logic, graph accounts and historical rule; root build/page inspection
+is labeled separately. Shared model/corpus/tool correlation and unexposed served
+versions remain. This was internal author-side critique, not human independent
+validation or an ICML committee review. No acceptance probability was inferred.
+
+No new native/model campaign or paid external dispatch was run for this writing
+revision. The checkpoint lock and original six cohort bounds were preserved.
+Final human scientific approval, source-rights and audience-complete empirical
+reproduction remain explicit obligations. The original AI_USE sections retain
+historical task and important-prompt records; this update does not claim a
+complete verbatim transcript inventory or undocumented human verification.

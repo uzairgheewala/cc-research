@@ -1,3 +1,5 @@
+\input{method-appendix}
+
 \section{Reconstructing the Headline Bounds}
 \label{app:arithmetic}
 
@@ -26,6 +28,21 @@ provider and needs no credentials. Changing the per-case frame, bounds or
 headline registry can invalidate these checks. Their success does not prove
 that the original records were read correctly.
 
+\paragraph{A separate capsule calculation.}
+The manuscript directory checks its disclosed projections. If the separately
+supplied scientific capsule is present under \texttt{capsule/}, run
+\begin{quote}\texttt{python -I -B capsule/check.py --capsule capsule}\end{quote}
+That program also reconstructs analytic probabilities, saved-value pruning and
+admission decisions from its own manifest-bound inputs. The source bundle does
+not include the original private native archive or silently promise this full
+capsule. The two commands have different scopes; a passing projection check
+does not certify the capsule's scientific premises.
+
+The secondary MAT projection has \nm{method.mat_measured} qualified saved
+measurements and \nm{method.mat_censored} censored records. Like the Copilot
+slots, these are repeated conditions over the shared dataset frame, not
+additional independent datasets.
+
 \paragraph{How to read an unresolved interval.}
 An unresolved response may contain a positive assertion, a negative assertion
 or no commitment. A known noncommittal response has a more restricted range.
@@ -35,6 +52,16 @@ preserve these restrictions rather than automatically assign every missing
 field the same vacuous range. The main calculations use the qualified ranges
 in the source accounts; this reconstruction does not independently requalify
 their premises.
+
+\paragraph{A qualified absence is not an unknown response.}
+The \nm{core_copilot.settled_native_no_selected_answer_slots} qualified
+no-selected-answer accounts require recorded opportunity and receiving closure.
+Their procedure assigns no benefit and no positive-commitment utility to the
+closed absence of a selected answer. It issues no graph score and does not
+reinterpret the outcome as native No or abstention. Unknown responses and
+collection censoring keep their compatible ranges instead. This preparation
+reconstructed the utility receipt projections; audience-compatible review of
+the underlying closure remains incomplete.
 
 \paragraph{Corrections and cutoffs.}
 The reported stock benefit bound includes the later qualified C2m09 case
@@ -54,6 +81,8 @@ development cases, retrospective mechanism investigations and fresh selected
 continuations are also separate evidence collections. Their counts must not
 be added into an enlarged sample size.
 
+\input{coverage-table}
+
 The retained collection has \nm{retained_case_identities} selected audit cases
 and \nm{retained_question_accounts} question accounts. The scoped addendum
 adds component investigations and continuations at its own cutoff. Neither
@@ -62,21 +91,10 @@ record a resource boundary, unsupported interface or collection failure. Only
 the corresponding qualified measurement determines whether a scientific
 comparison is available.
 
-\paragraph{Product identity is part of the result.}
-The delivered-evidence Copilot variant changes the route by which designated
-evidence reaches a native consumer; its name must accompany its findings.
-Stock Copilot is a separate product. The MATMCD secondary path has its own
-provider, parser and constraints. A reproducible release must expose the exact
-code, environment, model/deployment settings, requested and applied parameters,
-delivery route and condition records for each. Those details cannot be
-reconstructed from the product label or from the upstream paper alone.
-
-The present manuscript projection records source digests and selects scientific
-fields. It does not yet contain that full runtime and input closure. Filling
-this gap requires an explicit audience and licensing review of the relevant
-artifacts, followed by a clean reconstruction. Until then, the manuscript's
-result calculations are inspectable but the study is not fully reproducible
-from this directory alone.
+The product and boundary definitions are in Appendix~\ref{app:runtime}.
+This census establishes assigned coverage, not a pooled accuracy ranking or
+successful native reproduction. Conditional adjacency agreement, adjacency F1
+and direct-claim support answer different questions.
 
 \section{A Walk Through the Mechanism Evidence}
 \label{app:mechanisms}
@@ -124,6 +142,25 @@ different claims with different evidence.
 
 \section{Semantic and Composition Controls}
 \label{app:controls}
+
+The controls below have distinct scientific subjects. This map identifies the
+interface and the mistake each check prevents; it is not a common performance
+table. The scientific capsule preserves their selected inputs and readbacks.
+\begin{table}[H]
+\centering\small
+\caption{Interface controls and the inference each one qualifies.}
+\label{tab:interface-controls}
+\begin{tabular}{p{.20\textwidth}p{.34\textwidth}p{.36\textwidth}}
+\toprule
+Interface & Observed/control distinction & What it prevents\\\midrule
+CausalIQ probabilities & Explicit pair fields versus getter defaults & Counting an omitted field as an elicited model belief\\
+PyWhy expert answers & C maps to None; votes retain opportunities & Calling ``neither direction'' general abstention or treating no opportunity as a negative vote\\
+Vashishtha integration & Complete empty-node domain; local versus composed DAGs & Confusing empty with missing, or local validity with global acyclicity\\
+MATMCD constraints & Opposing requirements with an acyclic final graph & Treating acyclicity as constraint consistency\\
+ACDB session & Ideal intervention discrimination; exact received array & Inferring finite-sample identification or comprehension from delivery\\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \paragraph{Probability, votes and missingness.}
 A pair probability is a reported value with a specified meaning and domain.
@@ -173,24 +210,7 @@ The source accounts preserve absent responses and the bounded set actually
 examined. This null observation remains relevant because it limits a claim
 that providing diagnostics necessarily changes an agent's selection behavior.
 
-\section{Relationship to the Submitted Checkpoint}
-\label{app:historical}
-
-The submitted checkpoint examined scoring-rule sensitivity, name controls and
-stage transitions using earlier retained audits. Its numerical registry and
-source lock remain separate and unchanged. In particular, its name-control
-entries have different cohorts, output stages and scoring conventions; they
-do not form a matched-cohort system ranking. Its completed Causal-Copilot stage
-comparison concerns paired adjacency F1, rather than a real-arm-only effect.
-
-The present main study asks a different question about native answers, evidence
-support and qualified effects on final relations. Historical benchmark results
-should be carried into a final release only with their original source pins,
-scoring definitions, exploratory status and reference qualifications. They are
-not silently remeasured against new Crucis outputs. A final benchmark appendix
-and its clean-room reconstruction remain release obligations; this first
-full-report draft establishes the new central argument without declaring those
-obligations complete.
+\input{historical-appendix}
 
 \section{AI Assistance and Human Responsibility}
 \label{app:ai}
@@ -206,7 +226,9 @@ both editions. No new native experiment or paid model dispatch was conducted
 for this editorial pass.
 
 The human author determines research direction, approves scientific decisions
-and is responsible for the manuscript. The current draft has not received a
-fresh independent manuscript panel. Source checks, deterministic arithmetic
-and author-exposed editorial review have different limitations and are not
-represented as independent corroboration.
+and is responsible for the manuscript. Internal AI-assisted source preparation,
+scientific critique and editorial review are recorded by draft version, actual
+access and limitations. Fresh contexts do not remove shared-model correlation.
+They are author-side development aids, not human independent validation or an
+ICML committee review. Deterministic checks, scientific reference judgments and
+visual inspection establish different things; none substitutes for the others.

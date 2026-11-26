@@ -1,0 +1,235 @@
+{
+  "schema": "q1.final.methods/v1",
+  "tickets": [
+    "DLV-06",
+    "DLV-11"
+  ],
+  "reference_models": {
+    "schema": "q1.preparation.reference_models/v1",
+    "domain_order": [
+      "X",
+      "M",
+      "Y",
+      "Z",
+      "W"
+    ],
+    "native_order": [
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5"
+    ],
+    "noise": "Independent ideal eX Uniform[-2,2]; eM,eY,eZ,eW Uniform[-1,1]",
+    "families": [
+      {
+        "case_stratum": "C0",
+        "family": "uniform_chain_5.source",
+        "equations": [
+          "X=eX",
+          "M=X+eM",
+          "Y=M+eY",
+          "Z=eZ",
+          "W=eW"
+        ],
+        "edges": [
+          [
+            "X",
+            "M"
+          ],
+          [
+            "M",
+            "Y"
+          ]
+        ],
+        "path_noise_terms": 2,
+        "direct_record_probabilities": [
+          "1/4",
+          "3/4"
+        ],
+        "path_record_probabilities": [
+          "9/32",
+          "23/32"
+        ]
+      },
+      {
+        "case_stratum": "C1",
+        "family": "uniform_branch_5.source",
+        "equations": [
+          "X=eX",
+          "M=X+eM",
+          "Y=M+eY",
+          "Z=M+eZ",
+          "W=eW"
+        ],
+        "edges": [
+          [
+            "X",
+            "M"
+          ],
+          [
+            "M",
+            "Y"
+          ],
+          [
+            "M",
+            "Z"
+          ]
+        ],
+        "path_noise_terms": 2,
+        "direct_record_probabilities": [
+          "1/4",
+          "3/4"
+        ],
+        "path_record_probabilities": [
+          "9/32",
+          "23/32"
+        ]
+      },
+      {
+        "case_stratum": "C2",
+        "family": "uniform_collider_5.source",
+        "equations": [
+          "X=eX",
+          "Z=eZ",
+          "M=X+Z+eM",
+          "Y=M+eY",
+          "W=eW"
+        ],
+        "edges": [
+          [
+            "X",
+            "M"
+          ],
+          [
+            "Z",
+            "M"
+          ],
+          [
+            "M",
+            "Y"
+          ]
+        ],
+        "path_noise_terms": 3,
+        "direct_record_probabilities": [
+          "1/4",
+          "3/4"
+        ],
+        "path_record_probabilities": [
+          "61/192",
+          "131/192"
+        ]
+      }
+    ],
+    "reference_scope": "ideal continuous source recipes; finite PCG64 observations are separately qualified",
+    "full_clamp": "To query direct X->M, fix Y=Z=W=0 and compare do(X=-1/2) with do(X=1/2). Modularity and full clamp coverage are required.",
+    "path_counterexample": {
+      "indirect": "M=X+u; Y=M+v",
+      "direct": "M=X+u; Y=X+w; independent w has the law of u+v",
+      "scope": "Same queried marginal intervention law; no equality of the full observed joint distribution is claimed. Only a record-relative nonidentification witness."
+    },
+    "implementation_files": [
+      {
+        "name": "continuous/recipes.py",
+        "sha256": "98611e68dbe4cce6178451851022f7066dfb01f522c558add283d5658381d479"
+      },
+      {
+        "name": "continuous/checker.py",
+        "sha256": "45d9a078b059c197f640f3ea3478ada22305f19a1e6b334f6abf20bce072f8ef"
+      },
+      {
+        "name": "continuous/numeric.py",
+        "sha256": "0bd1961be277d1e75caaa079888848149e7bc8aa6641cd286f267f0bf95d7d71"
+      },
+      {
+        "name": "validation/direct_claim_oracle.py",
+        "sha256": "b391fcb6790a19f5289f55170bf9ef742d04052e672d79af45ddfff58e90b309"
+      }
+    ],
+    "implementation_qualification": "Exact public recipe/code and independently derived probabilities; original all-input producer qualification is retained separately, not inferred from current code alone."
+  },
+  "parameters": {
+    "input_rows": "1000",
+    "input_columns": "5",
+    "noise_x_radius": "2",
+    "noise_other_radius": "1",
+    "intervention_low": "-1/2",
+    "intervention_high": "1/2",
+    "direct_low": "1/4",
+    "direct_high": "3/4",
+    "chain_path_low": "9/32",
+    "chain_path_high": "23/32",
+    "collider_path_low": "61/192",
+    "collider_path_high": "131/192",
+    "condition_records": "360",
+    "missing_input_digests": "8",
+    "admission_observations": "19",
+    "quantum_exponent": "40",
+    "parser_error_exponent": "42",
+    "copilot_slots": "240",
+    "mat_measured": "102",
+    "mat_censored": "18"
+  },
+  "generation_profile": {
+    "columns": [
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5"
+    ],
+    "max_bytes": "262144",
+    "role_order": [
+      "X",
+      "M",
+      "Y",
+      "Z",
+      "W"
+    ],
+    "rows": "1000",
+    "serialization": "ascii_fixed41_decimal_csv_lf"
+  },
+  "bit_source": {
+    "algorithm": "numpy.random.PCG64",
+    "randomness_claim": "pseudorandom_prefixes_ideal_independence_assumed",
+    "stages": [
+      "64",
+      "128",
+      "256"
+    ],
+    "raw_word_count": "20000",
+    "word_bits": "64",
+    "word_encoding": "uint64_big_endian"
+  },
+  "observation": {
+    "quantizer": {
+      "kind": "midpoint_floor",
+      "quantum": {
+        "denominator": "1099511627776",
+        "number_kind": "rational",
+        "numerator": "1"
+      }
+    },
+    "native_parser_check": {
+      "kind": "captured_binary64_cell_bound",
+      "max_abs_error": {
+        "denominator": "4398046511104",
+        "number_kind": "rational",
+        "numerator": "1"
+      }
+    },
+    "scientific_target": "underlying_continuous_variables"
+  },
+  "source_identities": {
+    "reference_projection_sha256": "be54161b0afa9dfd448abcbdbb107fe57b45f08063f37cb2093e4b97fef53854",
+    "condition_projection_sha256": "00fc7f6cd32919c7c0d41d6887c1e02595b3cc9a189c8955a29105f6d077c59d",
+    "admission_source_file_sha256": "a8a8be8f26a6682651c3ccbafd6a017eecf2f3e09a0f9f7fc8f87f69f772442e",
+    "admission_freeze_sha256": "1e16c3bf0eef921809bbedb217008ed93c874eb2346cd819e02b7ae573e1e6cf"
+  },
+  "qualifications": [
+    "Ideal continuous reference is separate from finite pseudorandom/serialized observations.",
+    "Current source implementation does not independently close every original input-producer binding.",
+    "Eight input digests absent from condition projection; raw source custody and audience release incomplete.",
+    "Record-relative warrant does not inventory every independent whole-workflow basis."
+  ]
+}

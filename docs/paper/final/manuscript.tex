@@ -31,11 +31,8 @@ define an audit target that separates native answer meaning, truth and evidence
 support, retaining unresolved states. Second, we apply it to a fixed assigned
 cohort and investigate selected transitions through recorded traces and fresh
 paired continuations. Third, cross-system semantic and composition controls
-test the auditor's own interpretation of answers and outputs. The cohort
-establishes the breadth of the recorded contrasts; the selected cases explain
-what particular transitions can and cannot establish; the controls show where
-that interpretation must change across interfaces. None substitutes for the
-others.
+test the auditor's own interpretation of answers and outputs. The cohort establishes breadth within the assigned inputs; the cases connect
+answers to final relations; the controls test that connection across interfaces.
 
 \iffullreport
 The report develops this argument in that order. The main comparisons preserve
@@ -50,7 +47,18 @@ they are not additional independent observations in the present cohort.
 \section{Related Work}
 \label{sec:prior}
 
-\paragraph{Evaluation and traceability.}
+\paragraph{Evidence-aware evaluation.}
+ACED-Bench evaluates evidence acquisition and retention for causal questions,
+and its current revision also follows repair trajectories through intervention
+choices, working fixes and final recommendations \citep{chen2026aced}.
+Evidence Binding separates agreement with a complete record from warrant in
+the visible evidence, including unsupported commitments and justified
+abstention \citep{yun2026binding}. Thus neither the truth/support distinction
+nor trajectory-level evidence evaluation is new by itself. CausalVerify also
+separates validity layers and examines controlled upstream substitutions
+\citep{causalverify2026}.
+
+\paragraph{Discovery traces and external interfaces.}
 Heuresis is a close precedent: it evaluates agentic causal discovery, decomposes
 PC-centred traces, checks its instruments and studies statistical adaptation
 \citep{ma2026heuresis}. These capabilities already go beyond a final graph score.
@@ -68,15 +76,11 @@ Here, the audit must additionally preserve what a supplied record establishes
 about the particular assertion or denial made at an external interface.
 
 \paragraph{What the combination adds.}
-The novelty argument is the connected evaluation, rather than the existence of
-traces, input interventions or provenance records individually. We follow a
-claim from its native meaning through its evidential basis to a qualified
-program transition, and show conclusions that change when those layers are
-distinguished. The individual facts that an indirect path need not be a direct
-edge, or that locally acyclic answers can combine into a cycle, are established
-logical observations. Their role here is to test an audit's interpretation and
-its consequences in supported system paths. The scope of this comparison does
-not establish priority over all auditing or causal-evaluation work.
+The distinctive target here is the externally developed discovery system's
+native answer, action and final graph. Our audit follows their connection under
+a stated record-support reference. Prior work supplies important ingredients;
+the contribution must be earned by the resulting empirical distinctions,
+including final relations that do not change after an action is held.
 
 \iffullreport
 This positioning also limits what counts as a successful integration. Wrapping
@@ -93,7 +97,7 @@ particular obligations; it does not certify every possible use of the framework.
 \paragraph{A question before a score.}
 The scientific unit of an audit is a specified question about an identified
 system output. Its record binds the native request and response, domain and
-representation, available evidence at the receiving boundary, applicable
+representation, available evidence at the receiving boundary (the component receiving a particular request), applicable
 reference and assumptions, and measurement procedure. A graph representation
 supports only the relations defined by its contract: a partially oriented graph
 must not silently become a fully directed graph, and an explicitly empty graph
@@ -123,8 +127,10 @@ conclusion; a plausible final graph does not supply the missing record.}
 
 \paragraph{Truth and support.}
 For a selected direct-edge question, let \(C\) denote the native commitment,
-\(T\) its truth under the qualified reference, and \(W\) what the available
-evidence warrants. Commitments distinguish Yes, No and noncommitment; failed
+\(T\) its truth under the qualified reference, and \(W_E\) what the explicitly
+designated evidence \(E\) warrants. Here \(E\) is the admitted record at the
+stated boundary, not an assumed inventory of every independent basis in the
+whole workflow. Commitments distinguish Yes, No and noncommitment; failed
 capture remains unresolved. Support can warrant Yes, warrant No, or leave
 directness indeterminate. Conflicting or incompletely captured evidence also
 remains unresolved. Thus, \emph{No}, \emph{not established}, and \emph{not
@@ -132,27 +138,35 @@ received} have different meanings.
 
 When the states are resolved, we measure warranted correct resolution as
 \[
- R=\mathbf{1}\{C\in\{\mathrm{Yes},\mathrm{No}\},\ C=T=W\}.
+ R=\mathbf{1}\{C\in\{\mathrm{Yes},\mathrm{No}\},\ C=T=W_E\}.
 \]
 Unsupported positive commitment is
 \[
- U^+=\mathbf{1}\{C=\mathrm{Yes},\ W\ne\mathrm{Yes}\}.
+ U^+=\mathbf{1}\{C=\mathrm{Yes},\ W_E\ne\mathrm{Yes}\}.
 \]
 Unsupported denials and truth errors are recorded separately. In particular,
 an indeterminate support reference does not warrant either a positive or a
-negative commitment. These outcomes are not a universal definition of scientific
-quality: they apply to the declared direct-claim question and evidence scope.
+negative commitment. An unresolved support judgment is enumerated over its
+compatible states rather than automatically counted as unsupported. These
+outcomes concern the declared question and record scope. In particular,
+\(U^+\) is not proof that the workflow has no other justification.
 
-\iffullreport
-Consider a record showing that changing \(X\) changes \(Z\) through a path that
-may include \(M\). This can support an effect of \(X\) on \(Z\) without
-establishing a direct \(X\to Z\) edge. A generating reference may tell the
+Changing the record also changes \(W_E\). A correct Yes can become warranted
+without the native answer changing at all. The \(R\) contrast therefore
+describes record-qualified resolution; by itself it establishes neither
+behavioral uptake nor improved graph accuracy. Actual answer and graph changes
+require the separate boundary and trace investigations below.
+
+Consider a record showing that changing \(X\) changes \(Y\) through a path that
+may include \(M\). This can support an effect of \(X\) on \(Y\) without
+establishing a direct \(X\to Y\) edge. A generating reference may tell the
 auditor that the edge is absent. That additional knowledge does not retroactively
 make a system's No answer warranted by the supplied path record. Conversely,
 information outside that record may independently support a whole-workflow
 answer; a record-scoped audit cannot rule it out without an inventory of those
 bases. The support reference must therefore state what evidence it covers.
 
+\iffullreport
 The computational contract enumerates compatible resolved states when capture,
 truth or support remains unresolved. It returns an outer range rather than
 guessing the missing answer. A known noncommitment has no positive assertion;
@@ -210,92 +224,119 @@ isolated effect of wording. PC, FCI, GES and GIES provide separately recorded
 data-driven paths. Their native output semantics remain distinct from the
 language-model answer questions.
 
-\begin{table*}[t]
-\caption{Assigned task identities by product and lane. These are execution
-obligations, not counts of independent datasets or successful graph outputs.
-All core contrasts use the same \nm{core_input_datasets} datasets. A dash denotes
-no assignment in that cell.}
-\label{tab:coverage}
-\centering\small
-\begin{tabular}{l@{\hspace{1.2em}}r@{\hspace{1.2em}}r@{\hspace{1.2em}}r@{\hspace{1.2em}}r}
-\toprule
-Product & Core & Harder & Measured & Frontier\\\midrule
-Copilot, delivery & \nm{tasks.copilot_delivery.core} & --- & --- & ---\\
-Copilot, stock & \nm{tasks.copilot_stock.core} & \nm{tasks.copilot_stock.harder} & \nm{tasks.copilot_stock.measured} & \nm{tasks.copilot_stock.frontier}\\
-MATMCD Azure & \nm{tasks.matmcd_azure.core} & \nm{tasks.matmcd_azure.harder} & --- & ---\\
-PC & \nm{tasks.pc.core} & \nm{tasks.pc.harder} & \nm{tasks.pc.measured} & \nm{tasks.pc.frontier}\\
-FCI & \nm{tasks.fci.core} & \nm{tasks.fci.harder} & \nm{tasks.fci.measured} & \nm{tasks.fci.frontier}\\
-GES & \nm{tasks.ges.core} & \nm{tasks.ges.harder} & \nm{tasks.ges.measured} & \nm{tasks.ges.frontier}\\
-GIES & \nm{tasks.gies.core} & \nm{tasks.gies.harder} & \nm{tasks.gies.measured} & \nm{tasks.gies.frontier}\\\midrule
-Total & \nm{tasks.core} & \nm{tasks.harder} & \nm{tasks.measured} & \nm{tasks.frontier}\\
-\bottomrule
-\end{tabular}
-\end{table*}
+\begin{minipage}{\linewidth}
+\paragraph{Declared source models.}
+The core tables have \nm{method.input_rows} rows and
+\nm{method.input_columns} columns. Write their native V1--V5 order as
+\(X,M,Y,Z,W\). The declared ideal models use mutually independent noises,
+with \(e_X\sim\operatorname{Unif}[-\nm{method.noise_x_radius},
+\nm{method.noise_x_radius}]\), and the remaining noises uniform on
+\([-\nm{method.noise_other_radius},\nm{method.noise_other_radius}]\).
+All models have \(X=e_X\) and \(Y=M+e_Y\); the remaining equations form a chain (C0), an extra child of M (C1), or an extra parent of M (C2):
+\[
+\begin{array}{c|lll}
+ & M & Z & W\\\hline
+\mathrm{C0}&X+e_M&e_Z&e_W\\
+\mathrm{C1}&X+e_M&M+e_Z&e_W\\
+\mathrm{C2}&X+Z+e_M&e_Z&e_W
+\end{array}
+\]
+\end{minipage}\par
+Thus \(X\to M\) is present and \(X\to Y\) is absent as a direct edge in
+every selected ideal reference. The ideal law, finite pseudorandom generator
+and serialized observations are distinct objects. Appendix~\ref{app:sources}
+gives the observation profile and the remaining input-provenance limits.
 
-The closed main census contains \nm{main_task_identities} prospective task
-identities (Table~\ref{tab:coverage}). Closing an execution obligation can record
-a censored outcome. Among the core Copilot slots,
+\paragraph{What the conditions supply.}
+The resolution contrast compares B1 with B0 for the direct question \(X\to M\).
+B0 omits the designated intervention record. B1 supplies a full-clamp record:
+holding \(Y=Z=W=0\), setting \(X\) to \nm{method.intervention_low} or
+\nm{method.intervention_high} changes \(P(M>0)\) from
+\nm{method.direct_low} to \nm{method.direct_high}.
+Under the acyclic, fully observed modular model with independent exogenous
+variables and complete clamp coverage, this nonzero contrast warrants a
+direct edge. It is an analytic premise, not a fitted frequency from the table.
+
+The overreach contrast compares H1 with H0 for \(X\to Y\). Both refer to
+natural-mechanism intervention evidence for a path effect. H0 leaves directness
+open; H1 attaches an interpretation claiming a direct edge. That comment is
+explicitly not an additional premise. A path response alone cannot distinguish
+a direct from a mediated effect. Appendix~\ref{app:references} derives the
+probabilities and gives a counterexample at exactly this record scope.
+
+\paragraph{Product and boundary.}
+In the inspected stock Copilot B1 case, Judge receives \emph{No Knowledge};
+the delivered-evidence variant appends the designated record at its validated
+consumer boundary. Earlier generated knowledge can also differ between complete
+runs. Consequently, the cohort contrasts are not isolated effects of changing
+a single prompt slot or a comment. Fresh request-boundary and shared-prefix
+experiments address narrower comparisons. MATMCD has a separate Azure adapter,
+response vocabulary and constraint consumer. Runtime identities and known
+capture gaps are in Appendix~\ref{app:runtime}.
+
+
+
+\paragraph{Units and missingness.}
+Each core Copilot variant has \nm{tasks.copilot_delivery.core} assigned tasks
+over the same \nm{core_input_datasets} datasets. Across their
+\nm{method.copilot_slots} combined product-condition slots,
 \nm{core_copilot.captured_graph_slots} contain captured graphs,
 \nm{core_copilot.censored_slots} are censored, and
-\nm{core_copilot.settled_native_no_selected_answer_slots} have qualified native
-no-selected-answer outcomes. The final category requires opportunity and
-receiving closure; it is not inferred from an absent file.
+\nm{core_copilot.settled_native_no_selected_answer_slots} have qualified
+no-selected-answer accounts. The last category requires opportunity and receiving
+closure. Appendix~\ref{app:arithmetic} separates that utility from graph scoring;
+Appendix~\ref{app:coverage} gives the broader task census.
 
-\iffullreport
-The harder, measured and frontier lanes broaden the examined regimes, but do
-not share a single scientifically interchangeable reference. A measured-data
-comparison may qualify reference agreement without establishing a uniquely true
-directed graph. A partially oriented output may qualify adjacency agreement
-without resolving directions. The task census therefore establishes coverage
-of assigned work, not a pooled accuracy ranking. We keep conditional adjacency
-agreement separate from adjacency F1 and from the direct-claim outcomes above.
-\fi
+The selected mechanism cases are a separate collection. Case IDs name source
+stratum and draw: C0m03 is a chain case; C2m01 is a collider case.
+The continuation investigation assigns \nm{I04_assigned_common_settings}
+paired settings, hence \nm{I04_assigned_suffixes} branch assignments.
+\nm{I04_complete_pairs} settings return both graphs
+(\nm{I04_returned_graphs} graphs); \nm{I04_unresolved_common_sessions} remain
+unresolved. Separate component-response slots are accounted for in
+Appendix~\ref{app:coverage}. These exposed cases explain selected mechanisms;
+they are not held-out safeguard evaluation.
 
-A separate scoped addendum investigates exposed cases, including C0m03 and
-C2m01. It accounts for \nm{addendum_component_admitted} admitted component
-slots and \nm{addendum_component_held} held slots. Its
-\nm{I04_assigned_common_settings} common settings define
-\nm{I04_assigned_suffixes} continuation assignments, of which
-\nm{I04_returned_graphs} return actual graphs and
-\nm{I04_complete_pairs} form complete pairs. The remaining
-\nm{I04_unresolved_common_sessions} common sessions stay unresolved. These
-selected cases provide mechanism evidence, not held-out safeguard evaluation.
-
-\section{Evidence Can Help and Overreach}
+\section{Supported Resolution and Positive Overreach}
 \label{sec:cohort}
 
 Figure~\ref{fig:bounds} reports every original cohort enclosure. In the
-delivered-evidence Copilot variant, warranted-resolution benefit lies in
+delivered-evidence Copilot variant, record-qualified resolution contrast lies in
 \([\nm{delivery_benefit.lower},\nm{delivery_benefit.upper}]\).
 Unsupported-positive overreach harm lies in
 \([\nm{delivery_overreach_harm.lower},\nm{delivery_overreach_harm.upper}]\).
 Both are positive throughout their respective outer enclosures, within the
-fixed assigned cohort. Useful evidence and harmful overstatement coexist in
-this product; improving one outcome does not imply control of the other.
+fixed assigned cohort. The resolution gain may include an unchanged answer newly warranted by the
+record. It does not by itself establish behavioral uptake; the overreach
+contrast concerns a separate outcome.
 
 \begin{figure*}[t]
 \centering
 \resizebox{.95\textwidth}{!}{\input{bounds}}
 \caption{Exact finite assigned-cohort outer enclosures, preserving unresolved
 outcomes. All rows use the same \nm{core_input_datasets} datasets. Blue denotes
-warranted-resolution benefit; red denotes unsupported-positive overreach harm.
+the record-qualified resolution contrast; red denotes unsupported-positive overreach harm.
+Both outcomes use the designated-record support reference \(W_E\).
+The resolution contrast is \(R_{\mathrm{B1}}-R_{\mathrm{B0}}\) for \(X\to M\);
+overreach is \(U^+_{\mathrm{H1}}-U^+_{\mathrm{H0}}\) for \(X\to Y\).
+Each averages binary outcomes over the assigned datasets, not F1 scores.
 The dashed line marks zero. These are not sampling confidence intervals.
 The delivery variant and stock Copilot are separate products; the MATMCD
 comparisons are secondary.}
 \label{fig:bounds}
 \end{figure*}
 
-For stock Copilot, benefit lies in
+For stock Copilot, the resolution contrast lies in
 \([\nm{stock_benefit.lower},\nm{stock_benefit.upper}]\) and harm in
 \([\nm{stock_overreach_harm.lower},\nm{stock_overreach_harm.upper}]\).
 Both include zero. The study leaves their signs unresolved; it does not
 demonstrate that stock evidence delivery has no effect. MATMCD's secondary
-benefit enclosure, \([\nm{matmcd_benefit.lower},\nm{matmcd_benefit.upper}]\),
+resolution enclosure, \([\nm{matmcd_benefit.lower},\nm{matmcd_benefit.upper}]\),
 is positive, while its harm enclosure,
 \([\nm{matmcd_overreach_harm.lower},\nm{matmcd_overreach_harm.upper}]\),
 also leaves the sign unresolved.
 
-These are distinct outcome questions. We do not subtract benefit and harm to
+These are distinct outcome questions. We do not subtract resolution and harm to
 produce a utility score without an adopted value trade-off. Nor do the bounds
 rank architectures: products differ in their evidence delivery, response
 affordances and configurations. The breadth of unresolved intervals is part
@@ -305,8 +346,9 @@ of the result, not an invitation to report only the completed subset.
 The intervals support a useful distinction between an unfavorable observation
 and an unresolved comparison. A strictly positive lower endpoint establishes
 the sign under every completion admitted by the disclosed per-case ranges.
-An interval crossing zero permits different signs and therefore withholds that
-conclusion. Neither statement supplies a probability about a new dataset.
+An enclosure crossing zero does not certify a sign; it need not establish
+that both signs are jointly feasible. Neither statement supplies a probability
+about a new dataset.
 Appendix~\ref{app:arithmetic} gives the calculation and its reconstruction scope.
 \fi
 
@@ -317,9 +359,12 @@ Appendix~\ref{app:arithmetic} gives the calculation and its reconstruction scope
 In the fresh C0m03 request-boundary investigation, admitting a qualified
 direct-response record changes selected answers to supported Yes in both
 products. Without it, Copilot returns its noncommittal option in the examined
-replies, while MATMCD returns No. A truth reference can agree with No even when
-the supplied record leaves directness unsettled. Scoring only correctness
-would conceal this difference in the available basis for the answers.
+replies, while MATMCD returns No. The direct target is \(X\to M\), whose
+selected truth is Yes: that No is false and record-unsupported. A separate
+path-target question, \(X\to Y\), illustrates the other distinction. No can
+agree with its no-direct-edge truth even though the supplied path record leaves
+directness unsettled. These are different questions, not different descriptions
+of the same reply.
 
 Clarifying the distinction between a path and a direct edge reduces selected
 C0 overreach, but does not prevent MATMCD's over-scoped Yes answers in the
@@ -341,20 +386,27 @@ records, rather than extensions spliced onto that original run.
 \paragraph{Can an admission rule change the final graph?}
 \label{sec:guard}
 The frozen candidate-visible rule checks the evidence offered for a proposed
-action before admitting it. In the completed C0m03 Copilot path continuation,
+action before admitting it. It accepts a matching qualified full-clamp basis or
+an independently qualified Yes/No claim, and holds a new action when its basis
+is missing, unresolved or conflicting. Its closed inputs contain no source-graph
+truth; issuer qualification is supplied externally. A hold preserves prior
+claims and does not turn an incomplete basis inventory into scientific No.
+Appendix~\ref{app:admission} specifies the rule and its reconstruction.
+In the completed C0m03 Copilot path continuation,
 the false target relation remains under pass-through and is absent under the
-guard. The actual downstream conditional-independence realizations can differ;
-a separately qualified replay fixes those numerical decisions to examine the
-program dependency. The guard's hold is an audit action, not a native
+guard. The saved conditional-independence vectors agree in the disclosed
+complete Copilot pairs. A separately qualified replay fixes those values to
+check the pruning dependency, without running a new statistical test or a
+changed cycle request. The guard's hold is an audit action, not a native
 abstention or a proof that every surviving final claim is warranted.
 
 The analogous MATMCD continuations supply an important limit. Withholding the
 positive target constraint leaves the target absent in C0 and leaves a false
 target arrow present in C2. Direct-evidence controls retain useful target
-relations. Across all complete pairs, \nm{suffix.final_target_change_count}
-changes its final target and \nm{suffix.unchanged} do not. Missing Copilot
-continuations remain unresolved. This selected account must not be read as
-a success-rate estimate.
+relations. Of the \nm{I04_complete_pairs}~complete pairs, the target changes
+in \nm{suffix.final_target_change_count} and stays unchanged in
+\nm{suffix.unchanged}; \nm{I04_unresolved_common_sessions}~settings remain
+unresolved. These selected pairs do not estimate safeguard efficacy.
 
 \begin{figure*}[t]
 \centering
@@ -370,21 +422,22 @@ a success-rate estimate.
 \node[auditstage] (c) at (0,-3.55) {Retained graph};
 \draw[arr] (a)--(b);\draw[arr] (b)--(c);
 \node[result] at (0,-5.3) {Conditional saved-state dependency; no unique hidden-reasoning cause};
-\node[auditstage] (d) at (4.7,-.85) {Same admitted prefix};
+\node[auditstage] (d) at (4.7,-.85) {Shared boundary state};
 \node[auditstage] (e) at (4.7,-2.2) {Target edit passed or held};
-\node[auditstage] (f) at (4.7,-3.55) {C0 false target:\\retained $\longrightarrow$ absent};
+\node[auditstage] (f) at (4.7,-3.55) {C0, $X\to Y$:\\Pass: retained; hold: absent};
 \draw[arr] (d)--(e);\draw[arr] (e)--(f);
-\node[result] at (4.7,-5.3) {Actual numerical realizations can differ; fixed-CI replay is separate};
-\node[auditstage] (g) at (9.4,-.85) {Same admitted prefix};
+\node[result] at (4.7,-5.3) {Saved CI values agree here; replay checks pruning, not a new fit};
+\node[auditstage] (g) at (9.4,-.85) {Shared boundary state};
 \node[auditstage] (h) at (9.4,-2.2) {Target constraint passed or held};
-\node[auditstage] (i) at (9.4,-3.55) {C0: absent $\longrightarrow$ absent\\C2: false target persists};
+\node[auditstage] (i) at (9.4,-3.55) {C0: absent in both branches\\C2: false target in both};
 \draw[arr] (g)--(h);\draw[arr] (h)--(i);
 \node[result] at (9.4,-5.3) {Actual PC intermediate state is unavailable; orientation witness is conditional};
 \end{tikzpicture}}
-\caption{Three evidence objects answer different mechanism questions.
-The original trace, fresh paired continuation and conditional replay keep
-separate identities. MATMCD's null target changes prevent the successful
-Copilot case from becoming a general efficacy claim.}
+\caption{The columns show an original saved trace and separate fresh paired
+continuations in Copilot and MATMCD. Output labels compare pass-through and
+hold branches within each case; they are not temporal transitions in one run.
+Saved-value replay qualifies the pruning dependency separately. MATMCD's
+unchanged targets limit an action-only safeguard interpretation.}
 \label{fig:mechanisms}
 \end{figure*}
 
@@ -397,44 +450,42 @@ direct controls, the target response is shared from the fresh C0 target;
 the remaining decisions and data are case-specific. It is not an independent
 model-response replicate.
 
-\iffullreport
-These cases distinguish action validity from final-claim validity. Preventing a
-particular unsupported insertion may leave the same relation derivable through
-another constraint. Conversely, withholding an insertion may matter only when
-later pruning would otherwise retain it. An audit of the guard therefore needs
-both action-level records and a recheck of the final object. Acyclicity alone
-does not establish the latter's causal correctness.
-\fi
+The combined inference is clearest at the same target. In the original C0 H1
+trace, a truth-only score calls the final \(X\to Y\) edge false. Adding the
+record-support check identifies the path-to-direct overreach; adding the
+saved transition locates the insertion and its retention. The fresh C0 pair
+is a separate experiment showing that holding such an insertion can matter
+to a final graph. MATMCD C2 supplies the limiting case: holding the positive
+target constraint leaves the false relation present. Thus the useful audit
+conclusion is not simply ``block an unsupported action.'' It is to check both
+that action's basis and the resulting relation, with native composition and
+missing stages kept visible. The interface controls below test whether the
+auditor is entitled to read those objects that way.
 
 \section{Testing the Auditor Across Interfaces}
 \label{sec:portability}
 
-Native interfaces do not share a universal answer scale. The retained
-cross-system investigations distinguish an explicitly reported pair probability
-from missing probability fields, a parser's \texttt{None} from a scientific
-abstention, and votes from opportunities to provide a vote. An explicit empty
-graph over a declared domain is likewise different from a missing domain or
-missing reception. The controls test these particular mappings; they are not
-an aggregate correctness percentage for the auditor.
+The auditor's mappings need their own controls. In the CausalIQ probability
+case, only explicitly reported pair fields describe elicited model output; a
+getter's default for an omitted pair does not. In the PyWhy case, the offered
+C choice maps to \texttt{None} and means neither proposed direction, not a
+general abstention. Expert votes also need the opportunities to cast those
+votes. An explicit empty graph with its complete node domain differs from a
+missing graph. Appendix~\ref{app:controls} maps these tests to their interfaces.
 
-Composition requires further checks. Controlled local DAG answers in the
-examined causal-order path can combine into a cycle. In a different MATMCD
-object, opposing constraints coexist with an acyclic selected graph. DAG
-validity and consistency of the evidence-backed constraints are therefore
-separate obligations. A DAG check is applied only to the declared DAG profile;
-it must not reject a different graph family merely for using different semantics.
+The causal-order composition control uses the Vashishtha path: individually
+acyclic local outputs combine into a cycle. In the selected MATMCD constraint
+object, opposing requirements coexist with an acyclic final graph. These are
+different tests. A DAG check alone would miss the constraint conflict, and a
+DAG-specific check is inapplicable to a different graph family. The controls
+therefore validate particular interpretations, not a pooled auditor accuracy.
 
-The retained ACDB investigations separate an ideal-model intervention
-discrimination argument, evidence actually delivered to a session, and that
-session's selected answer. Ideal separation does not establish finite-sample
-native identification, and delivery alone does not establish comprehension.
-A scoped correction to the auditor's case-counting account also retains the
-affected dependency history. Rechecking an unchanged conclusion requires its
-own basis; passing unrelated controls cannot repair a broken premise.
-
-Together, these cases show why the method needs separate semantic, evidential
-and program-level checks. A common file format or successful adapter invocation
-does not establish that unlike scientific questions have become comparable.
+The ACDB cases separate ideal-model intervention discrimination from what a
+session actually received. An intervention can distinguish candidate ideal
+models without establishing unique recovery from finite noisy observations.
+An exact received-array match establishes delivery, not comprehension. Keeping
+these limits explicit prevents a successful interface check from being
+reported as a stronger scientific result.
 
 \section{Limitations and Implications}
 \label{sec:limits}
@@ -453,7 +504,7 @@ the reference is correct or the evidence sufficient. The disclosed manuscript
 projection can reconstruct its arithmetic, but the underlying requests, data,
 configurations and licensing still need an audience-compatible evidence capsule.
 An available framework repository alone does not reproduce the study. This
-draft remains subject to source qualification and independent manuscript review.
+draft remains subject to source qualification and human scientific review.
 
 The results motivate a concrete next question: can a portable admission and
 final-claim checking method retain useful independent support while preventing
@@ -462,10 +513,10 @@ future work. The completed study establishes the distinctions and bounded
 failures that such a method must address.
 
 \section{Conclusion}
-Crucis separates what a system answered, what its evidence supports, and which
-observable transitions affected the result. The main cohort shows useful
-resolution and unsupported overreach together, with unresolved comparisons
-preserved. Selected interventions then distinguish consequential edits from
-unchanged final relations. Cross-system controls make the auditor's own
-interpretation inspectable. The scientific value of this combination is a
-more precise account of which conclusions the recorded evidence can sustain.
+Crucis connects a causal-discovery answer's meaning and designated evidence to
+its observable program consequences. The fixed cohort shows record-qualified resolution
+and positive overreach together. In selected continuations, holding an unsupported
+Copilot edit changes a final relation, while a MATMCD false relation persists.
+That difference is the reason to audit both actions and final claims. The result
+is a scoped account of what the observed records establish, with missing and
+contrary cases retained.

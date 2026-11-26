@@ -1,62 +1,87 @@
 # Full Q1 report and ICML candidate
 
-Tickets: DLV-06, DLV-11. Editorial cutoff: 25 November 2026.
+Tickets: DLV-06, DLV-11. Revision 2, 25 November 2026.
 
-`report.tex` is the full course edition. `icml.tex` is a shorter, anonymous-format
-ICML 2027 candidate. They share `manuscript.tex`, the abstract, appendices,
-bibliography and evidence registry. `\iffullreport` selects explicit expansions
-for the course reader. Neither edition is an approved submission or a public
-scientific release. The submitted checkpoint in `../q1/` is unchanged.
+`report.tex` is the expanded course edition; `icml.tex` is the condensed,
+anonymous-format ICML2027 candidate. They share the scientific argument,
+linked values, references and walkthrough appendices. Both incorporate source
+models, condition/boundary definitions, record-relative support, unresolved
+outcomes, admission logic, native consequences and a separate historical audit.
+They are internally reviewed drafts. Evidence release, human scientific approval
+and conference-readiness gates remain open; neither is submitted or published.
+The submitted checkpoint in `../q1/` is unchanged.
 
-The argument distinguishes native answer meaning, truth, evidence support and
-observable program transitions. Main cohort results precede selected mechanism
-cases. All six original finite-cohort enclosures remain visible, including
-unresolved signs. The Q2 proposals are future work, not completed Q1 results.
+## Open the artifacts
 
-## Read and reconstruct
+The latest local PDFs and source ZIPs are listed in `VALIDATION.json` and
+`HANDOFF.md`. Prior builds stay in ignored `build/` directories. Use `report.tex`
+as the course main file with **XeLaTeX** in Overleaf; `icml.tex` uses pdfLaTeX.
+The course style uses fontspec and cannot compile with pdfLaTeX. Each source ZIP
+contains only its edition's main file, required shared source/styles and a local
+latexmk default. Verify the Overleaf compiler selection explicitly.
 
-Use Python 3.11 or newer; the projection check uses only the standard library:
+## Reconstruct the disclosed calculations
 
-```powershell
+From this directory with Python3.11 or newer:
+
+```sh
 python -B check.py --generate
-python -B check.py
+python -I -B check.py
 ```
 
-The check recomputes the six enclosures from the disclosed per-case ranges,
-checks the complete assigned frame, coverage and suffix counts, and checks
-registry/figure/claim bindings. It does **not** reconstruct native requests,
-source generation, model calls, support judgments or the full experiment.
-`sources.json` records hashes whose original local artifacts still need an
-audience-compatible capsule. Access to that capsule is an open release gate.
+This checks all six finite-cohort enclosures, complete assigned identities,
+registry/figure/claim/citation bindings, task and continuation accounts, declared
+method parameters, preserved historical displays and the original historical
+endpoint point rule. No native model, source-repository import or credentials
+are required. Successful arithmetic is not original scientific premise validation.
 
-Build from a fresh scratch directory, with XeLaTeX, pdfLaTeX and BibTeX on PATH:
+If a separately supplied scientific capsule is present under `capsule/`:
 
-```powershell
+```sh
+python -I -B capsule/check.py --capsule capsule
+```
+
+That separate program also reconstructs condition-level ranges, ideal-model
+probabilities, graph/pruning projections and admission observations. The source
+ZIP does not contain the private original native archive or an audience-complete
+scientific capsule. Original generator/receiving qualification, missing projected
+input digests, served-model snapshots and unavailable MAT intermediate states
+remain documented limits. `preparation/admission.py` is a reconstruction, not
+the study-time implementation or a newly adopted scientific protocol.
+
+## Build
+
+With XeLaTeX, pdfLaTeX and BibTeX on PATH:
+
+```sh
 python -B build.py --edition report --output-dir build
-python -B build.py --edition both --icml-style-zip <official-archive> --output-dir build
+python -B build.py --edition icml --icml-style-zip OFFICIAL_ARCHIVE --output-dir build
 ```
 
-Download the ICML archive from the exact official URL in `templates.json`.
-The builder checks its digest, uses the unmodified supplied files and retains
-their notices. The report uses the original course styles in `../q1/style/`.
-Each build creates a new candidate directory containing PDFs, source ZIPs,
-compiler logs and a receipt. Source ZIPs include the styles needed by their
-edition; choose `report.tex` with XeLaTeX or `icml.tex` with pdfLaTeX in Overleaf.
-Nothing overwrites the last good PDF. Bibliography and cross-reference failures
-stop the build; the ICML main-body marker must end by page eight.
+The official archive identity is in `templates.json`; an ICML source ZIP already
+contains its pinned styles and does not need that argument. Each build freezes
+an explicit input allowlist and fails if those bytes change while it runs.
+It creates a fresh directory, resolves bibliography/references and checks the
+ICML main-body page boundary. The source ZIP excludes author verdicts, handoffs,
+raw reviewer packets and private custody. Compiler success is not visual review;
+`VALIDATION.json` records actual inspected artifact identities.
 
-## Evidence and review
+## Evidence and review map
 
-- `claims.json`: nine scoped claims, source identities, limits and manuscript anchors.
-- `numbers.json`: exact scientific values with source selectors and operations.
-- `cohort.json`: per-dataset rational contrast ranges, preserving all assigned units.
-- `coverage.json`: task counts by product and lane; not an independence denominator.
-- `suffixes.json`: assigned continuation states and captured final graphs.
-- `figure-data.json`: all six bounds with their original uncertainty meaning.
-- `REVIEW.md`: author-exposed findings, dispositions and open independent-review gates.
-- `HANDOFF.md`: current state, next work and precise validation boundaries.
+This map describes the repository. Review/workflow documents are intentionally
+excluded from the standalone source ZIP, which contains the selected edition,
+its scientific projections, compiler inputs and calculation checker.
 
-The private source-location custody map stays outside this repository. No private
-research-workbench implementation or confidential IP material is needed for the
-portable calculation check. This does not imply that the underlying scientific
-study has already been packaged for public reproduction.
+- `claims.json`, `numbers.json`, `sources.json`: claim/number/source identities and limits.
+- `cohort.json`, `coverage.json`, `suffixes.json`, `figure-data.json`: scientific projections, separate unit types and all original bounds.
+- `methods.json`: declared source/observation parameters and source identity qualifications.
+- `historical-bridge.json`, `historical-lock-snapshot.json`: exact unchanged checkpoint aliases/displays; not a replacement editable registry.
+- `historical-endpoints.json`: original-rule and retained endpoint projection, distinct from raw stage reexecution.
+- `NUMERICAL_AMENDMENT.md`: reviewed final-only additions; no threshold, population or frozen-contract change.
+- `REVIEW.md`, `REVIEW_RESULTS.json`: actual fresh review scope, anchored findings/dispositions and noncalibrated readiness judgments.
+- `COMPETITIVENESS.md`: grounded author-side ICML assessment and remaining decisive work.
+- `HANDOFF.md`: current release state, commands and continuation pointers.
+
+All raw source-location maps, clean-room packets, reviewer originals and failure
+logs remain outside the automatically publishable tree. AI assistance and human
+responsibility are disclosed in the paper and the project-root `AI_USE.md`.

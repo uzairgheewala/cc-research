@@ -1,5 +1,5 @@
 {
-  "schema": "q1.final.numbers/v1",
+  "schema": "q1.final.numbers/v2",
   "entries": {
     "delivery_benefit.lower": {
       "value": "1/5",
@@ -390,6 +390,343 @@
       "source": "S-CLOSEOUT",
       "selector": "/core_Copilot_only/settled_native_no_selected_answer_slots",
       "operation": "exact readback"
+    },
+    "method.input_rows": {
+      "value": "1000",
+      "source": "S-METHOD",
+      "selector": "/parameters/input_rows",
+      "operation": "read declared method parameter or count of explicit disclosed projection; source qualification as in methods.json"
+    },
+    "method.input_columns": {
+      "value": "5",
+      "source": "S-METHOD",
+      "selector": "/parameters/input_columns",
+      "operation": "read declared method parameter or count of explicit disclosed projection; source qualification as in methods.json"
+    },
+    "method.noise_x_radius": {
+      "value": "2",
+      "source": "S-METHOD",
+      "selector": "/parameters/noise_x_radius",
+      "operation": "read declared method parameter or count of explicit disclosed projection; source qualification as in methods.json"
+    },
+    "method.noise_other_radius": {
+      "value": "1",
+      "source": "S-METHOD",
+      "selector": "/parameters/noise_other_radius",
+      "operation": "read declared method parameter or count of explicit disclosed projection; source qualification as in methods.json"
+    },
+    "method.intervention_low": {
+      "value": "-1/2",
+      "source": "S-METHOD",
+      "selector": "/parameters/intervention_low",
+      "operation": "read declared method parameter or count of explicit disclosed projection; source qualification as in methods.json"
+    },
+    "method.intervention_high": {
+      "value": "1/2",
+      "source": "S-METHOD",
+      "selector": "/parameters/intervention_high",
+      "operation": "read declared method parameter or count of explicit disclosed projection; source qualification as in methods.json"
+    },
+    "method.direct_low": {
+      "value": "1/4",
+      "source": "S-METHOD",
+      "selector": "/parameters/direct_low",
+      "operation": "read declared method parameter or count of explicit disclosed projection; source qualification as in methods.json"
+    },
+    "method.direct_high": {
+      "value": "3/4",
+      "source": "S-METHOD",
+      "selector": "/parameters/direct_high",
+      "operation": "read declared method parameter or count of explicit disclosed projection; source qualification as in methods.json"
+    },
+    "method.chain_path_low": {
+      "value": "9/32",
+      "source": "S-METHOD",
+      "selector": "/parameters/chain_path_low",
+      "operation": "read declared method parameter or count of explicit disclosed projection; source qualification as in methods.json"
+    },
+    "method.chain_path_high": {
+      "value": "23/32",
+      "source": "S-METHOD",
+      "selector": "/parameters/chain_path_high",
+      "operation": "read declared method parameter or count of explicit disclosed projection; source qualification as in methods.json"
+    },
+    "method.collider_path_low": {
+      "value": "61/192",
+      "source": "S-METHOD",
+      "selector": "/parameters/collider_path_low",
+      "operation": "read declared method parameter or count of explicit disclosed projection; source qualification as in methods.json"
+    },
+    "method.collider_path_high": {
+      "value": "131/192",
+      "source": "S-METHOD",
+      "selector": "/parameters/collider_path_high",
+      "operation": "read declared method parameter or count of explicit disclosed projection; source qualification as in methods.json"
+    },
+    "method.condition_records": {
+      "value": "360",
+      "source": "S-METHOD",
+      "selector": "/parameters/condition_records",
+      "operation": "read declared method parameter or count of explicit disclosed projection; source qualification as in methods.json"
+    },
+    "method.missing_input_digests": {
+      "value": "8",
+      "source": "S-METHOD",
+      "selector": "/parameters/missing_input_digests",
+      "operation": "read declared method parameter or count of explicit disclosed projection; source qualification as in methods.json"
+    },
+    "method.admission_observations": {
+      "value": "19",
+      "source": "S-METHOD",
+      "selector": "/parameters/admission_observations",
+      "operation": "read declared method parameter or count of explicit disclosed projection; source qualification as in methods.json"
+    },
+    "method.quantum_exponent": {
+      "value": "40",
+      "source": "S-METHOD",
+      "selector": "/parameters/quantum_exponent",
+      "operation": "read declared method parameter or count of explicit disclosed projection; source qualification as in methods.json"
+    },
+    "method.parser_error_exponent": {
+      "value": "42",
+      "source": "S-METHOD",
+      "selector": "/parameters/parser_error_exponent",
+      "operation": "read declared method parameter or count of explicit disclosed projection; source qualification as in methods.json"
+    },
+    "hist.ab01.fci.authors": {
+      "value": "0.5784",
+      "display": "0.578",
+      "source": "S-HIST",
+      "selector": "/entries/hist.ab01.fci.authors",
+      "operation": "preserve original direct and exact locked {:.3f} display; no rescore"
+    },
+    "hist.ab01.fci.expect": {
+      "value": "0.3575",
+      "display": "0.357",
+      "source": "S-HIST",
+      "selector": "/entries/hist.ab01.fci.expect",
+      "operation": "preserve original direct and exact locked {:.3f} display; no rescore"
+    },
+    "hist.ab01.fci.gain": {
+      "value": "0.22090000000000004",
+      "display": "0.221",
+      "source": "S-HIST",
+      "selector": "/entries/hist.ab01.fci.gain",
+      "operation": "preserve original sub and exact locked {:.3f} display; no rescore"
+    },
+    "hist.ab06.matmcd.dv1": {
+      "value": "0.6855",
+      "display": "0.6855",
+      "source": "S-HIST",
+      "selector": "/entries/hist.ab06.matmcd.dv1",
+      "operation": "preserve original direct and exact locked {:.4f} display; no rescore"
+    },
+    "hist.ab06.matmcd.dv1-data": {
+      "value": "0.7199",
+      "display": "0.7199",
+      "source": "S-HIST",
+      "selector": "/entries/hist.ab06.matmcd.dv1-data",
+      "operation": "preserve original direct and exact locked {:.4f} display; no rescore"
+    },
+    "hist.ab06.p9.entered": {
+      "value": "4",
+      "display": "4",
+      "source": "S-HIST",
+      "selector": "/entries/hist.ab06.p9.entered",
+      "operation": "preserve original len and exact locked {:d} display; no rescore"
+    },
+    "hist.ab06.p9.losing": {
+      "value": "3",
+      "display": "3",
+      "source": "S-HIST",
+      "selector": "/entries/hist.ab06.p9.losing",
+      "operation": "preserve original len and exact locked {:d} display; no rescore"
+    },
+    "hist.ab06.p9.threshold": {
+      "value": "0.1",
+      "display": "0.10",
+      "source": "S-HIST",
+      "selector": "/entries/hist.ab06.p9.threshold",
+      "operation": "preserve original direct_regex_extract and exact locked {:.2f} display; no rescore"
+    },
+    "hist.ben13.cells": {
+      "value": "4",
+      "display": "4",
+      "source": "S-HIST",
+      "selector": "/entries/hist.ben13.cells",
+      "operation": "preserve original count_notnull and exact locked {:d} display; no rescore"
+    },
+    "hist.ben13.echo.max": {
+      "value": "0.9466399594383004",
+      "display": "0.95",
+      "source": "S-HIST",
+      "selector": "/entries/hist.ben13.echo.max",
+      "operation": "preserve original max and exact locked {:.2f} display; no rescore"
+    },
+    "hist.ben13.echo.min": {
+      "value": "0.9036754503541068",
+      "display": "0.90",
+      "source": "S-HIST",
+      "selector": "/entries/hist.ben13.echo.min",
+      "operation": "preserve original min and exact locked {:.2f} display; no rescore"
+    },
+    "hist.ben13.for.random-level": {
+      "value": "3",
+      "display": "3",
+      "source": "S-HIST",
+      "selector": "/entries/hist.ben13.for.random-level",
+      "operation": "preserve original count_notnull and exact locked {:d} display; no rescore"
+    },
+    "hist.ben13.reproduced": {
+      "value": "4",
+      "display": "4",
+      "source": "S-HIST",
+      "selector": "/entries/hist.ben13.reproduced",
+      "operation": "preserve original direct and exact locked {:d} display; no rescore"
+    },
+    "hist.bnd08.m3.data": {
+      "value": "20",
+      "display": "20",
+      "source": "S-HIST",
+      "selector": "/entries/hist.bnd08.m3.data",
+      "operation": "preserve original direct and exact locked {:d} display; no rescore"
+    },
+    "hist.bnd08.m3.labels": {
+      "value": "81",
+      "display": "81",
+      "source": "S-HIST",
+      "selector": "/entries/hist.bnd08.m3.labels",
+      "operation": "preserve original direct and exact locked {:d} display; no rescore"
+    },
+    "hist.bnd08.m3.n": {
+      "value": "101",
+      "display": "101",
+      "source": "S-HIST",
+      "selector": "/entries/hist.bnd08.m3.n",
+      "operation": "preserve original direct and exact locked {:d} display; no rescore"
+    },
+    "hist.cc.arms": {
+      "value": "30",
+      "display": "30",
+      "source": "S-HIST",
+      "selector": "/entries/hist.cc.arms",
+      "operation": "preserve original direct and exact locked {:d} display; no rescore"
+    },
+    "hist.cc.completed": {
+      "value": "22",
+      "display": "22",
+      "source": "S-HIST",
+      "selector": "/entries/hist.cc.completed",
+      "operation": "preserve original direct and exact locked {:d} display; no rescore"
+    },
+    "hist.cc.cyc.entered": {
+      "value": "8",
+      "display": "8",
+      "source": "S-HIST",
+      "selector": "/entries/hist.cc.cyc.entered",
+      "operation": "preserve original direct and exact locked {:d} display; no rescore"
+    },
+    "hist.cc.cyc.keyerr": {
+      "value": "8",
+      "display": "8",
+      "source": "S-HIST",
+      "selector": "/entries/hist.cc.cyc.keyerr",
+      "operation": "preserve original direct and exact locked {:d} display; no rescore"
+    },
+    "hist.cc.final-adj": {
+      "value": "0.3205338791017758",
+      "display": "0.321",
+      "source": "S-HIST",
+      "selector": "/entries/hist.cc.final-adj",
+      "operation": "preserve original direct and exact locked {:.3f} display; no rescore"
+    },
+    "hist.cc.s0-adj": {
+      "value": "0.5843334426074915",
+      "display": "0.584",
+      "source": "S-HIST",
+      "selector": "/entries/hist.cc.s0-adj",
+      "operation": "preserve original direct and exact locked {:.3f} display; no rescore"
+    },
+    "method.copilot_slots": {
+      "value": "240",
+      "source": "S-METHOD",
+      "selector": "/parameters/copilot_slots",
+      "operation": "count explicit product/condition records with the named qualified state; not independent datasets"
+    },
+    "method.mat_measured": {
+      "value": "102",
+      "source": "S-METHOD",
+      "selector": "/parameters/mat_measured",
+      "operation": "count explicit product/condition records with the named qualified state; not independent datasets"
+    },
+    "method.mat_censored": {
+      "value": "18",
+      "source": "S-METHOD",
+      "selector": "/parameters/mat_censored",
+      "operation": "count explicit product/condition records with the named qualified state; not independent datasets"
+    },
+    "endpoint.pre_labels": {
+      "value": "86",
+      "source": "S-HIST-ENDPOINT",
+      "selector": "/parameters/pre_labels",
+      "operation": "preserve original BND08 rule parameter or exact retained endpoint replay count"
+    },
+    "endpoint.pre_data": {
+      "value": "23",
+      "source": "S-HIST-ENDPOINT",
+      "selector": "/parameters/pre_data",
+      "operation": "preserve original BND08 rule parameter or exact retained endpoint replay count"
+    },
+    "endpoint.pre_n": {
+      "value": "109",
+      "source": "S-HIST-ENDPOINT",
+      "selector": "/parameters/pre_n",
+      "operation": "preserve original BND08 rule parameter or exact retained endpoint replay count"
+    },
+    "endpoint.pre_q95": {
+      "value": "63",
+      "source": "S-HIST-ENDPOINT",
+      "selector": "/parameters/pre_q95",
+      "operation": "preserve original BND08 rule parameter or exact retained endpoint replay count"
+    },
+    "endpoint.completed_q95": {
+      "value": "59",
+      "source": "S-HIST-ENDPOINT",
+      "selector": "/parameters/completed_q95",
+      "operation": "preserve original BND08 rule parameter or exact retained endpoint replay count"
+    },
+    "endpoint.minimum_n": {
+      "value": "30",
+      "source": "S-HIST-ENDPOINT",
+      "selector": "/parameters/minimum_n",
+      "operation": "preserve original BND08 rule parameter or exact retained endpoint replay count"
+    },
+    "endpoint.supported_share": {
+      "value": "0.8",
+      "source": "S-HIST-ENDPOINT",
+      "selector": "/parameters/supported_share",
+      "operation": "preserve original BND08 rule parameter or exact retained endpoint replay count",
+      "display": "0.8"
+    },
+    "endpoint.refuted_share": {
+      "value": "0.5",
+      "source": "S-HIST-ENDPOINT",
+      "selector": "/parameters/refuted_share",
+      "operation": "preserve original BND08 rule parameter or exact retained endpoint replay count",
+      "display": "0.5"
+    },
+    "endpoint.null_probability": {
+      "value": "0.5",
+      "source": "S-HIST-ENDPOINT",
+      "selector": "/parameters/null_probability",
+      "operation": "preserve original BND08 rule parameter or exact retained endpoint replay count",
+      "display": "0.5"
+    },
+    "endpoint.percentile_percent": {
+      "value": "95",
+      "source": "S-HIST-ENDPOINT",
+      "selector": "/parameters/percentile_percent",
+      "operation": "preserve original BND08 rule parameter or exact retained endpoint replay count"
     }
   },
   "checkpoint_contract_unchanged": true,

@@ -1,16 +1,47 @@
 {
-  "schema": "q1.final.validation/v1",
+  "schema": "q1.final.validation/v2",
   "date": "2026-11-25",
-  "state": "draft-candidate",
-  "source_base": "27a6394accf473dccedd46d4162743d4e283af3e",
-  "evidence_inputs": {
+  "tickets": [
+    "DLV-06",
+    "DLV-11"
+  ],
+  "state": "internally-reviewed-conditional-draft",
+  "source_base": "1c9e5a4b123120bfe684ea10bf65a3d07e51f56b",
+  "build_directory": "build/v2-reviewed/candidate-g6259uu0",
+  "build_receipt_sha256": "656a80202d7450d93e2f53cad052b401f975daa592021b36b8f2ab40fbf2ac3f",
+  "build_source_inputs": {
+    "README.md": "ebefe35c4a8cd7e41609b625f597d45ad7344e022dd87f0baef3d6c896e65449",
+    "VENUE.md": "9a1bd85193136e745d1ca16e002e247a67c0f07644a11c042d5669455b906aa9",
+    "abstract.tex": "4dd11cfe6563c529a90f5a679c6849b2621daa7b7714461fcc69775192a85d9d",
+    "appendices.tex": "075b6b98723bee5c7857f145ed924d9210051f15da26969711d3d2034b19eefb",
+    "bounds.tex": "791f2fe6f26eccc8fa83c642f0e89b722f8043c9198807fc78ee40d9a6254e42",
+    "build.py": "fc62581cc46cef74e255f9c2131890ef1ea6a974dce8161d47316a90500b7391",
+    "check.py": "853d9896d1e701445537f9bbdb8d018477e920037d97728a9a579f5134c2d236",
+    "claims.json": "b13274c31782613f1e9fd54f24335942af51c0570939ce26f280016722fc0022",
     "cohort.json": "31a7ba4079670a8fe4ab6041747787270a2a3b65815bffdd8f045cad01938dc9",
-    "numbers.json": "8eaaf350053d4b6fd97b28bd640e91341e86ee0ea3db799a5b14e238efcfb6ae",
+    "coverage-table.tex": "6fb7e0863737d7c5fb689b170776558535c20b723fdc353fe33bfdf70348a0e3",
     "coverage.json": "8e8021443605d1f46a6271713050b266f77c11eb7068be1cbb2c2b64eea6e492",
+    "disclosures.tex": "1942a8b6ad63a328020345b18f0642d74b79e4d3941ebf0f73d98019d14cc96c",
+    "figure-data.json": "e68b617f6e958bc8092d55d609286ac1a752b42b5263791dfb32a89837733956",
+    "historical-appendix.tex": "fa41a391d1ed1b454b9ea957f7f6eabd5e6800139679c96e8df9d652faeecf66",
+    "historical-bridge.json": "190a4f4456f9f4e8ddb1c9518961e72b6525aa7693766d0102ea084459df6303",
+    "historical-endpoints.json": "7c3066f14725a31ceda551dbdf0482da7c49c7bdf0c2b2bd018362f4255927b7",
+    "historical-lock-snapshot.json": "7b93a682f57c84e2cd7ec839037b4f76e9eaef83b0e4adb06e4b249d0c734530",
+    "icml.tex": "c711a556f1923fec516cfe6074ff2afcbb197bfc01534209bf9d05b539d2f5e0",
+    "literature.json": "810eee7a82cfab69247401775147e8e418b723063ea0f0cf1d0a65f175ea3723",
+    "macros.tex": "437a38304401471d6fedec7e13dc5f580ec64857b279733f77d5f804835a52f5",
+    "manuscript.tex": "54baac0256e475308f222f10837fa9b295bf06e4e19916ebc954fb7cb6f54f7f",
+    "method-appendix.tex": "176bed44033aa49ecbe4b9a07db91b23859b7c4ec8745536ccf26a193a918e14",
+    "methods.json": "d3ae74881ba58f73d20bdf71bea2cac438da14dbe71ab28265fc0a7d078dabe3",
+    "numbers.json": "5b327efe5c0398082dffa6dc8e0075bb02e13c86e4df553f40fff7b261db1134",
+    "numbers.tex": "109bd4720e838600c495a99b7bd37b80bb7735586f7936768c576c23b5807827",
+    "references.bib": "f80f00bfe8ce0f30bac20565bd44168345c89a2632fe182a6e208ba34dc9d32d",
+    "report.tex": "7398c5e3bbe1b37fca3cb489e454415f8692494f9f9e492b338533947801425f",
+    "sources.json": "6d51a5f596e2dfbf762adb8a0be88336fbbb41ef627161289c83999c802bfd50",
     "suffixes.json": "09eb63714f59da137a4e5032895fdbca7e55399330c845ad4882e424aa218120",
-    "claims.json": "4c8a62bafc0618daf63ad256a6f2d3f76d52cf0c78144b3c0389837825c5e18c",
-    "sources.json": "d3555bf8b2902d4870cf65a86d537800f95d3a6e60f78433c6761c42707addf3",
-    "figure-data.json": "e68b617f6e958bc8092d55d609286ac1a752b42b5263791dfb32a89837733956"
+    "templates.json": "7d4d8c2f81915c96bd01a0991caba2630949bd846ccb75a1ed5bb2f87e312f62",
+    "preparation/check.py": "94a0aa45409d569558b47caca6cb3a02fc53e95a520907690642550241ef9a3e",
+    "preparation/admission.py": "7cb38892fca0868620d3c375b9544b9c8dcd3451787a4f1b9c5d0165c1715a18"
   },
   "projection_checks": {
     "checks": "passed",
@@ -20,35 +51,46 @@
     "complete_suffix_pairs": 11,
     "claim_anchors": 9,
     "raw_source_qualification": "not reproduced by this check",
-    "independent_manuscript_review": "pending",
-    "public_evidence_closure": false
-  },
-  "mutation_challenges": {
-    "sound_control_passed": true,
-    "planted_corruptions": 7,
-    "rejected": 7,
-    "scope": "deterministic projection checks, not reviewer calibration"
+    "independent_manuscript_review": "not certified by this calculation",
+    "public_evidence_closure": false,
+    "inputs": {
+      "cohort.json": "31a7ba4079670a8fe4ab6041747787270a2a3b65815bffdd8f045cad01938dc9",
+      "numbers.json": "5b327efe5c0398082dffa6dc8e0075bb02e13c86e4df553f40fff7b261db1134",
+      "coverage.json": "8e8021443605d1f46a6271713050b266f77c11eb7068be1cbb2c2b64eea6e492",
+      "suffixes.json": "09eb63714f59da137a4e5032895fdbca7e55399330c845ad4882e424aa218120",
+      "claims.json": "b13274c31782613f1e9fd54f24335942af51c0570939ce26f280016722fc0022",
+      "sources.json": "6d51a5f596e2dfbf762adb8a0be88336fbbb41ef627161289c83999c802bfd50",
+      "figure-data.json": "e68b617f6e958bc8092d55d609286ac1a752b42b5263791dfb32a89837733956"
+    }
   },
   "builds": {
     "report": {
-      "pdf_sha256": "60bac36a36d83f9809cc63a14207a9be6324ef53145e8edffcca2e4c9cf2ba9f",
-      "pdf_bytes": 88960,
-      "pages": 15,
+      "pdf_sha256": "317de0803923c46ca8b9e610bafed7213551600310e448cceecdb759a9182216",
+      "pdf_bytes": 125229,
+      "pages": 23,
       "main_last_page": null,
-      "source_zip_sha256": "aeb0b78a1ac4a500c1e147d5f8a7663163c9a18d0f3502ba26053edc59d42d7d",
+      "source_zip_sha256": "cdaa26f3d4107d4d991d800a268ef2559da3581d754e567f01e343d691e1ae2f",
       "engine": "xelatex.EXE",
-      "layout_warnings": []
+      "layout_warnings": [
+        "Underfull \\hbox (badness 1552) in paragraph at lines 156--157",
+        "Underfull \\hbox (badness 2735) in paragraph at lines 157--157",
+        "Underfull \\hbox (badness 5331) in paragraph at lines 158--158",
+        "Underfull \\hbox (badness 10000) in paragraph at lines 159--159",
+        "Underfull \\hbox (badness 6708) in paragraph at lines 159--160",
+        "Underfull \\hbox (badness 5924) in paragraph at lines 160--161"
+      ]
     },
     "icml": {
-      "pdf_sha256": "c8e3360ac73a2b7e2759c3270cd8a153c6a0a3b041e293851f667086761dc9f7",
-      "pdf_bytes": 235522,
-      "pages": 9,
-      "main_last_page": 5,
-      "source_zip_sha256": "96b1c404a4a208b6f9424e23c77de46f40f2781b6553c7595928c7fffa31ca68",
+      "pdf_sha256": "0b9400744c56bbc5884a9b4449a9b8659739cd69ad6366d2bd31ce4bc01e440b",
+      "pdf_bytes": 303851,
+      "pages": 14,
+      "main_last_page": 6,
+      "source_zip_sha256": "72be3ace01c3120cb633f8267bb3c0b1f4704e48dd0b042816998642caf0ddfa",
       "engine": "pdflatex.EXE",
       "layout_warnings": [
         "Underfull \\vbox (badness 10000) has occurred while \\output is active []",
         "Underfull \\vbox (badness 10000) has occurred while \\output is active []",
+        "Underfull \\vbox (badness 3612) has occurred while \\output is active []",
         "Underfull \\vbox (badness 10000) has occurred while \\output is active []",
         "Underfull \\vbox (badness 10000) has occurred while \\output is active []",
         "Underfull \\vbox (badness 10000) has occurred while \\output is active []",
@@ -59,18 +101,24 @@
   },
   "source_bundle_inspection": {
     "report": {
-      "entries": 24,
+      "members": 34,
       "isolated_projection_check": "passed",
-      "private_paths_or_git_history_found": false
+      "detached_complete_build": "passed",
+      "detached_build_receipt_sha256": "1a0c02305984da5a1dfa51f50f4e5b7a205c841bdca16164b1354b4068532067",
+      "scope": "portable manuscript projections/build only; not original native reproduction",
+      "archive_path_and_history_scan": "passed"
     },
     "icml": {
-      "entries": 27,
+      "members": 37,
       "isolated_projection_check": "passed",
-      "private_paths_or_git_history_found": false
+      "detached_complete_build": "passed",
+      "detached_build_receipt_sha256": "34e20e49767ac03da18810b1930558c4065e77b3151189fef8c330dfeed49eb4",
+      "scope": "portable manuscript projections/build only; not original native reproduction",
+      "archive_path_and_history_scan": "passed"
     }
   },
   "visual_review": {
-    "review_kind": "author-exposed visual inspection",
+    "kind": "author-exposed root inspection, not fresh blinded page review",
     "report_pages": [
       1,
       2,
@@ -86,7 +134,15 @@
       12,
       13,
       14,
-      15
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
     ],
     "icml_pages": [
       1,
@@ -97,20 +153,85 @@
       6,
       7,
       8,
-      9
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
     ],
-    "report_pages_1_to_7": "inspected then final raster hashes confirmed identical",
-    "other_pages": "final rendered pages inspected",
-    "detected_overlaps": "course-specific mechanism figure overlap corrected and rerendered",
-    "final_visible_clipping_overlap_or_missing_citations": false,
-    "scientific_panel_review": false
+    "final_raster_comparison": {
+      "report": {
+        "pages": 23,
+        "changed_rendered_pages": [
+          "page-07.png"
+        ],
+        "unchanged_pages_identical": 22
+      },
+      "icml": {
+        "pages": 14,
+        "changed_rendered_pages": [
+          "page-04.png",
+          "page-05.png"
+        ],
+        "unchanged_pages_identical": 12
+      }
+    },
+    "procedure": "Inspected all 37 prior-build pages, then every changed final raster; unchanged page raster hashes match exactly.",
+    "visible_clipping_or_overlap_found": false,
+    "unresolved_citations_or_references": false,
+    "overfull_boxes": 0,
+    "underfull_warnings": "retained in build receipt; inspected as layout warnings, not hidden"
   },
-  "workbench_packet_draft": "e127ee9971a37d6517407811767e86a39bfac2d699ba10becc4260994908c724",
-  "prepared_investigations": 7,
-  "completed_independent_manuscript_reviews": 0,
+  "fresh_author_side_reviews": 7,
+  "review_summary_sha256": "5f6bde1d1a42e9eef64414d73bcd3ad0e922fbcdc0cf65e8cd03c2bddd6593ca",
+  "reviewer_limits": "Version-bound, correlated in-app AI contexts; no acceptance calibration or independent human validation. Final root amendments are separately identified in REVIEW.md.",
+  "preservation": {
+    "prior_final_registry_entries_unchanged": 65,
+    "original_cohort_ranges_and_weights_unchanged": true,
+    "unchanged_projection_files": [
+      "cohort.json",
+      "coverage.json",
+      "suffixes.json",
+      "figure-data.json"
+    ],
+    "checkpoint_diff_empty": true,
+    "checkpoint_contract": "78 entries / 13 sources / 19 frozen files; contract, locked numbers and zero-error/zero-warning lint passed"
+  },
+  "new_binding_challenges": {
+    "sound_final_bundle": "passed separately",
+    "mutations": [
+      {
+        "case": "method-change",
+        "rejected": true,
+        "expected_failure": "changed local source S-METHOD"
+      },
+      {
+        "case": "historical-display",
+        "rejected": true,
+        "expected_failure": "historical display"
+      },
+      {
+        "case": "endpoint-quantile",
+        "rejected": true,
+        "expected_failure": "historical binomial point rule"
+      }
+    ],
+    "scope": "new final-only local-source, locked-display and exact-binomial contracts; not reviewer calibration"
+  },
+  "admission_differential_cases": 1536,
+  "admission_scope": "Fresh reserved challenge versus supplied original fragment; not held-out native safeguard validation.",
   "raw_native_reproduction_completed_by_this_pass": false,
   "public_evidence_closure": false,
-  "repo_commit_gate": "must pass against the exact staged tree; console receipt retained locally",
+  "human_scientific_approval": false,
+  "scientific_release": false,
   "published": false,
-  "submitted": false
+  "submitted": false,
+  "repository_gate": "Required exact-index checks and pre-commit hook must pass; local console receipts retained with the campaign.",
+  "remaining_gates": [
+    "Audience-compatible original source/input/receiving/runtime/rights qualification",
+    "Independent human scientific scrutiny",
+    "Novelty/significance judgment against current closest work",
+    "Concrete conference anonymity/eligibility/policy release checks"
+  ]
 }

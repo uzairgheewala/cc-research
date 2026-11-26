@@ -2,6 +2,51 @@
 
 Tickets: DLV-06, DLV-11. 25 November 2026.
 
+## Latest: methods-incorporated revision and fresh review
+
+Both editions now incorporate the indispensable source/condition/support/rule
+methodology, corrected direct/path denials and nonsharp-bound wording, updated
+closest work, concrete control map, clear units/branch labels and the historical
+endpoint table. All original six enclosures and checkpoint bytes are unchanged.
+The final-only numerical amendment is explicit in NUMERICAL_AMENDMENT.md.
+
+Seven fresh author-side review turns are complete: causal/statistical, software,
+novelty/synthesis, main reader, appendix reader, reserved challenge and a focused resolution-interpretation challenge. Read
+REVIEW.md and REVIEW_RESULTS.json for exact versions, ratings and dispositions.
+The reviews are correlated AI investigations, not human committee reviews or
+calibrated acceptance predictions. The ICML assessment is COMPETITIVENESS.md:
+credible scoped contribution, with significance and evidence access still the
+main weaknesses. No new experiment or paid external dispatch was run.
+
+VALIDATION.json identifies the final local PDFs/source ZIPs, actual checks and
+visual state. The stable artifacts are `build/v2-reviewed/report.pdf`,
+`build/v2-reviewed/icml.pdf` and the corresponding `*-sources.zip` files.
+The course PDF has 23 pages; ICML has six main pages and 14 pages in total.
+Both final source ZIPs passed isolated checks and complete detached builds.
+All 37 final pages were inspected directly or confirmed raster-identical to
+inspected pages; final overfull-box and unresolved-reference counts are zero. The course compiler is XeLaTeX; the ICML compiler is pdfLaTeX.
+Both remain internally reviewed conditional drafts, not published, submitted
+or human-scientifically approved releases. Do not call the source bundle full
+native reproduction. Original generator/receiving qualification, served versions,
+MAT states, audience rights and independent human scrutiny remain open.
+
+Private campaign, packet failures, seven raw reviews, source custody, build and
+archive logs are in the sibling workspace's
+`.tooling/q1-paper-revision-2026-11-25/`. Scientific-v2 had an omitted-cohort/name
+collision; scientific-v3 and challenge-v1 separated the programs and passed both
+commands. Capsule-v7 corrects only the nested README relative to challenged v6.
+Reviewer instructions and accounting are in CAMPAIGN.md. Do not erase or rerun
+over earlier packet directories. No confidential IP reference repository is
+needed to continue this manuscript work.
+
+Next work should target existing-record evidence closure and human scientific
+review before deciding a fresh validation study. A stronger ICML case needs a
+scientifically useful residual contribution against ACED-v2, Evidence Binding,
+Heuresis and CausalVerify; more prose or simulated consensus cannot supply it.
+Publication/PR/submission and new spending remain separate concrete actions.
+
+## Previous preparation milestone (superseded for current manuscript state)
+
 ## Latest: methodological incorporation preparation
 
 The next preparation milestone is in `preparation/`. Read
