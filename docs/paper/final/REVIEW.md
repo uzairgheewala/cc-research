@@ -23,7 +23,8 @@ they do not automatically review this newly combined argument.
 Packets must bind the exact manuscript and evidence projection hashes. Initial
 packets omit this assessment, author defenses and other reviewer verdicts.
 Every finding needs a draft location, affected claim, supporting reasoning or
-evidence, scientific consequence and a possible resolution. No finding is valid.
+evidence, scientific consequence and a possible resolution. An explicit
+no-finding result is valid.
 
 | Coverage | Concrete investigation | Completion evidence |
 |---|---|---|

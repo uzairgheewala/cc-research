@@ -2,6 +2,32 @@
 
 Tickets: DLV-06, DLV-11. 25 November 2026.
 
+## Latest: methodological incorporation preparation
+
+The next preparation milestone is in `preparation/`. Read
+`preparation/README.md`, `METHODS.md`, `ADJUDICATION.md` and
+`INCORPORATION_PLAN.md` there before following the older continuation list below.
+The core source methods, condition-level reconstruction, frozen admission-rule
+recovery, historical replay and closest-work comparison are now prepared for
+incorporation. Three fresh methods-readiness reviews are complete; their actual
+coverage and limitations are recorded. This is not a full independent paper pass.
+
+The canonical manuscript and its numerical files are unchanged by this
+preparation milestone. The previous PDFs remain first-draft builds. Two accepted
+wording defects must be corrected during incorporation: the direct/path No
+example and what a nonsharp enclosure crossing zero implies. Related work must
+also incorporate the newly identified closest comparisons. No new PDF, visual
+approval, scientific release, native experiment, remote operation or submission
+is claimed here. Audience-complete evidence closure and a fresh challenge of
+the repaired checker/admission reconstruction remain open.
+
+Private working records are in the sibling workspace's
+`.tooling/q1-paper-methods-readiness-2026-11-25/`: immutable packet versions,
+original reviewer outputs, source custody, source repairs, reconstruction logs,
+semantic challenge copies and workbench snapshots. The frozen v3 packet received
+the initial reviews; v5 contains the root repairs. Do not transfer v3 review
+approval to v5 or label root regressions independent rechecks.
+
 The completed Q1 execution and supplied editorial handoff now have a first
 full-report source in this directory. `report.tex` uses the course template;
 `icml.tex` selects a shorter version of the same argument using the official

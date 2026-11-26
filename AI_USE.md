@@ -112,3 +112,42 @@ correctness, independence of simulated reviewers or whole-paper native replay.
 See `docs/paper/q1/POST_SUBMISSION_AUDIT.md` and the archive's review receipts for
 the precise remaining checks. The author confirmed submitting the report and combined code ZIP. The
 submission record identifies the local artifacts and the level of confirmation.
+
+## Final-report preparation update — 25 November 2026
+
+AI assistance now also covers the first full-Q1 report and shorter conference
+candidate, reconstruction of the new assigned-cohort and mechanism evidence,
+reference-model derivations, runtime/delivery qualification, a closest-work
+comparison and three fresh-context methods-readiness reviews. Three source
+preparation agents worked for two turns each with author/source context. They
+are not counted as blind manuscript reviewers. Later fresh reviewers received
+sanitized, version-bound packets and separately investigated causal/statistical
+methods, experimental/software reconstruction, and novelty/combined significance.
+
+The author directed the scope and approved autonomous preparation. AI did not
+supply new human scientific approval, native experimental outcomes or a calibrated
+acceptance forecast. The reviewers shared a model family and disclosed missing
+raw evidence and unavailable served-model versions. Their findings led to a
+stronger portable checker, recovery of the actual bounded admission rule,
+narrower interpretation requirements and a methods-incorporation plan. Root
+software regressions are separate from independent reviewer calibration. The
+campaign's call-accounting ambiguity is recorded in its adjudication, rather
+than describing every reviewer as uniformly budget-compliant.
+
+Selected pages of **Continue W2 audit protocol** and **Audit commit workflow and
+repo** were directly retrieved for this update. This is bounded access to those
+two conversations, not recovery of every historical message. The following
+additional important excerpts were verified against user messages; snippets are
+verbatim, with only the first sentence used for the dossier instruction:
+
+> “Great yes, let’s walk through the complete E1 and E2 examples with the exact information packets, common state, Native boundaries, references and measurements, then close the remaining contract choices and proceed to the bounded build”
+
+> “Great yes, let’s walk through the eight mechanism dossiers with concrete examples, what we can soundly claim in the Q1 paper, what remains unresolved, and exactly how each finding informs what we should build and test in Q2.”
+
+> “Ok great let's prepare a self-contained kickoff prompt for the separate Codex project to extract the generic tools without carrying over private IP, build the reviewer system, and use the Crucis paper as the first test case”
+
+These prompts explain the example-led design, bounded implementation and review
+process without exposing private tooling or unrelated records. The final-report
+methods package records its exact validation scope. No new native/model campaign
+or paid external dispatch was performed for this update. AI model calls made
+inside the studied causal-discovery systems remain a separate experimental role.
