@@ -1,3 +1,27 @@
+# Proposed next refinement order — 26 November 2026
+
+Tickets: DLV-06, DLV-11. REFINEMENT_PLAN_V1.md and JSON define the proposed
+remaining DAG after the contribution/presentation challenge. Proposal only;
+no implementation, manuscript revision, scientific result or new study follows.
+The plan preserves original framework/auditor-validation/multi-system goals.
+
+Parallel first tracks: existing-record C/T/W/claim qualification; primary
+closest-work increment; rights/access preparation. Join a worked reusable audit
+and combined argument before adopting distinct course and ICML narratives.
+Then freeze drafts for scoped fresh review, adjudication, inspected builds and
+actual authorized human/outside scrutiny. The study decision permits existing
+sufficiency, a concrete new-Q1 proposal, or insufficient basis. It cannot mark
+an unmet original goal achieved by quietly narrowing it.
+
+The course package can finish independently of a later conference-strength
+study. New paid/native study, exact-recipient sharing and remote release still
+require their concrete authorities. Current scientific artifacts and prior
+receipts remain unchanged. The previous action DAG's pending integration/build
+labels do not undo the completed v3 work. Follow the new plan only after adoption;
+its structural checker does not establish scientific or implementation acceptance.
+
+Private planning receipt: sibling .tooling/q1-refinement-plan-2026-11-26/.
+
 # Current: ICML contribution and presentation challenged — 26 November 2026
 
 Tickets: DLV-06, DLV-11. Canonical current PDFs/sourceZIPs remain in

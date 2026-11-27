@@ -287,3 +287,15 @@ Existing compatible build checks were reused; required staged-tree and hook
 checks apply to the documentation commit. Public searches were capped and
 selected reading was not an exhaustive literature review. Contexts share models,
 tools and framing; no human validation or acceptance probability is claimed.
+
+## Q1 refinement planning — 26 November 2026
+
+Important author request: "work out a plan" to refine the drafts and resolve
+remaining challenges. AI inspected current instructions, challenge findings,
+previous plans and reusable-tool/calibration scope, then prepared a proposed
+remaining DAG with bundle outputs, acceptance evidence, ownership, parallel work
+and conditional study/release gates. Structural checks cover dependencies,
+finding coverage, conditional study authority and unchanged input pins.
+No manuscript, registry or PDF changed; no new study or reviewer dispatch ran.
+Planning is not execution or scientific acceptance. Existing compatible evidence
+checks remain reusable, with actual scope and limits preserved.
