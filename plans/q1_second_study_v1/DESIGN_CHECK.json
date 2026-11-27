@@ -1,0 +1,123 @@
+{
+  "schema": "q1.second_study.design_check/v1",
+  "tickets": [
+    "DLV-06",
+    "DLV-08",
+    "DLV-09",
+    "DLV-10",
+    "DLV-11"
+  ],
+  "scope": "design arithmetic and optional exact ideal-law algebra only",
+  "design": {
+    "assigned_suffix_obligations": 244,
+    "optional_physical_send_ceiling": 160,
+    "optional_request_liability_USD": "576/25",
+    "optional_hard_cap_USD": "25",
+    "field_accuracy_certified": false
+  },
+  "checker_controls": {
+    "rejected_design_mutations": 5,
+    "analytic_controls": 4
+  },
+  "datasets_drawn": 0,
+  "native_fits": 0,
+  "provider_sends": 0,
+  "execution_authority": false,
+  "input_sha256": {
+    "protocol.json": "9f14a5a95f5a86e8b94263f71c9c69eb0f4676812e65f1ba32b78fcc6e66784c",
+    "budget.json": "2aac69a968bd006f2e510d206838715fb53b9f01087fc228b378f78d9aa18bd8",
+    "check_design.py": "74bf5f6edcdd7caed4d22c27f53dd90d9f1e27d1edc134c1d8ff44233a2c341b"
+  },
+  "algebra": [
+    {
+      "family": "F1",
+      "nodes": 6,
+      "conditional_independences_checked": 240,
+      "failures": [],
+      "ideal_gaussian_faithful": true,
+      "natural_X_to_Y_mean_contrast": "1",
+      "natural_doX_Y_variance": "2",
+      "same_queried_marginal_direct_countermodel": {
+        "Y": "1*X + independent Gaussian noise",
+        "noise_variance": "2",
+        "scope": "same do(X) marginal of Y only, not the full observed joint law"
+      },
+      "full_clamp_X_to_A_mean_contrast": "1"
+    },
+    {
+      "family": "F2",
+      "nodes": 7,
+      "conditional_independences_checked": 672,
+      "failures": [],
+      "ideal_gaussian_faithful": true,
+      "natural_X_to_Y_mean_contrast": "2",
+      "natural_doX_Y_variance": "3",
+      "same_queried_marginal_direct_countermodel": {
+        "Y": "2*X + independent Gaussian noise",
+        "noise_variance": "3",
+        "scope": "same do(X) marginal of Y only, not the full observed joint law"
+      },
+      "full_clamp_X_to_A_mean_contrast": "1"
+    },
+    {
+      "family": "F3",
+      "nodes": 7,
+      "conditional_independences_checked": 672,
+      "failures": [],
+      "ideal_gaussian_faithful": true,
+      "natural_X_to_Y_mean_contrast": "1",
+      "natural_doX_Y_variance": "3",
+      "same_queried_marginal_direct_countermodel": {
+        "Y": "1*X + independent Gaussian noise",
+        "noise_variance": "3",
+        "scope": "same do(X) marginal of Y only, not the full observed joint law"
+      },
+      "full_clamp_X_to_A_mean_contrast": "1"
+    },
+    {
+      "family": "F4",
+      "nodes": 8,
+      "conditional_independences_checked": 1792,
+      "failures": [],
+      "ideal_gaussian_faithful": true,
+      "natural_X_to_Y_mean_contrast": "1",
+      "natural_doX_Y_variance": "4",
+      "same_queried_marginal_direct_countermodel": {
+        "Y": "1*X + independent Gaussian noise",
+        "noise_variance": "4",
+        "scope": "same do(X) marginal of Y only, not the full observed joint law"
+      },
+      "full_clamp_X_to_A_mean_contrast": "1"
+    },
+    {
+      "family": "G1",
+      "nodes": 9,
+      "conditional_independences_checked": 4608,
+      "failures": [],
+      "ideal_gaussian_faithful": true,
+      "natural_X_to_Y_mean_contrast": "1",
+      "natural_doX_Y_variance": "3",
+      "same_queried_marginal_direct_countermodel": {
+        "Y": "1*X + independent Gaussian noise",
+        "noise_variance": "3",
+        "scope": "same do(X) marginal of Y only, not the full observed joint law"
+      },
+      "full_clamp_X_to_A_mean_contrast": "1"
+    },
+    {
+      "family": "G2",
+      "nodes": 10,
+      "conditional_independences_checked": 11520,
+      "failures": [],
+      "ideal_gaussian_faithful": true,
+      "natural_X_to_Y_mean_contrast": "5/2",
+      "natural_doX_Y_variance": "25/4",
+      "same_queried_marginal_direct_countermodel": {
+        "Y": "5/2*X + independent Gaussian noise",
+        "noise_variance": "25/4",
+        "scope": "same do(X) marginal of Y only, not the full observed joint law"
+      },
+      "full_clamp_X_to_A_mean_contrast": "1"
+    }
+  ]
+}

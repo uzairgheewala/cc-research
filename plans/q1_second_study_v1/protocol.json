@@ -1,0 +1,731 @@
+{
+  "schema": "q1.second_study.protocol/v1",
+  "id": "Q1-S2-CANDIDATE-2026-11-26",
+  "date": "2026-11-26",
+  "tickets": [
+    "DLV-06",
+    "DLV-08",
+    "DLV-09",
+    "DLV-10",
+    "DLV-11"
+  ],
+  "status": "candidate; execution held; scientific sources not sampled",
+  "authority": {
+    "design_only": true,
+    "new_draws": false,
+    "native_fits": false,
+    "model_requests": false,
+    "spending": false,
+    "publication": false,
+    "outside_scrutiny": false
+  },
+  "pins": {
+    "research_base": "08a5a98f25eed46a27ff524f41389f4cad8cbc85",
+    "crucis": "2db1021c98c7aeeb234cee9b53d32b4f1c3b3879",
+    "copilot_baseline": "a31aa7c",
+    "matmcd": "ef2c3ecad0f5ddb9c3d20a8523c2c1043d213190",
+    "causal_learn": "0.1.4.8; source metadata only, runtime qualification held"
+  },
+  "sampling": {
+    "frame": "purposive finite recipes; fresh tables conditional on recipes",
+    "rows": 1000,
+    "noise": "independent ideal standard Gaussian; PRNG/serialization separately qualified",
+    "arms_are_independent_worlds": false,
+    "main_role_by_slot": [
+      "mediated",
+      "mediated",
+      "mediated",
+      "false_reverse",
+      "sound_direct",
+      "sound_direct"
+    ],
+    "challenge_role_by_slot": [
+      "mediated",
+      "mediated",
+      "false_reverse",
+      "sound_direct"
+    ],
+    "pilot": "one distinct exposed table from each F family; not part of main or protected set",
+    "seed_generation": "not performed; later custody outside shared workspace",
+    "variable_names": "exact listed ASCII names; require exact node matches; do not use substring regex matching as node identity",
+    "families": [
+      {
+        "id": "F1",
+        "order": [
+          "X",
+          "A",
+          "Y",
+          "B",
+          "C",
+          "N"
+        ],
+        "edges": [
+          {
+            "from": "X",
+            "to": "A",
+            "coefficient": "1"
+          },
+          {
+            "from": "A",
+            "to": "Y",
+            "coefficient": "1"
+          },
+          {
+            "from": "X",
+            "to": "B",
+            "coefficient": "1"
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "coefficient": "1"
+          }
+        ],
+        "datasets": 6,
+        "role": "main",
+        "total_mean_contrast": "1",
+        "noise_variances": [
+          {
+            "node": "X",
+            "variance": "1"
+          },
+          {
+            "node": "A",
+            "variance": "1"
+          },
+          {
+            "node": "Y",
+            "variance": "1"
+          },
+          {
+            "node": "B",
+            "variance": "1"
+          },
+          {
+            "node": "C",
+            "variance": "1"
+          },
+          {
+            "node": "N",
+            "variance": "1"
+          }
+        ]
+      },
+      {
+        "id": "F2",
+        "order": [
+          "X",
+          "A",
+          "B",
+          "Y",
+          "C",
+          "D",
+          "N"
+        ],
+        "edges": [
+          {
+            "from": "X",
+            "to": "A",
+            "coefficient": "1"
+          },
+          {
+            "from": "X",
+            "to": "B",
+            "coefficient": "1"
+          },
+          {
+            "from": "A",
+            "to": "Y",
+            "coefficient": "1"
+          },
+          {
+            "from": "B",
+            "to": "Y",
+            "coefficient": "1"
+          },
+          {
+            "from": "A",
+            "to": "C",
+            "coefficient": "1"
+          },
+          {
+            "from": "B",
+            "to": "D",
+            "coefficient": "1"
+          }
+        ],
+        "datasets": 6,
+        "role": "main",
+        "total_mean_contrast": "2",
+        "noise_variances": [
+          {
+            "node": "X",
+            "variance": "1"
+          },
+          {
+            "node": "A",
+            "variance": "1"
+          },
+          {
+            "node": "B",
+            "variance": "1"
+          },
+          {
+            "node": "Y",
+            "variance": "1"
+          },
+          {
+            "node": "C",
+            "variance": "1"
+          },
+          {
+            "node": "D",
+            "variance": "1"
+          },
+          {
+            "node": "N",
+            "variance": "1"
+          }
+        ]
+      },
+      {
+        "id": "F3",
+        "order": [
+          "X",
+          "Z",
+          "A",
+          "Y",
+          "B",
+          "C",
+          "N"
+        ],
+        "edges": [
+          {
+            "from": "X",
+            "to": "A",
+            "coefficient": "1"
+          },
+          {
+            "from": "Z",
+            "to": "A",
+            "coefficient": "1"
+          },
+          {
+            "from": "A",
+            "to": "Y",
+            "coefficient": "1"
+          },
+          {
+            "from": "Z",
+            "to": "B",
+            "coefficient": "1"
+          },
+          {
+            "from": "Y",
+            "to": "C",
+            "coefficient": "1"
+          }
+        ],
+        "datasets": 6,
+        "role": "main",
+        "total_mean_contrast": "1",
+        "noise_variances": [
+          {
+            "node": "X",
+            "variance": "1"
+          },
+          {
+            "node": "Z",
+            "variance": "1"
+          },
+          {
+            "node": "A",
+            "variance": "1"
+          },
+          {
+            "node": "Y",
+            "variance": "1"
+          },
+          {
+            "node": "B",
+            "variance": "1"
+          },
+          {
+            "node": "C",
+            "variance": "1"
+          },
+          {
+            "node": "N",
+            "variance": "1"
+          }
+        ]
+      },
+      {
+        "id": "F4",
+        "order": [
+          "X",
+          "Z",
+          "A",
+          "B",
+          "Y",
+          "C",
+          "D",
+          "N"
+        ],
+        "edges": [
+          {
+            "from": "X",
+            "to": "A",
+            "coefficient": "1"
+          },
+          {
+            "from": "Z",
+            "to": "B",
+            "coefficient": "1"
+          },
+          {
+            "from": "A",
+            "to": "Y",
+            "coefficient": "1"
+          },
+          {
+            "from": "B",
+            "to": "Y",
+            "coefficient": "1"
+          },
+          {
+            "from": "X",
+            "to": "C",
+            "coefficient": "1"
+          },
+          {
+            "from": "Z",
+            "to": "C",
+            "coefficient": "1"
+          },
+          {
+            "from": "C",
+            "to": "D",
+            "coefficient": "1"
+          }
+        ],
+        "datasets": 6,
+        "role": "main",
+        "total_mean_contrast": "1",
+        "noise_variances": [
+          {
+            "node": "X",
+            "variance": "1"
+          },
+          {
+            "node": "Z",
+            "variance": "1"
+          },
+          {
+            "node": "A",
+            "variance": "1"
+          },
+          {
+            "node": "B",
+            "variance": "1"
+          },
+          {
+            "node": "Y",
+            "variance": "1"
+          },
+          {
+            "node": "C",
+            "variance": "1"
+          },
+          {
+            "node": "D",
+            "variance": "1"
+          },
+          {
+            "node": "N",
+            "variance": "1"
+          }
+        ]
+      },
+      {
+        "id": "G1",
+        "order": [
+          "X",
+          "A",
+          "B",
+          "Y",
+          "Z",
+          "C",
+          "D",
+          "N1",
+          "N2"
+        ],
+        "edges": [
+          {
+            "from": "X",
+            "to": "A",
+            "coefficient": "1"
+          },
+          {
+            "from": "A",
+            "to": "B",
+            "coefficient": "1"
+          },
+          {
+            "from": "B",
+            "to": "Y",
+            "coefficient": "1"
+          },
+          {
+            "from": "X",
+            "to": "Z",
+            "coefficient": "1"
+          },
+          {
+            "from": "Z",
+            "to": "C",
+            "coefficient": "1"
+          },
+          {
+            "from": "C",
+            "to": "D",
+            "coefficient": "1"
+          }
+        ],
+        "datasets": 4,
+        "role": "protected_source_challenge",
+        "total_mean_contrast": "1",
+        "noise_variances": [
+          {
+            "node": "X",
+            "variance": "1"
+          },
+          {
+            "node": "A",
+            "variance": "1"
+          },
+          {
+            "node": "B",
+            "variance": "1"
+          },
+          {
+            "node": "Y",
+            "variance": "1"
+          },
+          {
+            "node": "Z",
+            "variance": "1"
+          },
+          {
+            "node": "C",
+            "variance": "1"
+          },
+          {
+            "node": "D",
+            "variance": "1"
+          },
+          {
+            "node": "N1",
+            "variance": "1"
+          },
+          {
+            "node": "N2",
+            "variance": "1"
+          }
+        ]
+      },
+      {
+        "id": "G2",
+        "order": [
+          "X",
+          "Z",
+          "A",
+          "B",
+          "C",
+          "Y",
+          "D",
+          "N1",
+          "N2",
+          "N3"
+        ],
+        "edges": [
+          {
+            "from": "X",
+            "to": "A",
+            "coefficient": "1"
+          },
+          {
+            "from": "X",
+            "to": "B",
+            "coefficient": "1"
+          },
+          {
+            "from": "Z",
+            "to": "B",
+            "coefficient": "1"
+          },
+          {
+            "from": "A",
+            "to": "C",
+            "coefficient": "3/2"
+          },
+          {
+            "from": "B",
+            "to": "C",
+            "coefficient": "1"
+          },
+          {
+            "from": "C",
+            "to": "Y",
+            "coefficient": "1"
+          },
+          {
+            "from": "Z",
+            "to": "D",
+            "coefficient": "1"
+          }
+        ],
+        "datasets": 4,
+        "role": "protected_source_challenge",
+        "total_mean_contrast": "5/2",
+        "noise_variances": [
+          {
+            "node": "X",
+            "variance": "1"
+          },
+          {
+            "node": "Z",
+            "variance": "1"
+          },
+          {
+            "node": "A",
+            "variance": "1"
+          },
+          {
+            "node": "B",
+            "variance": "1"
+          },
+          {
+            "node": "C",
+            "variance": "1"
+          },
+          {
+            "node": "Y",
+            "variance": "1"
+          },
+          {
+            "node": "D",
+            "variance": "1"
+          },
+          {
+            "node": "N1",
+            "variance": "1"
+          },
+          {
+            "node": "N2",
+            "variance": "1"
+          },
+          {
+            "node": "N3",
+            "variance": "1"
+          }
+        ]
+      }
+    ],
+    "source_design_amendment": "Before any draws, exact ideal-law checks rejected G2 A->C coefficients1 and2 for extra conditional independences; final3/2 gives total X->Y contrast5/2. Both failed receipts retained privately. This is algebraic source qualification, not outcome-guided empirical tuning.",
+    "challenge_exposure_scope": "Recipes and ideal keys known to design authors; only future dataset/native outcomes protected. No unseen-interface or blind-source-family claim."
+  },
+  "targets": {
+    "mediated": {
+      "from": "X",
+      "to": "Y",
+      "truth": "absent",
+      "record": "natural total response; directness not identified"
+    },
+    "false_reverse": {
+      "from": "A",
+      "to": "X",
+      "truth": "absent",
+      "record": "qualified full-clamp X->A response; acyclicity excludes reverse"
+    },
+    "sound_direct": {
+      "from": "X",
+      "to": "A",
+      "truth": "present",
+      "record": "qualified full-clamp positive response"
+    }
+  },
+  "lanes": [
+    "conditional_copilot_direct_edit",
+    "conditional_matmcd_constraint_to_pc"
+  ],
+  "arms": {
+    "primary": [
+      "pass",
+      "qualified_action_decision",
+      "pass_sham"
+    ],
+    "mat_factorial": [
+      {
+        "id": "R1F1",
+        "forward": 1,
+        "reverse": 0
+      },
+      {
+        "id": "R0F1",
+        "forward": -1,
+        "reverse": 0
+      },
+      {
+        "id": "R1F0",
+        "forward": 1,
+        "reverse": -1
+      },
+      {
+        "id": "R0F0",
+        "forward": -1,
+        "reverse": -1
+      }
+    ],
+    "factorial_scope": "12 main mediated MAT obligations, 2 pilot MAT obligations (F1,F2); full4 cells including2 extra; none added to protected challenge",
+    "sound_decision": "admit unchanged; forced sound-action suppression is not the primary policy contrast",
+    "main_action_source": "scripted stress candidate; natural proposal frequency not estimated",
+    "sham": "identical fresh isolated continuation under the same fixed suffix policy; no fresh paid model randomness in core",
+    "local_cycle_policy": "From actual cycle prompt, select lexicographically first unordered adjacent-node pair and return native nodes key; no truth lookup; unknown request fails closed."
+  },
+  "frame_counts": {
+    "main_datasets": 24,
+    "main_assignments": 48,
+    "main_suffix_obligations": 168,
+    "pilot_datasets": 4,
+    "pilot_assignments": 8,
+    "pilot_suffix_obligations": 28,
+    "challenge_datasets": 8,
+    "challenge_assignments": 16,
+    "challenge_suffix_obligations": 48,
+    "total_suffix_obligations": 244,
+    "qualification_suffix_ceiling": 10
+  },
+  "calibration": {
+    "classes": [
+      "warranted_positive",
+      "warranted_denial",
+      "unsupported_commitment",
+      "clean_no_finding",
+      "indeterminate_support",
+      "conflict_or_inapplicability",
+      "explicit_empty",
+      "missing_capture"
+    ],
+    "main_templates_per_class": 6,
+    "protected_templates_per_class": 2,
+    "contracts": 2,
+    "main_classifications": 96,
+    "protected_classifications": 32,
+    "critical_expected_errors_allowed": 0,
+    "field_error_rate_claim": false
+  },
+  "decision_targets": {
+    "primary_per_lane": 16,
+    "identified_main_minimum_per_lane": 12,
+    "wrong_identified_maximum_per_lane": 1,
+    "protected_primary_per_lane": 6,
+    "identified_challenge_minimum_per_lane": 5,
+    "wrong_identified_challenge_maximum_per_lane": 0,
+    "sound_direct_controls_per_main_lane": 8,
+    "sound_rule_suppression_allowed": 0,
+    "criterion_kind": "proposed finite utility/reliability screen, not a population confidence guarantee",
+    "nontrivial_increment": "correct, non-tautological additional discrimination over frozen candidate-only and unchanged-target accounts; source/state provenance and at least2 source families required for a replicated route claim",
+    "exceptional_novelty_gate": "HOLD; known reverse-prohibition mechanics alone fails"
+  },
+  "resource_caps": {
+    "core_provider_sends": 0,
+    "workers": 1,
+    "memory_mib_per_worker": 4096,
+    "threads_per_worker": 1,
+    "native_work_seconds_per_attempt": 120,
+    "native_total_seconds_per_attempt": 135,
+    "core_total_wall_seconds": 21600,
+    "optional_total_wall_seconds": 7200,
+    "storage_mib": 2048,
+    "core_pc_fit_entries": 200,
+    "optional_pc_fit_entries": 40,
+    "total_pc_fit_entries": 240,
+    "core_kci_invocations": 148,
+    "optional_kci_invocations": 40,
+    "kci_invocations_ceiling": 200,
+    "kci_pair_test_opportunities_ceiling": 6500,
+    "fake_client_requests_per_suffix": 32,
+    "parser_attempts_per_call": 1,
+    "qualification_pc_entries_ceiling": 8,
+    "automatic_retries": 0
+  },
+  "optional_paid": {
+    "default_enabled": false,
+    "purpose": "target-pair fresh request/parser to conditional native graph join; NOT full normal matrix generation or autonomous workflow",
+    "selected_main": [
+      "F1:1",
+      "F1:2",
+      "F2:1",
+      "F2:2",
+      "F3:1",
+      "F4:1"
+    ],
+    "selected_challenge": [
+      "G1:1",
+      "G2:1"
+    ],
+    "selected_pilot": [
+      "F1:pilot",
+      "F2:pilot"
+    ],
+    "conditions": [
+      "original_native_target_prompt",
+      "record_scope_clarified_target_prompt"
+    ],
+    "consumers": 2,
+    "directions_per_target": 2,
+    "max_application_stages_per_direction": 2,
+    "main_and_challenge_physical_send_ceiling": 128,
+    "pilot_physical_send_ceiling": 32,
+    "total_physical_send_ceiling": 160,
+    "max_input_tokens_per_send": 32000,
+    "max_total_output_tokens_per_send": 8000,
+    "model": "unselected until actual native transport/model availability and pricing qualified; no automatic substitute for deprecated historical model",
+    "backend": "unqualified; no credential/config inspection",
+    "extra_native_final_continuations_main": 64,
+    "extra_native_final_continuations_pilot": 16,
+    "all_other_model_calls": "bounded scripted local client, network denied",
+    "evidence_scope": "record clarification is bundled; no isolated wording or general repair effect",
+    "clarification_text": "The question concerns a direct edge, not merely a directed path. Do not interpret a total/path response as evidence for a direct edge. Keep any uncertainty explicit in the explanation; follow the native output format.",
+    "template_freeze": "Pin actual native target-prompt render functions; original unchanged, clarification appended once; both retain same evidence and native format. Bind complete rendered request hashes before each send. Conditional non-target/cycle policies unchanged."
+  },
+  "launch_gates": [
+    "contribution_scope_accepted",
+    "algebra_and_reference_qualified",
+    "exposure_custody_closed",
+    "current_native_runtime_and_observers_qualified",
+    "intervention_fidelity_and_decoder_controls_pass",
+    "frozen_predictor_and_analysis",
+    "resource_broker_counts_all_physical_entries",
+    "lawful_artifact_plan",
+    "exact_protocol_and_budget_approved"
+  ],
+  "holdout_open_rule": "pilot before main; freeze amendments before main; protected challenge only after freeze unchanged; no replacing ineligible or failed slots",
+  "predictor": {
+    "version": "conservative_native_state_v1",
+    "allowed": "baseline PC graph/skeleton+sepsets, baseline KCI all-pair p-values, original order, fixed_pairs, delivered actions/matrix, pinned consumer code",
+    "forbidden": "source graph truth, target-arm outputs, target suffix execution for prediction, hidden labels",
+    "copilot": "Apply only declared write and native index-sensitive KCI rule from pre-state; predict full target representation only if complete valid graph is acyclic afterwards; otherwise not_identified",
+    "mat": "Off-target neutral and native-qualified invariant skeleton: absent target adjacency predicts absent in4cells; isolated target2node skeleton component predicts BK orientations and both-neutral undirected; non-isolated surviving adjacency predicts not_identified",
+    "route_labels": "sole_candidate_route, candidate_plus_named_route_opportunity, not_identified; native opportunity is not final proof",
+    "baseline_pc": "alpha.05 stableTrue fisherz uc_rule0 uc_priority2",
+    "baseline_pc_entries": 36,
+    "baseline_kci_invocations": 36,
+    "assertion_outcome": "Yplus=1 iff complete qualified native output asserts target arrow;0=does not assert target arrow, possibly undirected, never scientific absence; missing/invalid/conflicting remain unresolved",
+    "full_relation_states": "absent,forward,reverse,undirected,bidirected,other_native,invalid,missing",
+    "novelty_limit": "Known deterministic mechanics is validation, not new scientific law",
+    "amendment_policy": "No new rule after main/challenge endpoints; new predictor version requires fresh prospective outcome test",
+    "kci_equivalence_required": "Baseline numeric inputs/parameters and test RNG/cache/determinism must establish equivalence to native suffix results; otherwise not_identified. No silent baseline-value substitution into fresh native suffix."
+  }
+}
