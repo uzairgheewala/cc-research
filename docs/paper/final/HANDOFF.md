@@ -1,3 +1,33 @@
+# Current: ICML contribution and presentation challenged — 26 November 2026
+
+Tickets: DLV-06, DLV-11. Canonical current PDFs/sourceZIPs remain in
+build/v3-current with hashes unchanged. Read ICML_CHALLENGE_2026-11-26.md and
+its JSON before further paper edits. The new challenge judges competitive
+scientific increment and operational clarity beyond the earlier correctness/
+build checks; it does not rewrite the paper or change frozen numbers.
+
+Two fresh initial contexts, one contribution/closest-work and one main-first
+reader, completed actual investigations and sealed outputs. The specialized
+combination is credible; broad portable-method originality/significance and
+presentation need strengthening. No acceptance probability or new scientific
+contradiction asserted. See explicit adjudications, work order and second-study
+decision gate in the challenge report.
+
+Next work: existing-record C/T/W decomposition and claim qualification; a
+worked reusable audit with human/computed boundaries; concise case/abstract/
+visual restructuring; outside rights/access and human scrutiny. Only then
+decide whether a frozen unexposed Q1 transfer validation is necessary. A
+successful prompt-to-graph repair or Q2 policy implementation is not required
+for Q1's current existence findings.
+
+Private campaign is sibling .tooling/q1-contribution-challenge-2026-11-26.
+It retains immutable packet, primary/search snapshots, initial reviews,
+main-only first pass, seals, author initial assessment and exploratory failure.
+No source draw, Native/provider execution, paid dispatch, outreach, publication,
+submission, threshold revision or Q2 work occurred. Prior artifact/history
+entries below remain version-bound.
+
+
 # Current integrated editions — 26 November 2026
 
 Tickets: DLV-06, DLV-11. Revision3 now incorporates the closed prompt-response

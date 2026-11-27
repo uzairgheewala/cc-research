@@ -1,3 +1,35 @@
+# Current challenge decision — 26 November 2026
+
+Tickets: DLV-06, DLV-11. Read ICML_CHALLENGE_2026-11-26.md and its structured
+adjudication. This is a new challenge of the unchanged source58e72cc and current
+PDFs, not a manuscript rewrite or extension of earlier no-findings.
+
+The specialized empirical combination is credible: native answer meaning,
+designated support and observed final consequences need joint qualification.
+The strongest case is the differing consequence of holding unsupported actions
+in Copilot and MATMCD. A broadly validated portable methodology and high
+scientific significance are less established. Current author decision:
+strengthen and reassess before submission; not yet a strong ICML case.
+
+Fresh independent-context contribution and presentation reviews were sealed
+before discussion. Four close primary versions received selected detailed
+reading; additional public leads include Tracing the Cascade, CausaLab and
+GoT-CD, at declared unequal depths. Search/corpus completeness is not claimed.
+Official2027 guidance permits original combinations and evaluation tools;
+a new discovery algorithm or state-of-the-art win is not required.
+
+Positive R can reflect changing warrant with unchanged selected answers; this
+is a valid endpoint, not an arithmetic defect. Recover C/T/W transitions from
+existing records and make the concrete audit operation visible. Reorganize the
+abstract and cases around the earned inference. A fresh reader understood the
+main point but found substantial operational/presentation work.
+
+Complete audience/source qualification and human scrutiny. Then decide whether
+a frozen Q1 transfer audit is needed for the surviving methodology claim.
+More exposed-chain repetitions or an end-to-end Q2 repair study are not the
+default response. Earlier entries below retain their own cutoffs and findings.
+
+
 # Assessment after current-draft integration — 26 November 2026
 
 Tickets: DLV-06, DLV-11. Both editions now contain the scoped prompt and PC

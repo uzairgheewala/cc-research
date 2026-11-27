@@ -1,3 +1,27 @@
+# Current combined-contribution/presentation challenge — 26 November 2026
+
+Tickets: DLV-06, DLV-11. ICML_CHALLENGE_2026-11-26.md/JSON records two fresh
+initial reviews of the unchanged current PDFs, root's pre-verdict assessment,
+exact primary/venue identities and finding-by-finding adjudications. No prior
+verdict or author defense was supplied to either initial reviewer. The reader
+sealed a main-only reconstruction before consulting appendices.
+
+The scientific combination is credible at a specialized scope; broad
+methodological originality, significance and operational presentation need work.
+No new arithmetic or scientific contradiction was established at inspected
+scope. R decomposition, worked audit, clearer case structure, audience premise
+qualification and conditional transfer validation are unresolved strengthening
+items. The conditional MATMCD witness remains a limit, not a proven defect
+against the narrower observation. Full adjudication distinguishes these tasks
+from Q2 policy efficacy and from unfair demands for a new discovery algorithm.
+
+The specialist's conditional ordinal ratings are preserved individually;
+the reader assigned no numeric scores. No average, acceptance probability or
+human/model-independent validation is inferred. Related models/tooling, partial
+primary reads and search caps remain explicit. Earlier correctness/readability
+no-findings are not retroactively expanded into competitive endorsement.
+
+
 # Current revision3 execution — 26 November 2026
 
 Tickets: DLV-06, DLV-11. V3_REVIEW_RESULTS.json binds current findings and actual

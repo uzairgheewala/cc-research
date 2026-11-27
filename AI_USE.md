@@ -265,3 +265,25 @@ distribution rights, human scientific review or ICML competitiveness. All review
 contexts share model/tool dependence. No acceptance probability was inferred.
 The human author sets direction and approves scientific/disclosure decisions;
 final human scientific approval remains pending.
+
+## Combined-contribution and presentation challenge — 26 November 2026
+
+Important author instruction: "judge ICML competitiveness again" and
+"Challenge the combined contribution and presentation."
+AI retrieved current official ICML2027 guidance and selected primary literature,
+froze the unchanged draft and a neutral evidence packet, and ran two fresh
+in-app initial reviews. One examined the combined scientific increment against
+close work; the other sealed a main-only reading before inspecting appendices
+and sources. Root sealed its own author-exposed assessment before reviewer
+verdicts, then adjudicated findings rather than averaging scores.
+
+The challenge preserved valid scoped findings while distinguishing R's changing
+support criterion, missing mechanism state, practical transfer evidence and
+presentation needs. A small existing condition-projection check supplied an
+unchanged-answer illustration; an initial missing-semantic-record error was
+corrected without imputing a native answer. No manuscript/registry/PDF edit,
+new native/model study, paid external-model dispatch or Q2 policy work occurred.
+Existing compatible build checks were reused; required staged-tree and hook
+checks apply to the documentation commit. Public searches were capped and
+selected reading was not an exhaustive literature review. Contexts share models,
+tools and framing; no human validation or acceptance probability is claimed.
