@@ -299,3 +299,40 @@ finding coverage, conditional study authority and unchanged input pins.
 No manuscript, registry or PDF changed; no new study or reviewer dispatch ran.
 Planning is not execution or scientific acceptance. Existing compatible evidence
 checks remain reusable, with actual scope and limits preserved.
+
+## Q1 refinement execution — 26 November 2026
+
+Important author instruction: "Proceed autonomously through the evidence,
+drafting, review and build work, then bring me both updated drafts and a
+grounded decision on whether we need another Q1 study. And no outside scrutiny
+will be taking place."
+
+AI-assisted author tasks reconstructed existing answer/warrant transitions,
+built a standard-library worked audit, checked current close primary work and
+rewrote the course and condensed drafts. The work clarified designated-record
+warrant versus actual component visibility, preserved the original results,
+and kept adverse and missing outcomes. New numerical bindings and claim IDs
+are final-report amendments, not changes to the submitted checkpoint.
+
+Separate internal reviewers assessed scientific assumptions and statistics,
+closest work and the combined contribution, software/evidence reconstruction,
+main-first reading and the course/appendix walkthrough. Their initial responses
+were sealed before author feedback or other verdicts. Three contexts were new;
+two retained only an earlier unrelated synthetic calibration. Role-specific
+synthetic defect and sound controls, and a later ambiguity challenge, tested
+detection and restraint at those narrow scopes. Shared model/tool dependence
+remains; these are author-side AI reviews, not outside scientific validation.
+
+The reviews identified a selected-export manifest failure, diagram overlap,
+ambiguous presence/truth wording, a rendered command-glyph problem and an
+incorrect template submission notice. Exact findings, failures, amendments and
+verification scopes are retained. An initial packet wildcard also included old
+workflow files; reviewers reported filename/hash or mechanical-scan access
+without reading verdict contents. The replacement uses an explicit input
+allowlist. Passing reconstruction does not authenticate every original source
+premise or clear evidence-distribution rights. This work adds no native fit,
+source draw, paid model dispatch, external review or Q2 policy implementation.
+
+The author chose the research direction, authorized the work and excluded
+outside scrutiny. AI critique and successful local builds do not establish
+human validation, a general repair method or an ICML acceptance probability.

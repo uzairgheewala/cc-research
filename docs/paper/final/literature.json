@@ -1,6 +1,6 @@
 {
   "schema": "q1.final.selected_literature/v1",
-  "access_date": "2026-11-25",
+  "access_date": "2026-11-26",
   "coverage": "Selected sources only; no exhaustive corpus or global priority determination",
   "entries": [
     {
@@ -59,10 +59,58 @@
       "version": "2609.07944v2",
       "access_scope": "Pinned v2 primary metadata and selected layered-validity/substitution sections",
       "manuscript_use": "Layered evaluation and upstream substitution precedent"
+    },
+    {
+      "key": "feng2026schema",
+      "url": "https://arxiv.org/html/2608.00711v2",
+      "version": "2608.00711v2",
+      "access_scope": [
+        "§2.1 (lines 66–86)",
+        "§2.2–2.3 (lines 88–133)",
+        "§3.4 (lines 211–239)",
+        "§4.2 accuracy/trajectory decoupling (lines 290–297)",
+        "Appendix B judge/cost limitations (lines 397–407)",
+        "Appendix E.3 (lines 589–604)"
+      ],
+      "manuscript_use": "Extracts and grounds intermediate claims, separates terminal accuracy from trajectory quality, and actually resumes edited trajectories after restoring prior context/state. This is a stronger causal-localization precedent than merely storing a trace.",
+      "limits": "Biomedical concept/claim evaluation with LLM extraction and judging; no automatic transfer of its correction guarantees or graph meaning to the present systems. Its root-cause wording is a source claim, not independently certified here."
+    },
+    {
+      "key": "yang2026causalab",
+      "url": "https://arxiv.org/html/2605.26029v2",
+      "version": "2605.26029v2",
+      "access_scope": [
+        "§3.2 shift-intervention semantics (lines 59–71)",
+        "§3.3 evaluation (lines 73–75)",
+        "§4 DSL and deterministic parser (lines 77–85)",
+        "§§5.2–5.5 controlled comparisons and verification (lines 95–151)",
+        "§§6–8 scope and limits"
+      ],
+      "manuscript_use": "Parses explicit per-step graph/equation commitments and evaluates prediction separately from recovered mechanism. Regime controls distinguish supplied offline intervention data from online choice; consistency checks reveal commitment inconsistent with collected data.",
+      "limits": "Synthetic 3–7 node laboratory with a prescribed DSL and shift-style interventions; do not treat these as the full-clamp do-records used in the current direct-edge argument."
+    },
+    {
+      "key": "nagesh2026gotcd",
+      "url": "https://arxiv.org/html/2608.02877v2",
+      "version": "2608.02877v2",
+      "access_scope": [
+        "§2.1 information access, parsing and priority projection (lines 25–53)",
+        "§§2.3–2.5 CPDAG/scoring/downstream audit (lines 65–75)",
+        "§3.2 repeats (lines 100–115)",
+        "§3.3 same-transcript component replay (lines 116–125)",
+        "§3.4 pathway case (lines 127–140)",
+        "§5 limitations (lines 162–174)"
+      ],
+      "manuscript_use": "Makes native graph encoding and information access explicit, replays stored LLM outputs with components removed, and shows that aggregate structure scores or a clean downstream result can conceal a missed causal pathway.",
+      "limits": "Three-graph evaluation and exploratory fairness case. The v2 case materially differs from v1: GoT-CD misses the true pathway in all five reported Alzheimer’s runs; never carry v1's favorable pathway-recovery claim into a current-v2 description."
     }
   ],
   "remaining": [
     "No exhaustive corpus/priority determination; scientific significance remains an evidence-based judgment",
     "No exhaustive corpus, global priority, acceptance probability or complete supplement/code review established"
+  ],
+  "current_version_notes": [
+    "GoT-CD title/results now v2; retain v1 separately as historical.",
+    "Schema v2 current; retained v1 body is not the current-version pin."
   ]
 }

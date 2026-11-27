@@ -26,7 +26,7 @@ def check():
     for s in sources:
         require(re.fullmatch('[0-9a-f]{64}',s['sha256']) is not None,'source digest')
         require(Path(s['filename']).name==s['filename'],'nonportable source identity')
-        if s['id'] in ('S-METHOD','S-HIST','S-HIST-LOCK','S-HIST-ENDPOINT','S-DIAG'):
+        if s['id'] in ('S-METHOD','S-HIST','S-HIST-LOCK','S-HIST-ENDPOINT','S-DIAG','S-TRANSITIONS','S-AUDIT'):
             require(sha256((HERE/s['filename']).read_bytes()).hexdigest()==s['sha256'],'changed local source '+s['id'])
     for key,n in numbers.items():
         Fraction(n['value'])
@@ -95,6 +95,11 @@ def check():
     for c in claims:
         require(set(c['sources'])<=source_ids,'claim sources')
         require(c['manuscript_anchor'] in labels,'missing claim anchor '+c['id'])
+    qualifications=read('claim-qualifications.json')
+    for row in qualifications['qualifications']:
+        require(set(row['affected_claims'])<={c['id'] for c in claims},'qualification claims')
+        require(bool(row['unchanged']) and bool(row['not_established']),'qualification scope')
+    require(qualifications['outside_scrutiny'].startswith('excluded'),'outside review must not be fabricated')
     citations={key.strip() for group in re.findall(r'\\cite\w*\{([^}]+)\}',tex) for key in group.split(',')}
     bib=re.findall(r'^@\w+\{([^,]+),',(HERE/'references.bib').read_text(encoding='utf8'),re.M)
     require(len(bib)==len(set(bib)) and set(bib)==citations,'missing, duplicate or unused bibliography entry')
@@ -105,9 +110,31 @@ def check():
     spec=importlib.util.spec_from_file_location('final_diagnostic_check',HERE/'diagnostic_check.py')
     diagnostic=importlib.util.module_from_spec(spec);spec.loader.exec_module(diagnostic)
     diagnostic_receipt=diagnostic.check_diagnostics(HERE)
+    spec=importlib.util.spec_from_file_location('final_transition_check',HERE/'transition_check.py')
+    transition=importlib.util.module_from_spec(spec);spec.loader.exec_module(transition)
+    transition_receipt=transition.check_transitions(HERE)
+    spec=importlib.util.spec_from_file_location('final_audit_check',HERE/'audit_example_check.py')
+    audit=importlib.util.module_from_spec(spec);spec.loader.exec_module(audit)
+    audit_receipt=audit.check(HERE)
+    # Evaluate adopted pointers against independently recomputed projections.
+    # This rejects a registry edit even if its source digest remains correct.
+    def pointer(obj,path):
+        for token in path.strip('/').split('/'):
+            token=token.replace('~1','/').replace('~0','~')
+            obj=obj[int(token)] if isinstance(obj,list) else obj[token]
+        return obj
+    for key,n in numbers.items():
+        if n['source']=='S-TRANSITIONS':
+            require(Fraction(str(pointer(read('transitions.json'),n['selector'])))==Fraction(n['value']),'transition binding '+key)
+        elif n['source']=='S-AUDIT':
+            value=pointer(read('audit-examples.json'),n['selector'])
+            if n['operation'].startswith('length'):value=len(value)
+            require(Fraction(str(value))==Fraction(n['value']),'audit binding '+key)
     return {'checks':'passed','comparisons':len(comparisons),'assigned_datasets':len(frame),
             'task_identities':sum(r['tasks'] for r in census),'complete_suffix_pairs':len(complete),
-            'claim_anchors':len(claims),'component_diagnostics':{k:diagnostic_receipt[k]for k in ('status','chains','pc_arms','number_bindings_checked')},'raw_source_qualification':'not reproduced by this check',
+            'claim_anchors':len(claims),'component_diagnostics':{k:diagnostic_receipt[k]for k in ('status','chains','pc_arms','number_bindings_checked')},
+            'transitions':transition_receipt,'worked_audit':{'records':len(audit_receipt['records']),'synthetic_controls':len(audit_receipt['tests'])},
+            'raw_source_qualification':'not reproduced by this check',
             'independent_manuscript_review':'not certified by this calculation','public_evidence_closure':False}
 
 def tex_numbers():
@@ -145,7 +172,8 @@ def main():
         if a.generate:(HERE/name).write_text(content,encoding='utf8')
         else:require((HERE/name).read_text(encoding='utf8')==content,'stale generated '+name)
     receipt['inputs']={name:sha256((HERE/name).read_bytes()).hexdigest() for name in (
-        'cohort.json','numbers.json','coverage.json','suffixes.json','claims.json','sources.json','figure-data.json','diagnostics.json','diagnostic_check.py')}
+        'cohort.json','numbers.json','coverage.json','suffixes.json','claims.json','sources.json','figure-data.json','diagnostics.json','diagnostic_check.py',
+        'transitions.json','transition_check.py','audit-examples.json','audit_example_check.py')}
     print(json.dumps(receipt,indent=2))
 
 if __name__=='__main__':main()

@@ -3,6 +3,26 @@
 Tickets: DLV-06. Accessed 25 November 2026. Current web pages are mutable;
 recheck submission policies before release.
 
+Revision4 check, 26 November2026: official 2027 author/reviewer instructions,
+contribution types and LLM policy were re-read from primary pages. The eight-page
+submitted main body remains the adopted limit; essential scientific evidence
+must be in the main body because reviewers need not read appendices. The
+evaluation contribution need not introduce a learning algorithm. Distinguish
+evidence needed for central claims from optional strengthening and demands
+that would turn it into another contribution type. These principles guide the
+fresh investigations; they do not establish an acceptance probability.
+
+The current reviewer instructions refer to an assigned actual policy; the
+separate LLM-policy page describes permissive background understanding/polishing
+while prohibiting delegated quality/significance judgments and review writing.
+These author-side AI critiques are not ICML committee reviews under either
+description. The pages include future-dated camera-ready material, preserved
+as retrieved content rather than evidence those events have occurred.
+
+No outside scrutiny will occur in this revision, at the user's instruction.
+That workstream is excluded, not completed. Scientific rights/access and eventual
+submission compliance remain separate from internal review and compilation.
+
 The [Q1 assignment](https://dsc-capstone.org/2026-27/assignments/projects/q1/)
 requires the final report PDF in the linked course LaTeX template and reproducible
 public code. It gives 4 December 2026 as the final due date; an exact Gradescope

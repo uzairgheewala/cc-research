@@ -50,3 +50,31 @@ record support is restricted to the six queried predicates. Unqueried reverse
 directions require their own model-class qualification. Distinct explanation
 0.5 and binary0.8 bindings correct the initial reporting defect without changing
 responses, references, cohorts or original registry entries.
+
+## Revision4 final-only descriptive amendment, 26 November2026
+
+The approved refinement adds the original-condition transition projection and
+a portable worked-audit consumer. Fifty-four transition category/outcome
+bindings plus three condition/pair/measurement counts use S-TRANSITIONS and
+recomputed JSON pointers. One example-count binding uses S-AUDIT. These are
+descriptive accounts of existing records, not new scientific thresholds,
+populations, sampling intervals, native runs or causal allocations. The original
+six outer enclosures, old number/source objects and checkpoint contract remain
+unchanged. Q1-12 and Q1-13 add scoped claim identities; the original eleven
+claim objects are preserved.
+
+`claim-qualifications.json` clarifies a consequential interpretation: original
+W is qualified designated-record warrant, not universally demonstrated Judge
+visibility or use. The original stock C0m03 B1 record has W=Yes alongside a
+false visibility/use-proof flag and a true workflow receipt. Selected captured
+stock request inspection separately shows No Knowledge. Saved delivery examples
+have their own exact request visibility bindings. No numerical label was
+silently changed to repair this distinction.
+
+The audit's claims-file input pin was deliberately refreshed after appending
+the two scoped claim identities; its methods, diagnostics and suffix inputs
+remain unchanged. `check.py` recomputes transition and audit projections and
+rejects altered registry bindings. Original source qualification, receiving
+closure and rights are not established by a passing pointer or pattern check.
+No outside scrutiny will occur in this revision, at the user's instruction;
+that activity is excluded rather than passed.

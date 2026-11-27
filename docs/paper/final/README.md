@@ -1,15 +1,21 @@
 # Full Q1 report and ICML candidate
 
-Tickets: DLV-06, DLV-11. Revision 3, 26 November 2026.
+Tickets: DLV-06, DLV-11. Revision4, 26 November2026.
 
 `report.tex` is the expanded course edition; `icml.tex` is the condensed,
-anonymous-format ICML2027 candidate. They share the scientific argument,
-linked values, references and walkthrough appendices. Both incorporate source
+anonymous-format ICML2027 candidate. They share scientific definitions,
+linked values, references and walkthrough appendices, with separate abstracts
+and deliberate edition-specific exposition. Both incorporate source
 models, condition/boundary definitions, record-relative support, unresolved
 outcomes, admission logic, native consequences and a separate historical audit.
-The revision3 review and build records bind the current candidate. Evidence release, human scientific approval
-and conference-readiness gates remain open; neither is submitted or published.
+The exact current artifact/review state is in VALIDATION.json and HANDOFF.md;
+V4_REVIEW_RESULTS.json records revision4 reviews and dispositions. Earlier
+receipts retain their original cutoffs. Neither edition is submitted or published.
 The submitted checkpoint in `../q1/` is unchanged.
+
+Outside scrutiny is excluded at the user's instruction. Internal AI-assisted
+review is not external validation. Source qualification, raw-evidence access
+and rights remain separate from arithmetic, rendering and internal critique.
 
 ## Open the artifacts
 
@@ -33,6 +39,7 @@ This checks all six finite-cohort enclosures, complete assigned identities,
 registry/figure/claim/citation bindings, task and continuation accounts, declared
 method parameters, preserved historical displays and the original historical
 endpoint point rule. It also recomputes the later48-chain and11-fit diagnostic projections.
+It also recomputes descriptive answer/warrant transitions and the worked audit.
 No native model, source-repository import or credentials
 are required. Successful arithmetic is not original scientific premise validation.
 
@@ -80,7 +87,9 @@ This map describes the repository. Review/workflow documents are intentionally
 excluded from the standalone source ZIP, which contains the selected edition,
 its scientific projections, compiler inputs and calculation checker.
 
-- `claims.json`, `numbers.json`, `sources.json`: claim/number/source identities and limits.
+- `claims.json`, `claim-qualifications.json`, `numbers.json`, `sources.json`: stable claims, receiving-scope qualifications and bound values.
+- `transitions.json`, `transition_check.py`: original-condition answer/warrant decomposition and unresolved joint possibilities; all original bounds preserved.
+- `audit-examples.json`, `audit_example_check.py`, `refinement-appendix.tex`: portable qualified operation with supported, adverse and missing examples.
 - `cohort.json`, `coverage.json`, `suffixes.json`, `figure-data.json`: scientific projections, separate unit types and all original bounds.
 - `diagnostics.json`, `diagnostic_check.py`, `diagnostic-appendix.tex`: later one-source component observations, full outcomes and portable recomputation.
 - `methods.json`: declared source/observation parameters and source identity qualifications.

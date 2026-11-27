@@ -1,3 +1,48 @@
+# Revision4 review and adjudication â€” 26 November2026
+
+Tickets: DLV-06, DLV-11. `V4_REVIEW_RESULTS.json` binds five sealed initial
+manuscript assessments and their actual access, budgets and later checks.
+Three contexts were fresh; two retained only earlier unrelated synthetic
+calibration. None received author defenses, other verdicts or a desired outcome
+before its initial seal. They share model/tool/corpus dependence.
+
+Scientific identification/statistics, experimental dependencies, seven close
+primary works, reconstruction, skeptical synthesis and both reader editions
+were investigated at declared scopes. No new substantive contradiction in the
+current bounded scientific claims was established. That is a bounded no-finding,
+not full original-premise authentication, general auditor validation or truth.
+
+| Issue | Disposition and check |
+|---|---|
+| Selected export required omitted metadata files | Explicit export manifest, original larger inventory retained; independent reconstruction and corruption rejection passed. |
+| Worked figure overprinted | Panels reflowed; actual amended PDFs checked; remaining short-heading/arrow spacing fixed and root-inspected in final renders. |
+| MAT row said false/false | Present/present (false relation in both), independently checked in both editions. |
+| Command rendered an en dash | Verbatim ASCII --capsule; exact final extraction checked. |
+| Template claimed actual ICML review | Accurate not-submitted draft notice; official style bytes preserved. |
+| Framework/increment terminology compressed | Concrete related-work distinction, research-consumer bridge and plainer abstract; scope unchanged. |
+
+Initial calibration detected5/5 planted defects and retained5/5 sound controls.
+A separately sealed later ambiguity case retained unresolved direction1/1.
+These small authored cases do not estimate field reviewer sensitivity. One
+reserved defect remains unexposed to reviewers. Actual total113/120 leaf calls;
+no old campaign reserve was borrowed. Reviews report no acceptance probability
+or averaged score.
+
+The first packet accidentally included five historical workflow files. Active
+reviewers reported filenames/hashes or mechanical scans, with no semantic
+verdict access. The explicit-allowlist replacement and original failure remain
+recorded. The selected-export integrity failure is preserved separately.
+
+Original source/reference/receiving qualification, missing input bindings,
+restricted access, rights and unseen transfer remain limits. Outside scrutiny
+is excluded by the user, not pending as a required task and not counted as
+completed. `STUDY_DECISION_V4.md` distinguishes current claim sufficiency from
+the stronger original ICML ambition. All earlier entries below retain their
+own versions, including superseded human-review recommendations.
+
+
+---
+
 # Current combined-contribution/presentation challenge — 26 November 2026
 
 Tickets: DLV-06, DLV-11. ICML_CHALLENGE_2026-11-26.md/JSON records two fresh

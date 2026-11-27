@@ -15,11 +15,14 @@ HERE=Path(__file__).resolve().parent
 PROJECTIONS={'numbers.json','sources.json','cohort.json','coverage.json',
     'claims.json','suffixes.json','figure-data.json','methods.json',
     'historical-bridge.json','historical-lock-snapshot.json','historical-endpoints.json',
-    'templates.json','literature.json','diagnostics.json'}
+    'templates.json','literature.json','diagnostics.json','transitions.json','audit-examples.json',
+    'claim-qualifications.json'}
 TEX_INPUTS={'report.tex','icml.tex','macros.tex','abstract.tex','manuscript.tex',
     'appendices.tex','method-appendix.tex','historical-appendix.tex','coverage-table.tex',
-    'disclosures.tex','numbers.tex','bounds.tex','diagnostic-appendix.tex','diagnostic-responses.tex'}
-BUILD_INPUTS=PROJECTIONS|TEX_INPUTS|{'references.bib','check.py','diagnostic_check.py','build.py','README.md','VENUE.md'}
+    'disclosures.tex','numbers.tex','bounds.tex','diagnostic-appendix.tex','diagnostic-responses.tex',
+    'abstract-report.tex','abstract-icml.tex','refinement-appendix.tex'}
+BUILD_INPUTS=PROJECTIONS|TEX_INPUTS|{'references.bib','check.py','diagnostic_check.py',
+    'transition_check.py','audit_example_check.py','build.py','README.md','VENUE.md'}
 
 def digest(path):
     return sha256(Path(path).read_bytes()).hexdigest()

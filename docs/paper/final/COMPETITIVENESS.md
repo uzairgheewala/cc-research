@@ -1,3 +1,29 @@
+# Revision4 decision â€” 26 November2026
+
+Tickets: DLV-06, DLV-11. Both drafts now contain the recovered transition
+account, qualified receiving interpretation, portable operation and clearer
+combined argument. `STUDY_DECISION_V4.md` gives the reasoned decision;
+`STUDY_HANDOFF_V4.md` supplies the investigation DAG and study-chat prompt.
+
+The current bounded scientific account survives the scoped internal checks and
+has an informative practical distinction between unsupported action and final
+false relation. Closest work already supplies many individual ingredients;
+the present increment remains a specialized empirical/protocol extension.
+Presentation and local reconstruction improved, but we have not established
+an exceptionally strong ICML case or broad auditor validity.
+
+No new study is needed to finish the current course report or retain its scoped
+findings. A frozen, prospective Q1 transfer-and-auditor test is warranted for
+the original stronger ambition. It must supply a specific unobserved transfer
+and instrument-validation observation, not merely more favorable repeats.
+First test whether truly unexposed retained material avoids paid collection.
+End-to-end repair and Q2 policy work are separate, and a new experiment cannot
+repair missing historical authority or grant release rights. No acceptance
+probability is assigned. Outside scrutiny is excluded by the user.
+
+
+---
+
 # Current challenge decision — 26 November 2026
 
 Tickets: DLV-06, DLV-11. Read ICML_CHALLENGE_2026-11-26.md and its structured

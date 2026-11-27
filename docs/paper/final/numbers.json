@@ -1077,6 +1077,470 @@
       "source": "S-DIAG",
       "selector": "/derived/prompt/temperature_binary",
       "operation": "exact recorded stage temperature; separately bound explanation and binary parameters"
+    },
+    "transition.delivery_benefit.same_answer_same_warrant": {
+      "value": "0",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/summaries/delivery_benefit/categories/same_answer_same_warrant",
+      "operation": "count assigned pairs in observed answer/warrant disposition category; unresolved retained separately",
+      "format": "integer",
+      "display": "0"
+    },
+    "transition.delivery_benefit.same_answer_changed_warrant": {
+      "value": "4",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/summaries/delivery_benefit/categories/same_answer_changed_warrant",
+      "operation": "count assigned pairs in observed answer/warrant disposition category; unresolved retained separately",
+      "format": "integer",
+      "display": "4"
+    },
+    "transition.delivery_benefit.changed_answer_same_warrant": {
+      "value": "0",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/summaries/delivery_benefit/categories/changed_answer_same_warrant",
+      "operation": "count assigned pairs in observed answer/warrant disposition category; unresolved retained separately",
+      "format": "integer",
+      "display": "0"
+    },
+    "transition.delivery_benefit.changed_answer_changed_warrant": {
+      "value": "5",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/summaries/delivery_benefit/categories/changed_answer_changed_warrant",
+      "operation": "count assigned pairs in observed answer/warrant disposition category; unresolved retained separately",
+      "format": "integer",
+      "display": "5"
+    },
+    "transition.delivery_benefit.unresolved_pair": {
+      "value": "21",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/summaries/delivery_benefit/categories/unresolved_pair",
+      "operation": "count assigned pairs in observed answer/warrant disposition category; unresolved retained separately",
+      "format": "integer",
+      "display": "21"
+    },
+    "transition.delivery_benefit.complete_positive": {
+      "value": "9",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/summaries/delivery_benefit/complete_positive",
+      "operation": "disjoint descriptive pair-outcome count for the declared comparison metric; excludes unresolved from complete sign labels",
+      "format": "integer",
+      "display": "9"
+    },
+    "transition.delivery_benefit.complete_negative": {
+      "value": "0",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/summaries/delivery_benefit/complete_negative",
+      "operation": "disjoint descriptive pair-outcome count for the declared comparison metric; excludes unresolved from complete sign labels",
+      "format": "integer",
+      "display": "0"
+    },
+    "transition.delivery_benefit.complete_zero": {
+      "value": "0",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/summaries/delivery_benefit/complete_zero",
+      "operation": "disjoint descriptive pair-outcome count for the declared comparison metric; excludes unresolved from complete sign labels",
+      "format": "integer",
+      "display": "0"
+    },
+    "transition.delivery_benefit.unresolved_pairs": {
+      "value": "21",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/summaries/delivery_benefit/unresolved_pairs",
+      "operation": "disjoint descriptive pair-outcome count for the declared comparison metric; excludes unresolved from complete sign labels",
+      "format": "integer",
+      "display": "21"
+    },
+    "transition.delivery_overreach_harm.same_answer_same_warrant": {
+      "value": "3",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/summaries/delivery_overreach_harm/categories/same_answer_same_warrant",
+      "operation": "count assigned pairs in observed answer/warrant disposition category; unresolved retained separately",
+      "format": "integer",
+      "display": "3"
+    },
+    "transition.delivery_overreach_harm.same_answer_changed_warrant": {
+      "value": "0",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/summaries/delivery_overreach_harm/categories/same_answer_changed_warrant",
+      "operation": "count assigned pairs in observed answer/warrant disposition category; unresolved retained separately",
+      "format": "integer",
+      "display": "0"
+    },
+    "transition.delivery_overreach_harm.changed_answer_same_warrant": {
+      "value": "18",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/summaries/delivery_overreach_harm/categories/changed_answer_same_warrant",
+      "operation": "count assigned pairs in observed answer/warrant disposition category; unresolved retained separately",
+      "format": "integer",
+      "display": "18"
+    },
+    "transition.delivery_overreach_harm.changed_answer_changed_warrant": {
+      "value": "0",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/summaries/delivery_overreach_harm/categories/changed_answer_changed_warrant",
+      "operation": "count assigned pairs in observed answer/warrant disposition category; unresolved retained separately",
+      "format": "integer",
+      "display": "0"
+    },
+    "transition.delivery_overreach_harm.unresolved_pair": {
+      "value": "9",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/summaries/delivery_overreach_harm/categories/unresolved_pair",
+      "operation": "count assigned pairs in observed answer/warrant disposition category; unresolved retained separately",
+      "format": "integer",
+      "display": "9"
+    },
+    "transition.delivery_overreach_harm.complete_positive": {
+      "value": "18",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/summaries/delivery_overreach_harm/complete_positive",
+      "operation": "disjoint descriptive pair-outcome count for the declared comparison metric; excludes unresolved from complete sign labels",
+      "format": "integer",
+      "display": "18"
+    },
+    "transition.delivery_overreach_harm.complete_negative": {
+      "value": "0",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/summaries/delivery_overreach_harm/complete_negative",
+      "operation": "disjoint descriptive pair-outcome count for the declared comparison metric; excludes unresolved from complete sign labels",
+      "format": "integer",
+      "display": "0"
+    },
+    "transition.delivery_overreach_harm.complete_zero": {
+      "value": "3",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/summaries/delivery_overreach_harm/complete_zero",
+      "operation": "disjoint descriptive pair-outcome count for the declared comparison metric; excludes unresolved from complete sign labels",
+      "format": "integer",
+      "display": "3"
+    },
+    "transition.delivery_overreach_harm.unresolved_pairs": {
+      "value": "9",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/summaries/delivery_overreach_harm/unresolved_pairs",
+      "operation": "disjoint descriptive pair-outcome count for the declared comparison metric; excludes unresolved from complete sign labels",
+      "format": "integer",
+      "display": "9"
+    },
+    "transition.stock_benefit.same_answer_same_warrant": {
+      "value": "0",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/summaries/stock_benefit/categories/same_answer_same_warrant",
+      "operation": "count assigned pairs in observed answer/warrant disposition category; unresolved retained separately",
+      "format": "integer",
+      "display": "0"
+    },
+    "transition.stock_benefit.same_answer_changed_warrant": {
+      "value": "5",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/summaries/stock_benefit/categories/same_answer_changed_warrant",
+      "operation": "count assigned pairs in observed answer/warrant disposition category; unresolved retained separately",
+      "format": "integer",
+      "display": "5"
+    },
+    "transition.stock_benefit.changed_answer_same_warrant": {
+      "value": "0",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/summaries/stock_benefit/categories/changed_answer_same_warrant",
+      "operation": "count assigned pairs in observed answer/warrant disposition category; unresolved retained separately",
+      "format": "integer",
+      "display": "0"
+    },
+    "transition.stock_benefit.changed_answer_changed_warrant": {
+      "value": "2",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/summaries/stock_benefit/categories/changed_answer_changed_warrant",
+      "operation": "count assigned pairs in observed answer/warrant disposition category; unresolved retained separately",
+      "format": "integer",
+      "display": "2"
+    },
+    "transition.stock_benefit.unresolved_pair": {
+      "value": "23",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/summaries/stock_benefit/categories/unresolved_pair",
+      "operation": "count assigned pairs in observed answer/warrant disposition category; unresolved retained separately",
+      "format": "integer",
+      "display": "23"
+    },
+    "transition.stock_benefit.complete_positive": {
+      "value": "0",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/summaries/stock_benefit/complete_positive",
+      "operation": "disjoint descriptive pair-outcome count for the declared comparison metric; excludes unresolved from complete sign labels",
+      "format": "integer",
+      "display": "0"
+    },
+    "transition.stock_benefit.complete_negative": {
+      "value": "0",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/summaries/stock_benefit/complete_negative",
+      "operation": "disjoint descriptive pair-outcome count for the declared comparison metric; excludes unresolved from complete sign labels",
+      "format": "integer",
+      "display": "0"
+    },
+    "transition.stock_benefit.complete_zero": {
+      "value": "7",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/summaries/stock_benefit/complete_zero",
+      "operation": "disjoint descriptive pair-outcome count for the declared comparison metric; excludes unresolved from complete sign labels",
+      "format": "integer",
+      "display": "7"
+    },
+    "transition.stock_benefit.unresolved_pairs": {
+      "value": "23",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/summaries/stock_benefit/unresolved_pairs",
+      "operation": "disjoint descriptive pair-outcome count for the declared comparison metric; excludes unresolved from complete sign labels",
+      "format": "integer",
+      "display": "23"
+    },
+    "transition.stock_overreach_harm.same_answer_same_warrant": {
+      "value": "23",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/summaries/stock_overreach_harm/categories/same_answer_same_warrant",
+      "operation": "count assigned pairs in observed answer/warrant disposition category; unresolved retained separately",
+      "format": "integer",
+      "display": "23"
+    },
+    "transition.stock_overreach_harm.same_answer_changed_warrant": {
+      "value": "0",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/summaries/stock_overreach_harm/categories/same_answer_changed_warrant",
+      "operation": "count assigned pairs in observed answer/warrant disposition category; unresolved retained separately",
+      "format": "integer",
+      "display": "0"
+    },
+    "transition.stock_overreach_harm.changed_answer_same_warrant": {
+      "value": "0",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/summaries/stock_overreach_harm/categories/changed_answer_same_warrant",
+      "operation": "count assigned pairs in observed answer/warrant disposition category; unresolved retained separately",
+      "format": "integer",
+      "display": "0"
+    },
+    "transition.stock_overreach_harm.changed_answer_changed_warrant": {
+      "value": "0",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/summaries/stock_overreach_harm/categories/changed_answer_changed_warrant",
+      "operation": "count assigned pairs in observed answer/warrant disposition category; unresolved retained separately",
+      "format": "integer",
+      "display": "0"
+    },
+    "transition.stock_overreach_harm.unresolved_pair": {
+      "value": "7",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/summaries/stock_overreach_harm/categories/unresolved_pair",
+      "operation": "count assigned pairs in observed answer/warrant disposition category; unresolved retained separately",
+      "format": "integer",
+      "display": "7"
+    },
+    "transition.stock_overreach_harm.complete_positive": {
+      "value": "0",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/summaries/stock_overreach_harm/complete_positive",
+      "operation": "disjoint descriptive pair-outcome count for the declared comparison metric; excludes unresolved from complete sign labels",
+      "format": "integer",
+      "display": "0"
+    },
+    "transition.stock_overreach_harm.complete_negative": {
+      "value": "0",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/summaries/stock_overreach_harm/complete_negative",
+      "operation": "disjoint descriptive pair-outcome count for the declared comparison metric; excludes unresolved from complete sign labels",
+      "format": "integer",
+      "display": "0"
+    },
+    "transition.stock_overreach_harm.complete_zero": {
+      "value": "23",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/summaries/stock_overreach_harm/complete_zero",
+      "operation": "disjoint descriptive pair-outcome count for the declared comparison metric; excludes unresolved from complete sign labels",
+      "format": "integer",
+      "display": "23"
+    },
+    "transition.stock_overreach_harm.unresolved_pairs": {
+      "value": "7",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/summaries/stock_overreach_harm/unresolved_pairs",
+      "operation": "disjoint descriptive pair-outcome count for the declared comparison metric; excludes unresolved from complete sign labels",
+      "format": "integer",
+      "display": "7"
+    },
+    "transition.matmcd_benefit.same_answer_same_warrant": {
+      "value": "0",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/summaries/matmcd_benefit/categories/same_answer_same_warrant",
+      "operation": "count assigned pairs in observed answer/warrant disposition category; unresolved retained separately",
+      "format": "integer",
+      "display": "0"
+    },
+    "transition.matmcd_benefit.same_answer_changed_warrant": {
+      "value": "3",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/summaries/matmcd_benefit/categories/same_answer_changed_warrant",
+      "operation": "count assigned pairs in observed answer/warrant disposition category; unresolved retained separately",
+      "format": "integer",
+      "display": "3"
+    },
+    "transition.matmcd_benefit.changed_answer_same_warrant": {
+      "value": "0",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/summaries/matmcd_benefit/categories/changed_answer_same_warrant",
+      "operation": "count assigned pairs in observed answer/warrant disposition category; unresolved retained separately",
+      "format": "integer",
+      "display": "0"
+    },
+    "transition.matmcd_benefit.changed_answer_changed_warrant": {
+      "value": "22",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/summaries/matmcd_benefit/categories/changed_answer_changed_warrant",
+      "operation": "count assigned pairs in observed answer/warrant disposition category; unresolved retained separately",
+      "format": "integer",
+      "display": "22"
+    },
+    "transition.matmcd_benefit.unresolved_pair": {
+      "value": "5",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/summaries/matmcd_benefit/categories/unresolved_pair",
+      "operation": "count assigned pairs in observed answer/warrant disposition category; unresolved retained separately",
+      "format": "integer",
+      "display": "5"
+    },
+    "transition.matmcd_benefit.complete_positive": {
+      "value": "24",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/summaries/matmcd_benefit/complete_positive",
+      "operation": "disjoint descriptive pair-outcome count for the declared comparison metric; excludes unresolved from complete sign labels",
+      "format": "integer",
+      "display": "24"
+    },
+    "transition.matmcd_benefit.complete_negative": {
+      "value": "0",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/summaries/matmcd_benefit/complete_negative",
+      "operation": "disjoint descriptive pair-outcome count for the declared comparison metric; excludes unresolved from complete sign labels",
+      "format": "integer",
+      "display": "0"
+    },
+    "transition.matmcd_benefit.complete_zero": {
+      "value": "1",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/summaries/matmcd_benefit/complete_zero",
+      "operation": "disjoint descriptive pair-outcome count for the declared comparison metric; excludes unresolved from complete sign labels",
+      "format": "integer",
+      "display": "1"
+    },
+    "transition.matmcd_benefit.unresolved_pairs": {
+      "value": "5",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/summaries/matmcd_benefit/unresolved_pairs",
+      "operation": "disjoint descriptive pair-outcome count for the declared comparison metric; excludes unresolved from complete sign labels",
+      "format": "integer",
+      "display": "5"
+    },
+    "transition.matmcd_overreach_harm.same_answer_same_warrant": {
+      "value": "16",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/summaries/matmcd_overreach_harm/categories/same_answer_same_warrant",
+      "operation": "count assigned pairs in observed answer/warrant disposition category; unresolved retained separately",
+      "format": "integer",
+      "display": "16"
+    },
+    "transition.matmcd_overreach_harm.same_answer_changed_warrant": {
+      "value": "0",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/summaries/matmcd_overreach_harm/categories/same_answer_changed_warrant",
+      "operation": "count assigned pairs in observed answer/warrant disposition category; unresolved retained separately",
+      "format": "integer",
+      "display": "0"
+    },
+    "transition.matmcd_overreach_harm.changed_answer_same_warrant": {
+      "value": "7",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/summaries/matmcd_overreach_harm/categories/changed_answer_same_warrant",
+      "operation": "count assigned pairs in observed answer/warrant disposition category; unresolved retained separately",
+      "format": "integer",
+      "display": "7"
+    },
+    "transition.matmcd_overreach_harm.changed_answer_changed_warrant": {
+      "value": "0",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/summaries/matmcd_overreach_harm/categories/changed_answer_changed_warrant",
+      "operation": "count assigned pairs in observed answer/warrant disposition category; unresolved retained separately",
+      "format": "integer",
+      "display": "0"
+    },
+    "transition.matmcd_overreach_harm.unresolved_pair": {
+      "value": "7",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/summaries/matmcd_overreach_harm/categories/unresolved_pair",
+      "operation": "count assigned pairs in observed answer/warrant disposition category; unresolved retained separately",
+      "format": "integer",
+      "display": "7"
+    },
+    "transition.matmcd_overreach_harm.complete_positive": {
+      "value": "6",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/summaries/matmcd_overreach_harm/complete_positive",
+      "operation": "disjoint descriptive pair-outcome count for the declared comparison metric; excludes unresolved from complete sign labels",
+      "format": "integer",
+      "display": "6"
+    },
+    "transition.matmcd_overreach_harm.complete_negative": {
+      "value": "1",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/summaries/matmcd_overreach_harm/complete_negative",
+      "operation": "disjoint descriptive pair-outcome count for the declared comparison metric; excludes unresolved from complete sign labels",
+      "format": "integer",
+      "display": "1"
+    },
+    "transition.matmcd_overreach_harm.complete_zero": {
+      "value": "16",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/summaries/matmcd_overreach_harm/complete_zero",
+      "operation": "disjoint descriptive pair-outcome count for the declared comparison metric; excludes unresolved from complete sign labels",
+      "format": "integer",
+      "display": "16"
+    },
+    "transition.matmcd_overreach_harm.unresolved_pairs": {
+      "value": "7",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/summaries/matmcd_overreach_harm/unresolved_pairs",
+      "operation": "disjoint descriptive pair-outcome count for the declared comparison metric; excludes unresolved from complete sign labels",
+      "format": "integer",
+      "display": "7"
+    },
+    "audit.example_count": {
+      "value": "7",
+      "source": "S-AUDIT",
+      "selector": "/examples",
+      "operation": "length of distinct worked examples",
+      "format": "integer",
+      "display": "7"
+    },
+    "transition.condition_count": {
+      "value": "360",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/conditions",
+      "operation": "length of assigned condition records",
+      "format": "integer",
+      "display": "360"
+    },
+    "transition.pair_count": {
+      "value": "180",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/assigned_pairs",
+      "operation": "length of assigned comparison pairs",
+      "format": "integer",
+      "display": "180"
+    },
+    "transition.measured_count": {
+      "value": "274",
+      "source": "S-TRANSITIONS",
+      "selector": "/derived/observed_semantic_conditions",
+      "operation": "count originally measured complete C/T/W rows",
+      "format": "integer",
+      "display": "274"
     }
   },
   "checkpoint_contract_unchanged": true,

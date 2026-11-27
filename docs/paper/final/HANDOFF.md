@@ -1,3 +1,52 @@
+# Current: revision4 locally reviewed artifacts â€” 26 November2026
+
+Tickets: DLV-06, DLV-11. The approved refinement has been executed at its
+bounded local scope. Read `REFINEMENT_EXECUTION_V4.json`, `VALIDATION.json`,
+`V4_REVIEW_RESULTS.json` and `STUDY_DECISION_V4.md` before older entries.
+Latest user instruction excludes outside scrutiny; earlier recommendations
+for human/outside review are historical, not current prerequisites.
+
+Open `build/v4-final/report.pdf` (31pages) and `build/v4-final/icml.pdf`
+(6main/19total); matching `report-sources.zip` and `icml-sources.zip` are beside
+them. Course main report.tex requires XeLaTeX; ICML main icml.tex uses pdfLaTeX.
+Both ZIPs actually compiled outside the repositories and all50page rasters
+match. All final pages received layout inspection with declared unchanged-
+raster reuse; repaired diagrams were checked at full-page scale. No unresolved
+citation/reference remains. Underfull warnings and one2.44pt report line-width
+warning remain; the latter was visually checked without clipping.
+
+New transitions retain360conditions/180pairs/274fully supplied C/T/W states;
+58final-only bindings and2claims were added. All175old number objects,
+132source objects,11claim objects and the scientific projections remain
+unchanged. The frozen78/13/19checkpoint is untouched. QUAL-W-01 distinguishes
+designated workflow warrant from proven Judge visibility/use without changing
+old labels or results. Seven worked examples include useful direct, adverse,
+saved/fresh and unresolved cases; this is a research consumer, not automatic
+registration through all current Crucis subsystems.
+
+Five initial internal roles and scoped amendment checks consumed113/120leaf
+calls. Original findings/seals and packet/export failures are preserved privately.
+No outside human validation or shared-model independence is claimed. The source
+ZIP contains projections/checkers rather than the full original private archive.
+Rights, original scientific/receiving authentication and missing native stages
+remain qualified. Draft, locally validated, published and submitted are distinct.
+
+Run `python -I -B check.py` here for bound calculations; transition_check.py,
+audit_example_check.py and diagnostic_check.py have their own scoped commands.
+BUILD_INPUTS is explicit. Any changed scientific bytes reopen affected bindings
+and reviews. Required exact-index/hook receipts and final local commit are
+recorded in the private post-commit receipt; source base was1e7fe77.
+
+Next study work: `STUDY_HANDOFF_V4.md` contains the DAG and prompt. Existing
+evidence suffices for current bounded claims; the stronger ICML ambition calls
+for a prospectively frozen transfer/auditor study, after concrete design/budget
+approval. No new draw, native fit, paid call, outreach, push, publication,
+submission or Q2 implementation occurred here. Canonical source stays in this
+repository. Private continuation: sibling .tooling/q1-refinement-execution-2026-11-26.
+
+
+---
+
 # Proposed next refinement order — 26 November 2026
 
 Tickets: DLV-06, DLV-11. REFINEMENT_PLAN_V1.md and JSON define the proposed
