@@ -291,3 +291,13 @@ claim locations. The build checks citations/references and the ICML main-page
 boundary. Final page-inspection, source-ZIP inspection and local commit outcomes
 are recorded in the accompanying validation receipt after the build completes.
 Compilation and local checks do not confer scientific release readiness.
+
+## Export-inventory correction — 26 November 2026
+
+The current restricted audience artifact is q1-review-v3-local-restricted-v2.zip
+in the same private campaign. Its nested inventory removes a stale reference to
+an intentionally omitted historical author projection; all declared exported
+files now verify. Prior packets remain preserved. Manuscripts, PDF/sourceZIPs,
+raw transport and scientific findings are unchanged. VALIDATION.json binds both
+prior and corrected export hashes. This packaging repair is author verification,
+not a new scientific review or human access.
