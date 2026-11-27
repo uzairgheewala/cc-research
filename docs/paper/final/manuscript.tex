@@ -1,48 +1,54 @@
 \section{Introduction}
 \label{sec:intro}
 
-A supplied causal claim, an agent's answer and a final graph can disagree in
-scientifically consequential ways. Evidence of an effect along a path need not
-establish a direct edge. A correct answer can become warranted when a record is
-added, without the answer changing. A downstream procedure can remove an
-unsupported proposed edge, or retain a false relation after that proposal is
-withheld. A final graph score does not distinguish these possibilities.
-
-We study these distinctions in externally developed causal-discovery systems.
-Causal-Copilot combines algorithm selection, fitting and graph refinement
+Causal-discovery systems increasingly combine statistical algorithms with
+language models that interpret data, propose constraints and review graphs.
+Causal-Copilot orchestrates algorithm selection, fitting and refinement
 \citep{wang2025causalcopilot}; MATMCD uses tool-augmented agents to construct
-causal constraints \citep{shen2024matmcd}. Our question is:
-\emph{What does a designated record warrant about a system's native answer,
-and which observed transition connects that answer or proposed action to its
-final causal claim?} Evidence held by a workflow, evidence visible in a
-particular request and evidence used by a model are separate premises.
+causal constraints \citep{shen2024matmcd}. Their final graphs are important
+outputs, but a score against a reference cannot explain what evidence justified
+an answer or which operation made a relation survive.
 
-Crucis is a reusable auditing framework organized around explicit evidence,
-native semantics and qualified measurement. This study contributes an
-inspectable application across unlike interfaces. We separate native
-commitment, truth and designated-record warrant, preserve the assigned cohort
-under missingness, and reconstruct selected action-to-output dependencies.
-Semantic and composition controls test the auditor's own readings. A portable
-worked operation makes supplied scientific judgments and computed checks visible.
+Consider a record showing that changing one variable affects another. It may
+support an effect along a path without identifying a direct edge. A system can
+therefore give a correct-looking answer for an unsupported reason. Conversely,
+a newly supplied record can justify an answer the system already gave, raising
+a warranted-answer score without changing its behavior. Even after an audit
+locates an unsupported proposal, withholding it need not remove the final
+relation: another constraint or statistical stage may preserve that relation.
 
-The combined empirical result is specific. The cohort's record-qualified
-resolution gain includes unchanged answers newly warranted by the record.
-In a selected Copilot continuation, holding an unsupported insertion changes
-the final relation; in selected MATMCD continuations a false relation persists
-after the positive constraint is held. Useful direct controls remain, and
-missing continuations stay unresolved. Later, separate prompt and PC
-investigations show why a corrected component or restored adjacency does not
-establish causal repair. A careful conventional ledger and native trace
-analysis with identical records and premises reaches these conclusions.
-Our claim is the qualified protocol and empirical account, not unique
-inferential superiority.
+We introduce Crucis as a reusable framework for making these questions
+separately inspectable in externally developed causal-discovery systems.
+An audit binds the native question and output role, the scientific reference,
+the designated evidence record, the actual observations and any controlled
+continuation. Our question is: \emph{What does the available evidence warrant,
+which authority is actually consumed, and what changes when that authority
+changes?} Workflow possession, request visibility and model use are different
+observations, rather than interchangeable meanings of ``evidence used.''
+
+The paper joins three contributions. First, a qualified audit operation
+separates native commitment, truth, record warrant and final consequence.
+Second, an empirical account combines a fixed-cohort study with separately
+identified native continuations. Third, an executable measurement account
+tests the operation against finite reference cases and an equal-information
+ledger, retaining its failures as well as its successes. The protocol gives
+the findings meaning; the findings establish its stakes; the instrument
+checks limit how far those findings can be reused.
+
+The results show why the connections matter. The broader cohort contains both
+record-warranted resolution gains and unsupported positive assertions. Some
+gains are unchanged answers newly warranted by a record. Selected Copilot and
+MATMCD continuations give different final consequences when unsupported
+authority is withheld. A later fixed-explanation experiment restores a known
+connection through an uncertainty-capable response contract, but ignoring all
+new negative constraints produces the same graphs. Thus improved local
+answers, useful information and final graph benefit require separate checks.
 
 \iffullreport
-The course report explains the operation before the cohort and case
-investigations. Earlier checkpoint audits remain a separate historical
-collection rather than additional independent observations. The appendices
-preserve derivations, complete adverse outcomes, source cutoffs and the limits
-of the disclosed evidence.
+The report develops the operation and study design before the results. Its
+appendices walk through references, measurements, native semantics and the
+complete limiting controls. The submitted checkpoint remains a separate
+historical collection, not additional independent observations in this study.
 \fi
 
 \section{Related Work}
@@ -72,6 +78,15 @@ efficiency \citep{deb2026acdb}; Causal-Audit diagnoses assumption violations
 and recommends a method or abstention \citep{ruiz2026causalaudit}.
 Our narrower target is the record-qualified connection among native answer,
 proposed action and final relation in heterogeneous external consumers.
+ABAPC-LLM extracts required and forbidden directions, omits uncertain
+relationships and evaluates how semantic constraints interact with statistical
+evidence \citep{li2026abapc}. MosaCD carries a statistical skeleton separately
+from orientation votes and distinguishes its core partially directed output
+from optional completion \citep{lyu2026mosacd}. chatPC already elicits and
+aggregates uncertainty-bearing answers \citep{cohrs2024chatpc}. Our binary/ternary
+diagnostic does not introduce abstention or show that a missing directional
+primitive makes a whole workflow unable to preserve adjacency.
+
 External authorship alone is insufficient: the audit must correctly preserve
 those interfaces and establish useful distinctions at its actual evidence scope.
 Our selected continuations test a concrete distinction: whether an unsupported
@@ -193,11 +208,11 @@ their semantic projections. An explanation citing a record is observable text,
 not proof of internal causal use. Pins bind selected objects, not workflow
 completeness.
 
-Crucis already implements a broader S1--S7 scope: evidence and native semantics,
-experiment organization, guarded execution, measurement, findings, reporting
-and auditor validation. This paper's research consumer demonstrates a scoped
-operation; it is not newly registered core S4/S5/S6 finding integration.
-Scientific assessments still require qualified references and procedures.
+Crucis separates system bindings, experiment definitions, guarded execution,
+measurement, findings and reporting. The new study exercises selected installed
+capture and execution ports alongside a research-sidecar procedure. It does not
+qualify every core subsystem or register every finding through a complete
+framework path. Scientific references remain separately qualified inputs.
 \fi
 
 \paragraph{Assigned-frame uncertainty.}
@@ -299,8 +314,10 @@ and~\ref{app:coverage}).
 \fi
 
 Selected C0m03 chain and C2m01 collider cases form a separate collection.
+These are exposed cases, already available during method development.
 The continuation investigation assigns \nm{I04_assigned_common_settings}
 paired settings (\nm{I04_assigned_suffixes} branches);
+each branch continues the workflow from a shared intermediate state.
 \nm{I04_complete_pairs} return both graphs (\nm{I04_returned_graphs} graphs),
 while \nm{I04_unresolved_common_sessions} remain unresolved.
 These exposed cases explain selected program consequences, not held-out
@@ -540,24 +557,7 @@ Other arms add \nm{diag.pc.false_added} false direct adjacencies;
 \nm{diag.pc.noops} no-op controls stay unchanged. These are bundle
 dependencies, not single-direction effects or recovered historical branches.
 
-\begin{figure*}[t]
-\centering
-\begin{tikzpicture}[font=\small,
- box/.style={draw=auditblue,rounded corners,align=center,text width=4.4cm,minimum height=.75cm},
- arr/.style={-{Latex},draw=auditblue}]
-\node[box] (p) at (0,0) {Original or corrected prompts};
-\node[box] (r) at (6.9,0) {Fresh explanation and binary reply};
-\node[box] (c) at (0,-1.9) {Saved input; separate pair constraints};
-\node[box] (g) at (6.9,-1.9) {New PC graphs; adverse and no-op outcomes};
-\draw[arr] (p)--(r);\draw[arr] (c)--(g);
-\draw[dashed,auditred] (r)--node[right,font=\footnotesize]{not continued}(g);
-\end{tikzpicture}
-\caption{Later component investigations have separate executed links.
-Corrected replies were not continued into the PC arms. The unobserved join
-prevents an end-to-end repair claim; it does not erase mixed replies,
-wrong/unresolved directions or false added adjacencies.}
-\label{fig:component-links}
-\end{figure*}
+
 
 \section{Testing the Auditor Across Interfaces}
 \label{sec:portability}
@@ -575,6 +575,8 @@ ACDB controls distinguish ideal-model discrimination from unique finite-sample
 recovery: an exact received-array match establishes delivery, not comprehension.
 These controls validate specific interpretations, not pooled auditor accuracy
 or universal interface coverage.
+
+\input{completion-results}
 
 \section{Limitations and Implications}
 \label{sec:limits}
@@ -609,10 +611,12 @@ transitions to be qualified. Framework availability alone does not reproduce
 the study, and restricted-record rights/access differ from a local build.
 \fi
 
-Prospective transfer or an instrumented joint continuation could test stronger
-claims; neither was run here. The present contribution is the qualified
-protocol and empirical separation, including no-findings, adverse outcomes
-and unobserved joins.
+The new fixed-explanation continuation closes a local response-to-graph
+comparison; it does not join the earlier corrected-prompt and PC experiments
+into an observed end-to-end repair. Unseen-native transfer and incremental
+graph benefit over negative suppression remain unestablished. The contribution
+is the qualified protocol and connected empirical account, including the
+simpler explanations and measurement failures that limit stronger claims.
 
 \section{Conclusion}
 Crucis makes the question, designated warrant, native interpretation and final
@@ -621,6 +625,8 @@ resolution gains and positive overreach; paired accounting shows why a gain
 need not be an answer change or proved uptake. Selected Copilot and MATMCD
 continuations have different final consequences of held actions.
 Useful direct and unresolved controls bound the result.
-An audit must qualify both the basis for an action and its downstream
-consequence, retaining unresolved links rather than treating them as evidence
-of repair.
+The prospective diagnostic recovers adjacency but ties simple negative
+suppression, while finite instrument tests expose a shared missing-record
+attribution boundary. An audit must qualify both an action's basis and its
+downstream consequence, including the simpler explanations, adverse controls
+and unresolved observations that constrain the conclusion.

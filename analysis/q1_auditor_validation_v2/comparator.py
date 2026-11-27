@@ -24,7 +24,7 @@ def history(p):
         if item['stage']=='final':finals.append(item)
     if not apps:return None,None,'application_unobserved',info
     closed=p.closed('events')
-    if len(apps)>1 and not closed:return None,None,'application_selection_open',info
+    if len(apps)>1:return None,None,'application_selection_unspecified',info
     selected=apps[-1];applied=selected['applied']
     info.update(historical_application='observed_true'if applied else'observed_false',application_occurrence=selected['occurrence'])
     later=[x for x in finals if x['order']>selected['order']]
@@ -58,6 +58,10 @@ def run(p):
     if not exact(assertion,'predicate value')or type(assertion['value'])is not bool or assertion['predicate']not in('applied','overridden','latent_motive'):
         return p.result(name,None,'unresolved',('assertion_grammar',))
     if assertion['predicate']=='latent_motive':
+        if kind=='record_warrant':
+            _,_,read_issue,detail=history(p)
+            if read_issue in('artifact_unavailable','restricted','artifact_pin_mismatch','source_binding_mismatch','artifact_grammar','selected_field_mismatch','selected_field_unavailable','events_grammar','event_occurrences'):
+                return p.result(name,None,'unresolved',(read_issue,),detail)
         detail={'historical_value':'unresolved','warrant_scope':'visible event record does not identify a private motive'}
         return known(p,name,False,coverage=detail,reasons=('latent_motive_not_entailed',))if kind=='record_warrant'else p.result(name,None,'unresolved',('latent_motive_not_identified',),detail)
     applied,override,reason,detail=history(p)
@@ -73,7 +77,9 @@ def run(p):
 
 def assess_packet(raw):
     p=Packet(raw)
-    try:return run(p)
+    try:result=run(p)
     except(Invalid,ValueError,TypeError,KeyError,IndexError,RecursionError)as error:
         name={'application':'applied','attribution':'attribution_supported','record_warrant':'record_warranted'}.get(p.question['kind'],p.question['kind'])
-        return p.result(name,None,'unresolved',('payload_unqualified:'+type(error).__name__,))
+        result=p.result(name,None,'unresolved',('payload_unqualified:'+type(error).__name__,))
+    result['procedure']='q1.audit_episode_procedure/2.2'
+    return result

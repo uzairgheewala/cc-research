@@ -10,6 +10,7 @@ from pathlib import Path
 import re
 
 HERE = Path(__file__).resolve().parent
+REGISTRY_CONTRACT_SHA256 = 'a374fa09662ab5904f538ed99eb18fd0b1e1daf67726775e8895c33d434a9d8c'
 
 def read(name):
     return json.loads((HERE/name).read_text(encoding='utf8'))
@@ -19,6 +20,11 @@ def require(ok, message):
         raise ValueError(message)
 
 def check():
+    raw=(HERE/'registry-contract.json').read_bytes()
+    require(sha256(raw).hexdigest()==REGISTRY_CONTRACT_SHA256,'changed adopted registry contract')
+    contract=json.loads(raw)
+    for name,adopted in contract['objects'].items():
+        require(read(name)==adopted,'changed adopted registry metadata/value '+name)
     numbers = read('numbers.json')['entries']
     sources = read('sources.json')['sources']
     source_ids = {s['id'] for s in sources}
@@ -26,7 +32,7 @@ def check():
     for s in sources:
         require(re.fullmatch('[0-9a-f]{64}',s['sha256']) is not None,'source digest')
         require(Path(s['filename']).name==s['filename'],'nonportable source identity')
-        if s['id'] in ('S-METHOD','S-HIST','S-HIST-LOCK','S-HIST-ENDPOINT','S-DIAG','S-TRANSITIONS','S-AUDIT'):
+        if s['id'] in ('S-METHOD','S-HIST','S-HIST-LOCK','S-HIST-ENDPOINT','S-DIAG','S-TRANSITIONS','S-AUDIT','S-COMPLETION','S-QUALIFICATION','S-BOUNDARY-NUMERIC','S-BOUNDARY-DERIVATION'):
             require(sha256((HERE/s['filename']).read_bytes()).hexdigest()==s['sha256'],'changed local source '+s['id'])
     for key,n in numbers.items():
         Fraction(n['value'])
@@ -116,6 +122,15 @@ def check():
     spec=importlib.util.spec_from_file_location('final_audit_check',HERE/'audit_example_check.py')
     audit=importlib.util.module_from_spec(spec);spec.loader.exec_module(audit)
     audit_receipt=audit.check(HERE)
+    spec=importlib.util.spec_from_file_location('final_completion_check',HERE/'completion_check.py')
+    completion=importlib.util.module_from_spec(spec);spec.loader.exec_module(completion)
+    completion_receipt=completion.check(HERE)
+    spec=importlib.util.spec_from_file_location('final_qualification_check',HERE/'qualification_check.py')
+    qualification=importlib.util.module_from_spec(spec);spec.loader.exec_module(qualification)
+    qualification_receipt=qualification.check(HERE)
+    spec=importlib.util.spec_from_file_location('final_boundary_check',HERE/'boundary_check.py')
+    boundary=importlib.util.module_from_spec(spec);spec.loader.exec_module(boundary)
+    boundary_receipt=boundary.check(HERE)
     # Evaluate adopted pointers against independently recomputed projections.
     # This rejects a registry edit even if its source digest remains correct.
     def pointer(obj,path):
@@ -134,6 +149,9 @@ def check():
             'task_identities':sum(r['tasks'] for r in census),'complete_suffix_pairs':len(complete),
             'claim_anchors':len(claims),'component_diagnostics':{k:diagnostic_receipt[k]for k in ('status','chains','pc_arms','number_bindings_checked')},
             'transitions':transition_receipt,'worked_audit':{'records':len(audit_receipt['records']),'synthetic_controls':len(audit_receipt['tests'])},
+            'completion':completion_receipt,
+            'qualification':qualification_receipt,
+            'boundary_derivation':boundary_receipt,
             'raw_source_qualification':'not reproduced by this check',
             'independent_manuscript_review':'not certified by this calculation','public_evidence_closure':False}
 

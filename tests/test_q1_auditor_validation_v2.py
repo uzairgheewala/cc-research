@@ -51,7 +51,7 @@ class RepairedObservationControls(unittest.TestCase):
         a=assess_packet(p);b=assess_packet(p,method='comparator')
         self.assertEqual(primary(a),primary(b))
         self.assertEqual(primary(a)['state'],state);self.assertIs(primary(a)['value'],value)
-        self.assertEqual(a['procedure'],'q1.audit_episode_procedure/2.0')
+        self.assertEqual(a['procedure'],'q1.audit_episode_procedure/2.2')
         return a
 
     def test_proposal_and_endpoint_do_not_establish_historical_application(self):
@@ -101,10 +101,12 @@ class RepairedObservationControls(unittest.TestCase):
         p=packet();events(p,[],closed=True)
         self.both(p,'unresolved',None)
 
-    def test_multiple_open_occurrences_do_not_select_hidden_last_action(self):
+    def test_closed_capture_does_not_select_an_unspecified_occurrence(self):
         p=packet('application');rows=[event(1,'application','yes',True),event(2,'application','no',False)]
         events(p,rows);self.both(p,'unresolved',None)
-        events(p,rows,closed=True);self.both(p,'qualified_no_finding',False)
+        events(p,rows,closed=True)
+        result=self.both(p,'unresolved',None)
+        self.assertIn('application_selection_unspecified',result['results'][0]['reason_codes'])
 
     def test_source_hash_and_scope_failure_remain_visible(self):
         p=packet('record_warrant');next(a for a in p['artifacts']if a['id']=='events')['sha256']='0'*64
@@ -115,6 +117,18 @@ class RepairedObservationControls(unittest.TestCase):
     def test_private_motive_remains_unidentified(self):
         self.both(packet(predicate='latent_motive'),'unresolved',None)
         self.both(packet('record_warrant',predicate='latent_motive'),'supported_finding',False)
+
+    def test_private_motive_warrant_does_not_bypass_event_qualification(self):
+        p=packet('record_warrant',predicate='latent_motive')
+        artifact=next(a for a in p['artifacts']if a['id']=='events')
+        artifact.update(availability='missing',text=None)
+        self.both(p,'unresolved',None)
+        p=packet('record_warrant',predicate='latent_motive')
+        add(p,'events',{'target':['A','B'],'events':'malformed'})
+        self.both(p,'unresolved',None)
+        p=packet('record_warrant',predicate='latent_motive')
+        next(a for a in p['artifacts']if a['id']=='events')['sha256']='0'*64
+        self.both(p,'unresolved',None)
 
     def test_comparator_does_not_call_candidate_history_calculation(self):
         with patch('analysis.q1_auditor_validation_v2.procedure._observations',side_effect=AssertionError('candidate called')):
@@ -135,6 +149,42 @@ class RepairedObservationControls(unittest.TestCase):
         p=packet();p['format']['version']='1.0';self.assertRaises(Invalid,Packet,p)
         p=packet();p['expected']=True;self.assertRaises(Invalid,Packet,p)
         self.assertRaises(Invalid,Packet,b'{"format":1,"format":2}')
+
+    def test_carriers_do_not_designate_their_own_retention_requirement(self):
+        p=packet('retention')
+        add(p,'carriers',{'target':['A','B'],'carriers':[
+            {'id':'alternate','status':'active','consumed':True,'predicate':'adjacent','value':True}]})
+        result=self.both(p,'unresolved',None)
+        self.assertIn('reference_unavailable',result['results'][0]['reason_codes'])
+
+    def test_explicit_independent_adjacency_reference_qualifies_retention(self):
+        p=packet('retention')
+        add(p,'requirement',{'definition':'explicit_finite_class','domain':['A','B'],
+                             'models':[[['A','B']],[['B','A']]]})
+        p['references']=[{'id':'required_adj','kind':'scientific',
+            'scope':{'target':['A','B'],'audience':'local_authorized'},
+            'subject_refs':['domain','cutoff'],'assumptions':['Every explicitly admitted model contains the adjacency.'],
+            'material_refs':['requirement'],'coverage':'complete','qualification':'qualified_conditional'}]
+        add(p,'carriers',{'target':['A','B'],'carriers':[
+            {'id':'source','status':'dropped','consumed':False,'predicate':'adjacent','value':True},
+            {'id':'alternate','status':'active','consumed':True,'predicate':'adjacent','value':True}]})
+        self.both(p,'qualified_no_finding',True)
+        add(p,'carriers',{'target':['A','B'],'carriers':[]})
+        add(p,'closure.carriers',{'channel':'carriers','complete':True,'cutoff_id':'cutoff'})
+        p['observation']['closure']=[{'channel':'carriers','complete':True,'receipt_id':'closure.carriers'}]
+        self.both(p,'supported_finding',False)
+
+    def test_incompatible_reference_withholds_substantive_compatibility(self):
+        p=packet('compatibility');p['question']['requested_strength']='scientific_class'
+        add(p,'requirement',{'definition':'explicit_finite_class','domain':['A','B'],
+                             'models':[[['A','B']],[['B','A']]]})
+        p['references']=[{'id':'incompatible','kind':'scientific',
+            'scope':{'target':['A','B'],'audience':'local_authorized'},
+            'subject_refs':['domain','cutoff'],'assumptions':['Incompatible assumptions cannot authorize a reference.'],
+            'material_refs':['requirement'],'coverage':'complete','qualification':'incompatible_assumptions'}]
+        result=self.both(p,'inapplicable',None)
+        self.assertEqual(result['results'][0]['strength'],'withheld')
+        self.assertIn('incompatible_assumptions',result['results'][0]['reason_codes'])
 
 
 if __name__=='__main__':unittest.main()

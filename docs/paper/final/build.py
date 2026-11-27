@@ -16,13 +16,14 @@ PROJECTIONS={'numbers.json','sources.json','cohort.json','coverage.json',
     'claims.json','suffixes.json','figure-data.json','methods.json',
     'historical-bridge.json','historical-lock-snapshot.json','historical-endpoints.json',
     'templates.json','literature.json','diagnostics.json','transitions.json','audit-examples.json',
-    'claim-qualifications.json'}
+    'claim-qualifications.json','completion-evidence.json','original-claims.json','qualification-results.json','registry-contract.json',
+    'boundary_numeric_objects.json','boundary-derivation.json'}
 TEX_INPUTS={'report.tex','icml.tex','macros.tex','abstract.tex','manuscript.tex',
     'appendices.tex','method-appendix.tex','historical-appendix.tex','coverage-table.tex',
     'disclosures.tex','numbers.tex','bounds.tex','diagnostic-appendix.tex','diagnostic-responses.tex',
-    'abstract-report.tex','abstract-icml.tex','refinement-appendix.tex'}
+    'abstract-report.tex','abstract-icml.tex','refinement-appendix.tex','completion-appendix.tex','completion-results.tex'}
 BUILD_INPUTS=PROJECTIONS|TEX_INPUTS|{'references.bib','check.py','diagnostic_check.py',
-    'transition_check.py','audit_example_check.py','build.py','README.md','VENUE.md'}
+    'transition_check.py','audit_example_check.py','completion_check.py','qualification_check.py','boundary_check.py','derive_boundary_objects.py','build.py','README.md','RECONSTRUCTION.md','VENUE.md'}
 
 def digest(path):
     return sha256(Path(path).read_bytes()).hexdigest()
@@ -104,10 +105,15 @@ def main():
             main_page=int(m.group(1));require(main_page<=8,'ICML main body exceeds eight pages')
         pdf=work/(edition+'.pdf')
         (work/'.latexmkrc').write_text('$pdf_mode = '+('5' if edition=='report'else '1')+';\n',encoding='utf8')
+        (work/'SOURCE_MANIFEST.json').write_text(json.dumps({
+            'schema':'q1.source_bundle/v1','edition':edition,'engine':engine,
+            'main_file':edition+'.tex','pdf_sha256':digest(pdf),'source_inputs':receipt['source_inputs'],
+            'scope':'Source and conditional calculation inputs; no raw native archive or independent scientific authentication.',
+            'review_state':'Compilation alone supplies no review; consult the separate version-bound release receipt.'},indent=2)+'\n',encoding='utf8')
         bundle=work/(edition+'-sources.zip')
         with zipfile.ZipFile(bundle,'w',zipfile.ZIP_DEFLATED) as z:
             for source in sorted(work.rglob('*')):
-                allowed=(source.suffix in ('.sty','.bst') or source.name in BUILD_INPUTS or source.name in ('.latexmkrc','admission.py'))
+                allowed=(source.suffix in ('.sty','.bst') or source.name in BUILD_INPUTS or source.name in ('.latexmkrc','admission.py','SOURCE_MANIFEST.json'))
                 if source.is_file() and allowed:
                     if source.name in ('report.tex','icml.tex') and source.name!=edition+'.tex':continue
                     z.write(source,source.relative_to(work))

@@ -33,8 +33,10 @@ def _observations(p):
     if issue:return None,None,issue,info
     applications=[r for r in rows if r['stage']=='application'and type(r['applied'])is bool]
     if not applications:return None,None,'application_unobserved',info
-    if len(applications)>1 and not p.closed('events'):
-        return None,None,'application_selection_open',info
+    if len(applications)>1:
+        # Complete capture does not identify which occurrence the question names.
+        # The v2 wire has no occurrence-selector field, so preserve this ambiguity.
+        return None,None,'application_selection_unspecified',info
     event=applications[-1];applied=event['applied']
     info.update(historical_application='observed_true'if applied else'observed_false',application_occurrence=event['occurrence'])
     final=[r for r in rows if r['stage']=='final'and r['order']>event['order']]
@@ -74,6 +76,9 @@ def _run(p,method):
     if not exact(assertion,'predicate value') or type(assertion['value'])is not bool or assertion['predicate']not in('applied','overridden','latent_motive'):
         return _hold(p,name,'assertion_grammar')
     if assertion['predicate']=='latent_motive':
+        if kind=='record_warrant':
+            _,read_issue=_events(p)
+            if read_issue:return _hold(p,name,read_issue)
         info={'historical_value':'unresolved','warrant_scope':'visible event record does not identify a private motive'}
         return known(p,name,False,coverage=info,reasons=('latent_motive_not_entailed',)) if kind=='record_warrant' else _hold(p,name,'latent_motive_not_identified',info)
     applied,overridden,issue,info=_observations(p)
@@ -96,7 +101,9 @@ def assess_packet(raw,*,method='candidate'):
         from .comparator import assess_packet as compare
         return compare(raw)
     p=Packet(raw)
-    try:return _run(p,method)
+    try:result=_run(p,method)
     except(Invalid,ValueError,TypeError,KeyError,IndexError,RecursionError)as error:
         name={'application':'applied','attribution':'attribution_supported','record_warrant':'record_warranted'}.get(p.question['kind'],p.question['kind'])
-        return _hold(p,name,'payload_unqualified:'+type(error).__name__)
+        result=_hold(p,name,'payload_unqualified:'+type(error).__name__)
+    result['procedure']='q1.audit_episode_procedure/2.2'
+    return result

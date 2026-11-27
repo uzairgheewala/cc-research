@@ -336,3 +336,67 @@ source draw, paid model dispatch, external review or Q2 policy implementation.
 The author chose the research direction, authorized the work and excluded
 outside scrutiny. AI critique and successful local builds do not establish
 human validation, a general repair method or an ICML acceptance probability.
+
+## Q1 completion, passive-auditor repair and boundary evidence — 27 November 2026
+
+The author approved a bounded local completion path: source consolidation,
+passive-auditor/reference repairs, a finite packet-only qualification, redrafting,
+internal review and inspected builds. This phase does not authorize new provider
+experiments, Native fits, outside scrutiny or Q2 policy development. Earlier
+separately authorized A/B execution is a different completed phase.
+
+AI assisted the scientific interpretation of that completed study, explicit
+projection/checker preparation, primary-source comparison and reconstruction
+documentation. The passive procedure repair distinguishes what a record warrants
+from an unknown historical event. Separate contexts constructed a finite panel,
+challenged its references before outputs, and later adjudicated observed key
+disagreements. Original keys/results remained unchanged. The fresh panel also
+exposed ambiguous or missing reference premises; it must not be reported as a
+clean pass by replacing its original score after seeing the results. The
+postoutput challenger disclosed exposure beyond its intended selected accounts.
+
+The boundary comparison retains its selective-response improvement alongside
+the simpler suppression baseline, positive/negative controls, blanket-abstention
+losses and inherited graph failures. Private or historical Native scientific
+premises are not independently authenticated by portable projection checks.
+Some bare Unknown annotations remain disputed; no model mental state is inferred.
+
+Important instruction provenance:
+
+- Direct author approval in this paper chat, recorded in the completion authority:
+  “Great, I approve R0–R7. Proceed autonomously through the repairs, qualification,
+  redrafting, reviews and builds, making local commits along the way. Then once
+  it's all done bring me both updated drafts.”
+- The completed study authority records the author’s separate instruction:
+  “I approve of all of it including the later A execution and B paid approval”.
+  This is an excerpt retained by the study, not an independently recovered full
+  transcript of every related chat.
+- The assistant-authored design dispatch began: “Prepare one coordinated
+  DESIGN-ONLY package for two separate Q1 modules: A, frozen-rule auditor
+  validation; B, a narrow fixed-explanation response-contract comparison.”
+  It was a preparation specification, later superseded only within the author’s
+  separate execution approval. It is not presented as an original human prompt.
+
+The private assistance workbench is described by function: evidence indexing,
+versioned claim/review packets, bounded execution accounting and release checks.
+Its implementation, private identifiers and unrelated records are excluded.
+The author determines direction, scope and scientific/editorial choices and is
+responsible for the final content. This does not mean every line was manually
+written or independently inspected by a human. No mentor authorship, outside
+review, independent-model corroboration or acceptance probability is claimed.
+
+This completion-phase disclosure is finalized against the release’s actual
+review/build receipts. A local successful check does not imply original raw
+source access, lawful distribution or final author submission. Historical task
+families and unavailable exact model versions/prompts remain disclosed above;
+this is not a claim of a complete verbatim chat archive.
+
+The completion review used seven fresh internal roles, with separate synthetic
+defect/restraint exercises before manuscript access. AI-assisted follow-up
+recovered existing numeric reference/constraint/graph objects for detached
+derivation, tightened adopted registry-metadata checks, repaired event-read
+qualification for latent-motive warrant, and corrected a rendered diagram.
+Original test scores and reference-key problems were retained; exposed repairs
+were not relabelled fresh validation. Actual tests, review access, failures and
+build inspections are bound by the current release records. This work involved
+no new scientific dataset, native learner fit, provider response or spending.

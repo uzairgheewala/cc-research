@@ -6,6 +6,13 @@ The separate [companion reproduction](https://github.com/uzairgheewala/causal-co
 recomputes its retained-graph Causal-Copilot comparison; it does not reproduce the
 whole paper or the stage-specific bootstrap finding.
 
+The [full Q1 report and focused ICML candidate](docs/paper/final/README.md)
+share source-bound calculations and scientific definitions. Their
+[current handoff](docs/paper/final/HANDOFF.md) identifies the locally reviewed
+drafts, reconstruction scope and open release conditions. These later drafts
+are separate from the submitted checkpoint; local preparation is not publication
+or a new submission.
+
 ## Checkpoint: start without model calls
 
 The [checkpoint archive](docs/paper/q1/releases/checkpoint-2026-11-06/README.md)

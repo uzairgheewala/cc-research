@@ -1,3 +1,31 @@
+# Revision5 review and adjudication — 27 November2026
+
+Tickets: DLV-06, DLV-08, DLV-09, DLV-10, DLV-11.
+V5_REVIEW_RESULTS.json binds seven fresh initials and four targeted amendment
+checks. Initials received frozen allowed packets, not author defenses, other
+verdicts or a desired acceptance outcome. Shared-model/source correlation,
+actual tool failures/truncation and limits remain recorded. No outside/human
+validation or acceptance prediction is claimed.
+
+| Finding | Disposition |
+|---|---|
+| New diagnostic premises/graphs not independently derivable | Closed numeric objects recovered; independent conditional model/support/graph derivation and targeted scientific recheck pass. Source authority and receiver access remain qualified. |
+| Registry selector/source mutations passed | Exact adopted registry object contract; targeted mutations reject. |
+| Latent-motive warrant bypassed event qualification | Separate procedure2.2 guard and exposed controls; original qualification scores unchanged. |
+| Report diagram overlap | Font/spacing corrected; actual diagrams in both editions inspected. |
+| Four recoveries could imply independent breadth | Both abstracts/results name two repeated exposed blocks. |
+| Ledger/suppression parity limit significance | Retained as scientific results, not explained away. |
+
+Calibration: each of seven roles detected the two authored defects and preserved
+the sound parity and unresolved-directness controls. These28assessments reuse
+four cards; they are not field reviewer sensitivity. The108leaf calls comprise
+84initial and24targeted calls, not a calibrated paper score.
+
+Source/PDF/ZIP identities and open release conditions are in VALIDATION.json.
+All earlier review entries retain their own cutoffs below.
+
+---
+
 # Revision4 review and adjudication â€” 26 November2026
 
 Tickets: DLV-06, DLV-11. `V4_REVIEW_RESULTS.json` binds five sealed initial

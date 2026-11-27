@@ -122,7 +122,17 @@ def check(directory=HERE):
     data = json.loads((directory/'audit-examples.json').read_text(encoding='utf8'))
     for name, pin in data['portable_inputs'].items():
         require(Path(name).name == name, 'portable input basename')
-        require(sha256((directory/name).read_bytes()).hexdigest() == pin['sha256'], 'stale pin '+name)
+        current=(directory/name).read_bytes()
+        if name=='claims.json' and sha256(current).hexdigest()!=pin['sha256']:
+            # Preserve the old audit's exact input and admit only appended claim
+            # records. The historical audit source and original objects stay put.
+            locked=(directory/'original-claims.json').read_bytes()
+            require(sha256(locked).hexdigest()==pin['sha256'],'historical claim pin')
+            before=json.loads(locked);after=json.loads(current)
+            require({k:v for k,v in before.items()if k!='claims'}=={k:v for k,v in after.items()if k!='claims'},'claim envelope changed')
+            require(after['claims'][:len(before['claims'])]==before['claims'],'original claim objects changed')
+        else:
+            require(sha256(current).hexdigest() == pin['sha256'], 'stale pin '+name)
     sources = {r['id']: r for r in json.loads((directory/'sources.json').read_text(encoding='utf8'))['sources']}
     for pin in data['retained_sources']:
         require(pin['sha256'] == sources[pin['id']]['sha256'], 'retained source identity')

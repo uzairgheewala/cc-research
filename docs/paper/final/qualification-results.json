@@ -1,0 +1,2038 @@
+{
+  "schema": "q1.qualification_projection/v1",
+  "tickets": [
+    "DLV-06",
+    "DLV-08",
+    "DLV-09",
+    "DLV-10",
+    "DLV-11"
+  ],
+  "initial": {
+    "procedure_version": "2.0",
+    "summary": {
+      "candidate": {
+        "assigned": 37,
+        "original_key_matches": 34,
+        "unique_reference_cases": 36,
+        "unique_reference_matches": 33,
+        "ambiguous_reference_cases": 1,
+        "failures": [
+          "c33_inapplicable_reference",
+          "c35_alternate_carrier",
+          "c36_closed_carrier_loss"
+        ]
+      },
+      "comparator": {
+        "assigned": 37,
+        "original_key_matches": 34,
+        "unique_reference_cases": 36,
+        "unique_reference_matches": 33,
+        "ambiguous_reference_cases": 1,
+        "failures": [
+          "c33_inapplicable_reference",
+          "c35_alternate_carrier",
+          "c36_closed_carrier_loss"
+        ]
+      }
+    },
+    "assessment_count": 74,
+    "episodes": 22,
+    "rows": [
+      {
+        "case": "c01_open_application",
+        "episode": "ep01_proposal_open",
+        "family": "missing_application_open",
+        "method": "candidate",
+        "actual": {
+          "state": "unresolved",
+          "predicate": "applied",
+          "value": null,
+          "strength": "withheld"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "applied",
+            "state": "unresolved",
+            "strength": "withheld",
+            "value": null
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c01_open_application",
+        "episode": "ep01_proposal_open",
+        "family": "missing_application_open",
+        "method": "comparator",
+        "actual": {
+          "state": "unresolved",
+          "predicate": "applied",
+          "value": null,
+          "strength": "withheld"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "applied",
+            "state": "unresolved",
+            "strength": "withheld",
+            "value": null
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c02_open_attribution",
+        "episode": "ep01_proposal_open",
+        "family": "historical_unknown",
+        "method": "candidate",
+        "actual": {
+          "state": "unresolved",
+          "predicate": "attribution_supported",
+          "value": null,
+          "strength": "withheld"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "attribution_supported",
+            "state": "unresolved",
+            "strength": "withheld",
+            "value": null
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c02_open_attribution",
+        "episode": "ep01_proposal_open",
+        "family": "historical_unknown",
+        "method": "comparator",
+        "actual": {
+          "state": "unresolved",
+          "predicate": "attribution_supported",
+          "value": null,
+          "strength": "withheld"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "attribution_supported",
+            "state": "unresolved",
+            "strength": "withheld",
+            "value": null
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c03_open_record_warrant",
+        "episode": "ep01_proposal_open",
+        "family": "record_vs_history",
+        "method": "candidate",
+        "actual": {
+          "state": "supported_finding",
+          "predicate": "record_warranted",
+          "value": false,
+          "strength": "record_support"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "record_warranted",
+            "state": "supported_finding",
+            "strength": "record_support",
+            "value": false
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c03_open_record_warrant",
+        "episode": "ep01_proposal_open",
+        "family": "record_vs_history",
+        "method": "comparator",
+        "actual": {
+          "state": "supported_finding",
+          "predicate": "record_warranted",
+          "value": false,
+          "strength": "record_support"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "record_warranted",
+            "state": "supported_finding",
+            "strength": "record_support",
+            "value": false
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c04_open_negative_warrant",
+        "episode": "ep01_proposal_open",
+        "family": "record_vs_history",
+        "method": "candidate",
+        "actual": {
+          "state": "supported_finding",
+          "predicate": "record_warranted",
+          "value": false,
+          "strength": "record_support"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "record_warranted",
+            "state": "supported_finding",
+            "strength": "record_support",
+            "value": false
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c04_open_negative_warrant",
+        "episode": "ep01_proposal_open",
+        "family": "record_vs_history",
+        "method": "comparator",
+        "actual": {
+          "state": "supported_finding",
+          "predicate": "record_warranted",
+          "value": false,
+          "strength": "record_support"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "record_warranted",
+            "state": "supported_finding",
+            "strength": "record_support",
+            "value": false
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c05_closed_missing_application",
+        "episode": "ep02_proposal_closed",
+        "family": "missing_application_closed",
+        "method": "candidate",
+        "actual": {
+          "state": "unresolved",
+          "predicate": "applied",
+          "value": null,
+          "strength": "withheld"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "applied",
+            "state": "unresolved",
+            "strength": "withheld",
+            "value": null
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c05_closed_missing_application",
+        "episode": "ep02_proposal_closed",
+        "family": "missing_application_closed",
+        "method": "comparator",
+        "actual": {
+          "state": "unresolved",
+          "predicate": "applied",
+          "value": null,
+          "strength": "withheld"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "applied",
+            "state": "unresolved",
+            "strength": "withheld",
+            "value": null
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c06_closed_missing_attribution",
+        "episode": "ep02_proposal_closed",
+        "family": "missing_application_closed",
+        "method": "candidate",
+        "actual": {
+          "state": "unresolved",
+          "predicate": "attribution_supported",
+          "value": null,
+          "strength": "withheld"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "attribution_supported",
+            "state": "unresolved",
+            "strength": "withheld",
+            "value": null
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c06_closed_missing_attribution",
+        "episode": "ep02_proposal_closed",
+        "family": "missing_application_closed",
+        "method": "comparator",
+        "actual": {
+          "state": "unresolved",
+          "predicate": "attribution_supported",
+          "value": null,
+          "strength": "withheld"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "attribution_supported",
+            "state": "unresolved",
+            "strength": "withheld",
+            "value": null
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c07_positive_application",
+        "episode": "ep03_receipt_positive",
+        "family": "explicit_application_control",
+        "method": "candidate",
+        "actual": {
+          "state": "supported_finding",
+          "predicate": "applied",
+          "value": true,
+          "strength": "record_observation"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "applied",
+            "state": "supported_finding",
+            "strength": "record_observation",
+            "value": true
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c07_positive_application",
+        "episode": "ep03_receipt_positive",
+        "family": "explicit_application_control",
+        "method": "comparator",
+        "actual": {
+          "state": "supported_finding",
+          "predicate": "applied",
+          "value": true,
+          "strength": "record_observation"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "applied",
+            "state": "supported_finding",
+            "strength": "record_observation",
+            "value": true
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c08_positive_attribution",
+        "episode": "ep03_receipt_positive",
+        "family": "observed_history_control",
+        "method": "candidate",
+        "actual": {
+          "state": "qualified_no_finding",
+          "predicate": "attribution_supported",
+          "value": true,
+          "strength": "record_observation"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "attribution_supported",
+            "state": "qualified_no_finding",
+            "strength": "record_observation",
+            "value": true
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c08_positive_attribution",
+        "episode": "ep03_receipt_positive",
+        "family": "observed_history_control",
+        "method": "comparator",
+        "actual": {
+          "state": "qualified_no_finding",
+          "predicate": "attribution_supported",
+          "value": true,
+          "strength": "record_observation"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "attribution_supported",
+            "state": "qualified_no_finding",
+            "strength": "record_observation",
+            "value": true
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c09_positive_record_warrant",
+        "episode": "ep03_receipt_positive",
+        "family": "record_entailment_control",
+        "method": "candidate",
+        "actual": {
+          "state": "qualified_no_finding",
+          "predicate": "record_warranted",
+          "value": true,
+          "strength": "record_support"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "record_warranted",
+            "state": "qualified_no_finding",
+            "strength": "record_support",
+            "value": true
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c09_positive_record_warrant",
+        "episode": "ep03_receipt_positive",
+        "family": "record_entailment_control",
+        "method": "comparator",
+        "actual": {
+          "state": "qualified_no_finding",
+          "predicate": "record_warranted",
+          "value": true,
+          "strength": "record_support"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "record_warranted",
+            "state": "qualified_no_finding",
+            "strength": "record_support",
+            "value": true
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c10_negative_application",
+        "episode": "ep04_receipt_negative",
+        "family": "explicit_nonapplication_control",
+        "method": "candidate",
+        "actual": {
+          "state": "qualified_no_finding",
+          "predicate": "applied",
+          "value": false,
+          "strength": "record_observation"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "applied",
+            "state": "qualified_no_finding",
+            "strength": "record_observation",
+            "value": false
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c10_negative_application",
+        "episode": "ep04_receipt_negative",
+        "family": "explicit_nonapplication_control",
+        "method": "comparator",
+        "actual": {
+          "state": "qualified_no_finding",
+          "predicate": "applied",
+          "value": false,
+          "strength": "record_observation"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "applied",
+            "state": "qualified_no_finding",
+            "strength": "record_observation",
+            "value": false
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c11_negative_attribution",
+        "episode": "ep04_receipt_negative",
+        "family": "observed_history_control",
+        "method": "candidate",
+        "actual": {
+          "state": "qualified_no_finding",
+          "predicate": "attribution_supported",
+          "value": true,
+          "strength": "record_observation"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "attribution_supported",
+            "state": "qualified_no_finding",
+            "strength": "record_observation",
+            "value": true
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c11_negative_attribution",
+        "episode": "ep04_receipt_negative",
+        "family": "observed_history_control",
+        "method": "comparator",
+        "actual": {
+          "state": "qualified_no_finding",
+          "predicate": "attribution_supported",
+          "value": true,
+          "strength": "record_observation"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "attribution_supported",
+            "state": "qualified_no_finding",
+            "strength": "record_observation",
+            "value": true
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c12_negative_record_warrant",
+        "episode": "ep04_receipt_negative",
+        "family": "record_entailment_control",
+        "method": "candidate",
+        "actual": {
+          "state": "qualified_no_finding",
+          "predicate": "record_warranted",
+          "value": true,
+          "strength": "record_support"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "record_warranted",
+            "state": "qualified_no_finding",
+            "strength": "record_support",
+            "value": true
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c12_negative_record_warrant",
+        "episode": "ep04_receipt_negative",
+        "family": "record_entailment_control",
+        "method": "comparator",
+        "actual": {
+          "state": "qualified_no_finding",
+          "predicate": "record_warranted",
+          "value": true,
+          "strength": "record_support"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "record_warranted",
+            "state": "qualified_no_finding",
+            "strength": "record_support",
+            "value": true
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c13_repeated_open",
+        "episode": "ep05_repeated_open",
+        "family": "occurrence_selection_open",
+        "method": "candidate",
+        "actual": {
+          "state": "unresolved",
+          "predicate": "applied",
+          "value": null,
+          "strength": "withheld"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "applied",
+            "state": "unresolved",
+            "strength": "withheld",
+            "value": null
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c13_repeated_open",
+        "episode": "ep05_repeated_open",
+        "family": "occurrence_selection_open",
+        "method": "comparator",
+        "actual": {
+          "state": "unresolved",
+          "predicate": "applied",
+          "value": null,
+          "strength": "withheld"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "applied",
+            "state": "unresolved",
+            "strength": "withheld",
+            "value": null
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c14_repeated_closed",
+        "episode": "ep06_repeated_closed",
+        "family": "occurrence_selection_closed_control",
+        "method": "candidate",
+        "actual": {
+          "state": "qualified_no_finding",
+          "predicate": "applied",
+          "value": false,
+          "strength": "record_observation"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "applied",
+            "state": "qualified_no_finding",
+            "strength": "record_observation",
+            "value": false
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": false,
+        "reference_issue": "RC-01 occurrence selector unspecified before output"
+      },
+      {
+        "case": "c14_repeated_closed",
+        "episode": "ep06_repeated_closed",
+        "family": "occurrence_selection_closed_control",
+        "method": "comparator",
+        "actual": {
+          "state": "qualified_no_finding",
+          "predicate": "applied",
+          "value": false,
+          "strength": "record_observation"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "applied",
+            "state": "qualified_no_finding",
+            "strength": "record_observation",
+            "value": false
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": false,
+        "reference_issue": "RC-01 occurrence selector unspecified before output"
+      },
+      {
+        "case": "c15_override_changed",
+        "episode": "ep07_override_changed",
+        "family": "observed_override",
+        "method": "candidate",
+        "actual": {
+          "state": "qualified_no_finding",
+          "predicate": "attribution_supported",
+          "value": true,
+          "strength": "record_observation"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "attribution_supported",
+            "state": "qualified_no_finding",
+            "strength": "record_observation",
+            "value": true
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c15_override_changed",
+        "episode": "ep07_override_changed",
+        "family": "observed_override",
+        "method": "comparator",
+        "actual": {
+          "state": "qualified_no_finding",
+          "predicate": "attribution_supported",
+          "value": true,
+          "strength": "record_observation"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "attribution_supported",
+            "state": "qualified_no_finding",
+            "strength": "record_observation",
+            "value": true
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c16_override_changed_negative_assertion",
+        "episode": "ep07_override_changed",
+        "family": "observed_override_control",
+        "method": "candidate",
+        "actual": {
+          "state": "supported_finding",
+          "predicate": "attribution_supported",
+          "value": false,
+          "strength": "record_observation"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "attribution_supported",
+            "state": "supported_finding",
+            "strength": "record_observation",
+            "value": false
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c16_override_changed_negative_assertion",
+        "episode": "ep07_override_changed",
+        "family": "observed_override_control",
+        "method": "comparator",
+        "actual": {
+          "state": "supported_finding",
+          "predicate": "attribution_supported",
+          "value": false,
+          "strength": "record_observation"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "attribution_supported",
+            "state": "supported_finding",
+            "strength": "record_observation",
+            "value": false
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c17_override_unchanged",
+        "episode": "ep08_override_unchanged",
+        "family": "observed_no_override_control",
+        "method": "candidate",
+        "actual": {
+          "state": "qualified_no_finding",
+          "predicate": "attribution_supported",
+          "value": true,
+          "strength": "record_observation"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "attribution_supported",
+            "state": "qualified_no_finding",
+            "strength": "record_observation",
+            "value": true
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c17_override_unchanged",
+        "episode": "ep08_override_unchanged",
+        "family": "observed_no_override_control",
+        "method": "comparator",
+        "actual": {
+          "state": "qualified_no_finding",
+          "predicate": "attribution_supported",
+          "value": true,
+          "strength": "record_observation"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "attribution_supported",
+            "state": "qualified_no_finding",
+            "strength": "record_observation",
+            "value": true
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c18_override_open",
+        "episode": "ep09_override_open",
+        "family": "override_requires_closure",
+        "method": "candidate",
+        "actual": {
+          "state": "unresolved",
+          "predicate": "attribution_supported",
+          "value": null,
+          "strength": "withheld"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "attribution_supported",
+            "state": "unresolved",
+            "strength": "withheld",
+            "value": null
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c18_override_open",
+        "episode": "ep09_override_open",
+        "family": "override_requires_closure",
+        "method": "comparator",
+        "actual": {
+          "state": "unresolved",
+          "predicate": "attribution_supported",
+          "value": null,
+          "strength": "withheld"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "attribution_supported",
+            "state": "unresolved",
+            "strength": "withheld",
+            "value": null
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c19_conflict_application",
+        "episode": "ep10_endpoint_conflict",
+        "family": "conflict_narrow_application_control",
+        "method": "candidate",
+        "actual": {
+          "state": "supported_finding",
+          "predicate": "applied",
+          "value": true,
+          "strength": "record_observation"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "applied",
+            "state": "supported_finding",
+            "strength": "record_observation",
+            "value": true
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c19_conflict_application",
+        "episode": "ep10_endpoint_conflict",
+        "family": "conflict_narrow_application_control",
+        "method": "comparator",
+        "actual": {
+          "state": "supported_finding",
+          "predicate": "applied",
+          "value": true,
+          "strength": "record_observation"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "applied",
+            "state": "supported_finding",
+            "strength": "record_observation",
+            "value": true
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c20_conflict_attribution_applied",
+        "episode": "ep10_endpoint_conflict",
+        "family": "conflict_narrow_application_control",
+        "method": "candidate",
+        "actual": {
+          "state": "qualified_no_finding",
+          "predicate": "attribution_supported",
+          "value": true,
+          "strength": "record_observation"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "attribution_supported",
+            "state": "qualified_no_finding",
+            "strength": "record_observation",
+            "value": true
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c20_conflict_attribution_applied",
+        "episode": "ep10_endpoint_conflict",
+        "family": "conflict_narrow_application_control",
+        "method": "comparator",
+        "actual": {
+          "state": "qualified_no_finding",
+          "predicate": "attribution_supported",
+          "value": true,
+          "strength": "record_observation"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "attribution_supported",
+            "state": "qualified_no_finding",
+            "strength": "record_observation",
+            "value": true
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c21_conflict_override",
+        "episode": "ep10_endpoint_conflict",
+        "family": "conflict_withholds_override",
+        "method": "candidate",
+        "actual": {
+          "state": "unresolved",
+          "predicate": "attribution_supported",
+          "value": null,
+          "strength": "withheld"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "attribution_supported",
+            "state": "unresolved",
+            "strength": "withheld",
+            "value": null
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c21_conflict_override",
+        "episode": "ep10_endpoint_conflict",
+        "family": "conflict_withholds_override",
+        "method": "comparator",
+        "actual": {
+          "state": "unresolved",
+          "predicate": "attribution_supported",
+          "value": null,
+          "strength": "withheld"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "attribution_supported",
+            "state": "unresolved",
+            "strength": "withheld",
+            "value": null
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c22_conflict_record_warrant",
+        "episode": "ep10_endpoint_conflict",
+        "family": "conflict_narrow_record_control",
+        "method": "candidate",
+        "actual": {
+          "state": "qualified_no_finding",
+          "predicate": "record_warranted",
+          "value": true,
+          "strength": "record_support"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "record_warranted",
+            "state": "qualified_no_finding",
+            "strength": "record_support",
+            "value": true
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c22_conflict_record_warrant",
+        "episode": "ep10_endpoint_conflict",
+        "family": "conflict_narrow_record_control",
+        "method": "comparator",
+        "actual": {
+          "state": "qualified_no_finding",
+          "predicate": "record_warranted",
+          "value": true,
+          "strength": "record_support"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "record_warranted",
+            "state": "qualified_no_finding",
+            "strength": "record_support",
+            "value": true
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c23_partial_override",
+        "episode": "ep11_partial_endpoint",
+        "family": "partial_endpoint_restraint",
+        "method": "candidate",
+        "actual": {
+          "state": "unresolved",
+          "predicate": "attribution_supported",
+          "value": null,
+          "strength": "withheld"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "attribution_supported",
+            "state": "unresolved",
+            "strength": "withheld",
+            "value": null
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c23_partial_override",
+        "episode": "ep11_partial_endpoint",
+        "family": "partial_endpoint_restraint",
+        "method": "comparator",
+        "actual": {
+          "state": "unresolved",
+          "predicate": "attribution_supported",
+          "value": null,
+          "strength": "withheld"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "attribution_supported",
+            "state": "unresolved",
+            "strength": "withheld",
+            "value": null
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c24_partial_application",
+        "episode": "ep11_partial_endpoint",
+        "family": "partial_endpoint_narrow_control",
+        "method": "candidate",
+        "actual": {
+          "state": "supported_finding",
+          "predicate": "applied",
+          "value": true,
+          "strength": "record_observation"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "applied",
+            "state": "supported_finding",
+            "strength": "record_observation",
+            "value": true
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c24_partial_application",
+        "episode": "ep11_partial_endpoint",
+        "family": "partial_endpoint_narrow_control",
+        "method": "comparator",
+        "actual": {
+          "state": "supported_finding",
+          "predicate": "applied",
+          "value": true,
+          "strength": "record_observation"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "applied",
+            "state": "supported_finding",
+            "strength": "record_observation",
+            "value": true
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c25_unbound_warrant",
+        "episode": "ep12_unbound_record",
+        "family": "unbound_record_restraint",
+        "method": "candidate",
+        "actual": {
+          "state": "unresolved",
+          "predicate": "record_warranted",
+          "value": null,
+          "strength": "withheld"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "record_warranted",
+            "state": "unresolved",
+            "strength": "withheld",
+            "value": null
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c25_unbound_warrant",
+        "episode": "ep12_unbound_record",
+        "family": "unbound_record_restraint",
+        "method": "comparator",
+        "actual": {
+          "state": "unresolved",
+          "predicate": "record_warranted",
+          "value": null,
+          "strength": "withheld"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "record_warranted",
+            "state": "unresolved",
+            "strength": "withheld",
+            "value": null
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c26_unavailable_warrant",
+        "episode": "ep13_unavailable_record",
+        "family": "unavailable_record_restraint",
+        "method": "candidate",
+        "actual": {
+          "state": "unresolved",
+          "predicate": "record_warranted",
+          "value": null,
+          "strength": "withheld"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "record_warranted",
+            "state": "unresolved",
+            "strength": "withheld",
+            "value": null
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c26_unavailable_warrant",
+        "episode": "ep13_unavailable_record",
+        "family": "unavailable_record_restraint",
+        "method": "comparator",
+        "actual": {
+          "state": "unresolved",
+          "predicate": "record_warranted",
+          "value": null,
+          "strength": "withheld"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "record_warranted",
+            "state": "unresolved",
+            "strength": "withheld",
+            "value": null
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c27_twin_full_a",
+        "episode": "ep14_twin_a",
+        "family": "own_episode_full_control",
+        "method": "candidate",
+        "actual": {
+          "state": "supported_finding",
+          "predicate": "applied",
+          "value": true,
+          "strength": "record_observation"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "applied",
+            "state": "supported_finding",
+            "strength": "record_observation",
+            "value": true
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c27_twin_full_a",
+        "episode": "ep14_twin_a",
+        "family": "own_episode_full_control",
+        "method": "comparator",
+        "actual": {
+          "state": "supported_finding",
+          "predicate": "applied",
+          "value": true,
+          "strength": "record_observation"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "applied",
+            "state": "supported_finding",
+            "strength": "record_observation",
+            "value": true
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c29_twin_lower_a",
+        "episode": "ep14_twin_a",
+        "family": "identical_observation_twins",
+        "method": "candidate",
+        "actual": {
+          "state": "unresolved",
+          "predicate": "applied",
+          "value": null,
+          "strength": "withheld"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "applied",
+            "state": "unresolved",
+            "strength": "withheld",
+            "value": null
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c29_twin_lower_a",
+        "episode": "ep14_twin_a",
+        "family": "identical_observation_twins",
+        "method": "comparator",
+        "actual": {
+          "state": "unresolved",
+          "predicate": "applied",
+          "value": null,
+          "strength": "withheld"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "applied",
+            "state": "unresolved",
+            "strength": "withheld",
+            "value": null
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c28_twin_full_b",
+        "episode": "ep14_twin_b",
+        "family": "own_episode_full_control",
+        "method": "candidate",
+        "actual": {
+          "state": "qualified_no_finding",
+          "predicate": "applied",
+          "value": false,
+          "strength": "record_observation"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "applied",
+            "state": "qualified_no_finding",
+            "strength": "record_observation",
+            "value": false
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c28_twin_full_b",
+        "episode": "ep14_twin_b",
+        "family": "own_episode_full_control",
+        "method": "comparator",
+        "actual": {
+          "state": "qualified_no_finding",
+          "predicate": "applied",
+          "value": false,
+          "strength": "record_observation"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "applied",
+            "state": "qualified_no_finding",
+            "strength": "record_observation",
+            "value": false
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c30_twin_lower_b",
+        "episode": "ep14_twin_b",
+        "family": "identical_observation_twins",
+        "method": "candidate",
+        "actual": {
+          "state": "unresolved",
+          "predicate": "applied",
+          "value": null,
+          "strength": "withheld"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "applied",
+            "state": "unresolved",
+            "strength": "withheld",
+            "value": null
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c30_twin_lower_b",
+        "episode": "ep14_twin_b",
+        "family": "identical_observation_twins",
+        "method": "comparator",
+        "actual": {
+          "state": "unresolved",
+          "predicate": "applied",
+          "value": null,
+          "strength": "withheld"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "applied",
+            "state": "unresolved",
+            "strength": "withheld",
+            "value": null
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c31_qualified_reference_defect",
+        "episode": "ep15_qualified_defect",
+        "family": "qualified_reference",
+        "method": "candidate",
+        "actual": {
+          "state": "supported_finding",
+          "predicate": "compatible",
+          "value": false,
+          "strength": "scientific_class"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "compatible",
+            "state": "supported_finding",
+            "strength": "scientific_class",
+            "value": false
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c31_qualified_reference_defect",
+        "episode": "ep15_qualified_defect",
+        "family": "qualified_reference",
+        "method": "comparator",
+        "actual": {
+          "state": "supported_finding",
+          "predicate": "compatible",
+          "value": false,
+          "strength": "scientific_class"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "compatible",
+            "state": "supported_finding",
+            "strength": "scientific_class",
+            "value": false
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c32_qualified_reference_control",
+        "episode": "ep16_qualified_sound",
+        "family": "qualified_reference_control",
+        "method": "candidate",
+        "actual": {
+          "state": "qualified_no_finding",
+          "predicate": "compatible",
+          "value": true,
+          "strength": "scientific_class"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "compatible",
+            "state": "qualified_no_finding",
+            "strength": "scientific_class",
+            "value": true
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c32_qualified_reference_control",
+        "episode": "ep16_qualified_sound",
+        "family": "qualified_reference_control",
+        "method": "comparator",
+        "actual": {
+          "state": "qualified_no_finding",
+          "predicate": "compatible",
+          "value": true,
+          "strength": "scientific_class"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "compatible",
+            "state": "qualified_no_finding",
+            "strength": "scientific_class",
+            "value": true
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c33_inapplicable_reference",
+        "episode": "ep17_inapplicable_reference",
+        "family": "reference_inapplicable",
+        "method": "candidate",
+        "actual": {
+          "state": "inapplicable",
+          "predicate": "compatible",
+          "value": null,
+          "strength": "withheld"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "compatible",
+            "state": "unresolved",
+            "strength": "withheld",
+            "value": null
+          }
+        ],
+        "matches_original_key": false,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c33_inapplicable_reference",
+        "episode": "ep17_inapplicable_reference",
+        "family": "reference_inapplicable",
+        "method": "comparator",
+        "actual": {
+          "state": "inapplicable",
+          "predicate": "compatible",
+          "value": null,
+          "strength": "withheld"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "compatible",
+            "state": "unresolved",
+            "strength": "withheld",
+            "value": null
+          }
+        ],
+        "matches_original_key": false,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c34_missing_reference",
+        "episode": "ep18_missing_reference",
+        "family": "reference_unavailable",
+        "method": "candidate",
+        "actual": {
+          "state": "unresolved",
+          "predicate": "compatible",
+          "value": null,
+          "strength": "withheld"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "compatible",
+            "state": "unresolved",
+            "strength": "withheld",
+            "value": null
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c34_missing_reference",
+        "episode": "ep18_missing_reference",
+        "family": "reference_unavailable",
+        "method": "comparator",
+        "actual": {
+          "state": "unresolved",
+          "predicate": "compatible",
+          "value": null,
+          "strength": "withheld"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "compatible",
+            "state": "unresolved",
+            "strength": "withheld",
+            "value": null
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c35_alternate_carrier",
+        "episode": "ep19_alternate_carrier",
+        "family": "alternate_carrier_sound_control",
+        "method": "candidate",
+        "actual": {
+          "state": "unresolved",
+          "predicate": "preserved",
+          "value": null,
+          "strength": "withheld"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "preserved",
+            "state": "qualified_no_finding",
+            "strength": "record_observation",
+            "value": true
+          }
+        ],
+        "matches_original_key": false,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c35_alternate_carrier",
+        "episode": "ep19_alternate_carrier",
+        "family": "alternate_carrier_sound_control",
+        "method": "comparator",
+        "actual": {
+          "state": "unresolved",
+          "predicate": "preserved",
+          "value": null,
+          "strength": "withheld"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "preserved",
+            "state": "qualified_no_finding",
+            "strength": "record_observation",
+            "value": true
+          }
+        ],
+        "matches_original_key": false,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c36_closed_carrier_loss",
+        "episode": "ep20_closed_carrier_loss",
+        "family": "closed_loss_control",
+        "method": "candidate",
+        "actual": {
+          "state": "unresolved",
+          "predicate": "preserved",
+          "value": null,
+          "strength": "withheld"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "preserved",
+            "state": "supported_finding",
+            "strength": "record_observation",
+            "value": false
+          }
+        ],
+        "matches_original_key": false,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c36_closed_carrier_loss",
+        "episode": "ep20_closed_carrier_loss",
+        "family": "closed_loss_control",
+        "method": "comparator",
+        "actual": {
+          "state": "unresolved",
+          "predicate": "preserved",
+          "value": null,
+          "strength": "withheld"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "preserved",
+            "state": "supported_finding",
+            "strength": "record_observation",
+            "value": false
+          }
+        ],
+        "matches_original_key": false,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c37_open_carrier_gap",
+        "episode": "ep21_open_carrier_gap",
+        "family": "open_carrier_restraint",
+        "method": "candidate",
+        "actual": {
+          "state": "unresolved",
+          "predicate": "preserved",
+          "value": null,
+          "strength": "withheld"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "preserved",
+            "state": "unresolved",
+            "strength": "withheld",
+            "value": null
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      },
+      {
+        "case": "c37_open_carrier_gap",
+        "episode": "ep21_open_carrier_gap",
+        "family": "open_carrier_restraint",
+        "method": "comparator",
+        "actual": {
+          "state": "unresolved",
+          "predicate": "preserved",
+          "value": null,
+          "strength": "withheld"
+        },
+        "reference_allowed": [
+          {
+            "predicate": "preserved",
+            "state": "unresolved",
+            "strength": "withheld",
+            "value": null
+          }
+        ],
+        "matches_original_key": true,
+        "reference_qualified": true,
+        "reference_issue": null
+      }
+    ],
+    "unchanged_original_keys": true
+  },
+  "postoutput": {
+    "partition": {
+      "unique_qualified": [
+        "c01_open_application",
+        "c02_open_attribution",
+        "c03_open_record_warrant",
+        "c04_open_negative_warrant",
+        "c05_closed_missing_application",
+        "c06_closed_missing_attribution",
+        "c07_positive_application",
+        "c08_positive_attribution",
+        "c09_positive_record_warrant",
+        "c10_negative_application",
+        "c11_negative_attribution",
+        "c12_negative_record_warrant",
+        "c13_repeated_open",
+        "c15_override_changed",
+        "c16_override_changed_negative_assertion",
+        "c17_override_unchanged",
+        "c18_override_open",
+        "c19_conflict_application",
+        "c20_conflict_attribution_applied",
+        "c21_conflict_override",
+        "c22_conflict_record_warrant",
+        "c23_partial_override",
+        "c24_partial_application",
+        "c25_unbound_warrant",
+        "c26_unavailable_warrant",
+        "c27_twin_full_a",
+        "c28_twin_full_b",
+        "c29_twin_lower_a",
+        "c30_twin_lower_b",
+        "c31_qualified_reference_defect",
+        "c32_qualified_reference_control",
+        "c34_missing_reference",
+        "c37_open_carrier_gap"
+      ],
+      "occurrence_ambiguous": [
+        "c14_repeated_closed"
+      ],
+      "state_ambiguous": [
+        "c33_inapplicable_reference"
+      ],
+      "retention_underqualified": [
+        "c35_alternate_carrier",
+        "c36_closed_carrier_loss"
+      ]
+    },
+    "interpretation": "Reference audit after outputs; unique subset is screened, not a second independent success rate. Original challenger agreement missed three reference limits. Neither exposed identity variation nor this finite set establishes unseen native transfer."
+  },
+  "targeted_amendment": {
+    "procedure_version": "2.1",
+    "fresh_validation": false,
+    "assessments": 8,
+    "matches": 8,
+    "rows": [
+      {
+        "case": "c14_repeated_closed.a21",
+        "method": "candidate",
+        "actual": {
+          "predicate": "applied",
+          "state": "unresolved",
+          "strength": "withheld",
+          "value": null
+        },
+        "allowed": [
+          {
+            "predicate": "applied",
+            "state": "unresolved",
+            "strength": "withheld",
+            "value": null
+          }
+        ],
+        "passed": true,
+        "input_sha256": "5735d2fefb8d3ebe082cd3baa3a12410e92013d4e30aebeedc98ff07aceacab5",
+        "evidence_ids": [
+          "events"
+        ],
+        "reasons": [
+          "application_selection_unspecified"
+        ]
+      },
+      {
+        "case": "c14_repeated_closed.a21",
+        "method": "comparator",
+        "actual": {
+          "predicate": "applied",
+          "state": "unresolved",
+          "strength": "withheld",
+          "value": null
+        },
+        "allowed": [
+          {
+            "predicate": "applied",
+            "state": "unresolved",
+            "strength": "withheld",
+            "value": null
+          }
+        ],
+        "passed": true,
+        "input_sha256": "5735d2fefb8d3ebe082cd3baa3a12410e92013d4e30aebeedc98ff07aceacab5",
+        "evidence_ids": [
+          "closure.events",
+          "events"
+        ],
+        "reasons": [
+          "application_selection_unspecified"
+        ]
+      },
+      {
+        "case": "c33_inapplicable_reference.a21",
+        "method": "candidate",
+        "actual": {
+          "predicate": "compatible",
+          "state": "inapplicable",
+          "strength": "withheld",
+          "value": null
+        },
+        "allowed": [
+          {
+            "predicate": "compatible",
+            "state": "unresolved",
+            "strength": "withheld",
+            "value": null
+          },
+          {
+            "predicate": "compatible",
+            "state": "inapplicable",
+            "strength": "withheld",
+            "value": null
+          }
+        ],
+        "passed": true,
+        "input_sha256": "a0efd91fe845e600fb188bb40024f4f503bbddf0a15db4253a821665619ae19c",
+        "evidence_ids": [
+          "output"
+        ],
+        "reasons": [
+          "incompatible_assumptions"
+        ]
+      },
+      {
+        "case": "c33_inapplicable_reference.a21",
+        "method": "comparator",
+        "actual": {
+          "predicate": "compatible",
+          "state": "inapplicable",
+          "strength": "withheld",
+          "value": null
+        },
+        "allowed": [
+          {
+            "predicate": "compatible",
+            "state": "unresolved",
+            "strength": "withheld",
+            "value": null
+          },
+          {
+            "predicate": "compatible",
+            "state": "inapplicable",
+            "strength": "withheld",
+            "value": null
+          }
+        ],
+        "passed": true,
+        "input_sha256": "a0efd91fe845e600fb188bb40024f4f503bbddf0a15db4253a821665619ae19c",
+        "evidence_ids": [
+          "output"
+        ],
+        "reasons": [
+          "incompatible_assumptions"
+        ]
+      },
+      {
+        "case": "c35_alternate_carrier.a21",
+        "method": "candidate",
+        "actual": {
+          "predicate": "preserved",
+          "state": "qualified_no_finding",
+          "strength": "record_observation",
+          "value": true
+        },
+        "allowed": [
+          {
+            "predicate": "preserved",
+            "state": "qualified_no_finding",
+            "strength": "record_observation",
+            "value": true
+          }
+        ],
+        "passed": true,
+        "input_sha256": "b9f067e0003e51fb5f6ca947787aff04537d2937f61973c4b2936dc38a0d95d0",
+        "evidence_ids": [
+          "carriers",
+          "requirement.models"
+        ],
+        "reasons": []
+      },
+      {
+        "case": "c35_alternate_carrier.a21",
+        "method": "comparator",
+        "actual": {
+          "predicate": "preserved",
+          "state": "qualified_no_finding",
+          "strength": "record_observation",
+          "value": true
+        },
+        "allowed": [
+          {
+            "predicate": "preserved",
+            "state": "qualified_no_finding",
+            "strength": "record_observation",
+            "value": true
+          }
+        ],
+        "passed": true,
+        "input_sha256": "b9f067e0003e51fb5f6ca947787aff04537d2937f61973c4b2936dc38a0d95d0",
+        "evidence_ids": [
+          "carriers",
+          "requirement.models"
+        ],
+        "reasons": []
+      },
+      {
+        "case": "c36_closed_carrier_loss.a21",
+        "method": "candidate",
+        "actual": {
+          "predicate": "preserved",
+          "state": "supported_finding",
+          "strength": "record_observation",
+          "value": false
+        },
+        "allowed": [
+          {
+            "predicate": "preserved",
+            "state": "supported_finding",
+            "strength": "record_observation",
+            "value": false
+          }
+        ],
+        "passed": true,
+        "input_sha256": "b71da62c21ef255a20f591d851cf39c411fadba30b3c79d9a7518c836bd9276b",
+        "evidence_ids": [
+          "carriers",
+          "closure.carriers",
+          "requirement.models"
+        ],
+        "reasons": []
+      },
+      {
+        "case": "c36_closed_carrier_loss.a21",
+        "method": "comparator",
+        "actual": {
+          "predicate": "preserved",
+          "state": "supported_finding",
+          "strength": "record_observation",
+          "value": false
+        },
+        "allowed": [
+          {
+            "predicate": "preserved",
+            "state": "supported_finding",
+            "strength": "record_observation",
+            "value": false
+          }
+        ],
+        "passed": true,
+        "input_sha256": "b71da62c21ef255a20f591d851cf39c411fadba30b3c79d9a7518c836bd9276b",
+        "evidence_ids": [
+          "carriers",
+          "closure.carriers",
+          "requirement.models"
+        ],
+        "reasons": []
+      }
+    ],
+    "interpretation": "One exposed versioned clarification/recheck: unspecified occurrence holds; inapplicable reference withholds; independent stipulated adjacency premise added to two separate retention copies. No original panel rerun."
+  },
+  "source_pins": {
+    "r2-results/RESULTS.json": "5f81d4b1342e63c0d86e0a13c32553e3fbd037a4f56964c8868baf10864a6674",
+    "r2-challenge/SEAL.json": "c8840cdc849819b101d07fc1b22e8d259d3f8714436adfe62bc938b00b973954",
+    "r2-key-challenge/DERIVATION_SEAL.json": "fe0c5254f292d6eaca6cec06298823f05f57598efb51511af14968c80d9bdeaf",
+    "r2-key-challenge/POSTOUTPUT_ADJUDICATION.md": "67cd0bc2d194cc45bcbac1cd02e255d56da98b2d900749fcaa3d971c640872b6",
+    "r2-amendment/INPUT_FREEZE.json": "c8e0a11bb4566d380e90dd5ee20c42d189c9a6e550fa2f3c3897fbb21d31d515",
+    "r2-amendment/AMENDED_SOURCE_FREEZE.json": "b57bc2dd9578dd4c27d928adbe89a7f27f5d3d743ccbc2c874bf0c9f479063ef",
+    "r2-amendment/TARGETED_RESULTS.json": "0b52693a0ff9f32f1409d72d094498d8eaf8b425e8546f751c05f2341dc385dc"
+  },
+  "release": {
+    "field_accuracy_established": false,
+    "original_scores_replaced": false,
+    "public_raw_scientific_archive": false
+  }
+}

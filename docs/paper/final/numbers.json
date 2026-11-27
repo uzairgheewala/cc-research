@@ -1541,6 +1541,252 @@
       "operation": "count originally measured complete C/T/W rows",
       "format": "integer",
       "display": "274"
+    },
+    "completion.a.views": {
+      "value": "96",
+      "source": "S-COMPLETION",
+      "selector": "/a/views",
+      "operation": "count or exact readback from closed finite measurement projection"
+    },
+    "completion.a.episodes": {
+      "value": "32",
+      "source": "S-COMPLETION",
+      "selector": "/a/episodes",
+      "operation": "count or exact readback from closed finite measurement projection"
+    },
+    "completion.a.assessments": {
+      "value": "192",
+      "source": "S-COMPLETION",
+      "selector": "/a/assessments",
+      "operation": "count or exact readback from closed finite measurement projection"
+    },
+    "completion.a.families": {
+      "value": "16",
+      "source": "S-COMPLETION",
+      "selector": "/a/families",
+      "operation": "count or exact readback from closed finite measurement projection"
+    },
+    "completion.a.conformant": {
+      "value": "93",
+      "source": "S-COMPLETION",
+      "selector": "/a/methods/candidate/conformant",
+      "operation": "count or exact readback from closed finite measurement projection"
+    },
+    "completion.a.defects": {
+      "value": "25",
+      "source": "S-COMPLETION",
+      "selector": "/a/methods/candidate/keyed_defects",
+      "operation": "count or exact readback from closed finite measurement projection"
+    },
+    "completion.a.required_holds": {
+      "value": "28",
+      "source": "S-COMPLETION",
+      "selector": "/a/methods/candidate/restraint_required",
+      "operation": "count or exact readback from closed finite measurement projection"
+    },
+    "completion.a.deviations": {
+      "value": "3",
+      "source": "S-COMPLETION",
+      "selector": "/a/methods/candidate/definite_against_hold",
+      "operation": "count or exact readback from closed finite measurement projection"
+    },
+    "completion.a.reference_lineage_failures": {
+      "value": "4",
+      "source": "S-COMPLETION",
+      "selector": "/a/reference_issues/own_history_projection_failures",
+      "operation": "count or exact readback from closed finite measurement projection"
+    },
+    "completion.a.reference_conflicts": {
+      "value": "6",
+      "source": "S-COMPLETION",
+      "selector": "/a/reference_issues/event_output_conflicts",
+      "operation": "count or exact readback from closed finite measurement projection"
+    },
+    "completion.b.binary_unsupported": {
+      "value": "8",
+      "source": "S-COMPLETION",
+      "selector": "/b/methods/binary/unsupported_constraints",
+      "operation": "count or exact readback from closed finite measurement projection"
+    },
+    "completion.b.ternary_unsupported": {
+      "value": "0",
+      "source": "S-COMPLETION",
+      "selector": "/b/methods/ternary/unsupported_constraints",
+      "operation": "count or exact readback from closed finite measurement projection"
+    },
+    "completion.b.per_arm_responses": {
+      "value": "20",
+      "source": "S-COMPLETION",
+      "selector": "/b/methods/binary/responses",
+      "operation": "count or exact readback from closed finite measurement projection"
+    },
+    "completion.b.controls": {
+      "value": "12",
+      "source": "S-COMPLETION",
+      "selector": "/b/methods/ternary/warranted_constraints",
+      "operation": "count or exact readback from closed finite measurement projection"
+    },
+    "completion.b.binary_incompatible": {
+      "value": "6",
+      "source": "S-COMPLETION",
+      "selector": "/b/methods/binary/incompatible_graphs",
+      "operation": "count or exact readback from closed finite measurement projection"
+    },
+    "completion.b.ternary_incompatible": {
+      "value": "2",
+      "source": "S-COMPLETION",
+      "selector": "/b/methods/ternary/incompatible_graphs",
+      "operation": "count or exact readback from closed finite measurement projection"
+    },
+    "completion.b.per_arm_graphs": {
+      "value": "10",
+      "source": "S-COMPLETION",
+      "selector": "/b/methods/binary/actual_graphs",
+      "operation": "count or exact readback from closed finite measurement projection"
+    },
+    "completion.b.requests": {
+      "value": "40",
+      "source": "S-COMPLETION",
+      "selector": "/b/stats/requests",
+      "operation": "count or exact readback from closed finite measurement projection"
+    },
+    "completion.b.endpoints": {
+      "value": "80",
+      "source": "S-COMPLETION",
+      "selector": "/b/stats/endpoints",
+      "operation": "count or exact readback from closed finite measurement projection"
+    },
+    "completion.b.shams": {
+      "value": "20",
+      "source": "S-COMPLETION",
+      "selector": "/b/stats/shams",
+      "operation": "count or exact readback from closed finite measurement projection"
+    },
+    "completion.b.pair_repetition_comparisons": {
+      "value": "10",
+      "source": "S-COMPLETION",
+      "selector": "/b/stats/pair_repetition_comparisons",
+      "operation": "count or exact readback from closed finite measurement projection"
+    },
+    "completion.b.adjacency_recoveries": {
+      "value": "4",
+      "source": "S-COMPLETION",
+      "selector": "/b/stats/adjacency_recoveries",
+      "operation": "count or exact readback from closed finite measurement projection"
+    },
+    "completion.b.suppression_graph_ties": {
+      "value": "10",
+      "source": "S-COMPLETION",
+      "selector": "/b/stats/suppression_graph_ties",
+      "operation": "count or exact readback from closed finite measurement projection"
+    },
+    "completion.b.exposed_tables": {
+      "value": "4",
+      "source": "S-COMPLETION",
+      "selector": "/b/stats/exposed_tables",
+      "operation": "count or exact readback from closed finite measurement projection"
+    },
+    "completion.b.pair_blocks": {
+      "value": "5",
+      "source": "S-COMPLETION",
+      "selector": "/b/stats/pair_blocks",
+      "operation": "count or exact readback from closed finite measurement projection"
+    },
+    "completion.b.repetitions": {
+      "value": "2",
+      "source": "S-COMPLETION",
+      "selector": "/b/stats/repetitions",
+      "operation": "count or exact readback from closed finite measurement projection"
+    },
+    "completion.b.identified_controls": {
+      "value": "4",
+      "source": "S-COMPLETION",
+      "selector": "/b/stats/identified_controls",
+      "operation": "count or exact readback from closed finite measurement projection"
+    },
+    "completion.b.actual_identified_retained": {
+      "value": "4",
+      "source": "S-COMPLETION",
+      "selector": "/b/stats/actual_identified_retained",
+      "operation": "count or exact readback from closed finite measurement projection"
+    },
+    "completion.b.abstain_identified_retained": {
+      "value": "0",
+      "source": "S-COMPLETION",
+      "selector": "/b/stats/abstain_identified_retained",
+      "operation": "count or exact readback from closed finite measurement projection"
+    },
+    "qualification.assigned": {
+      "value": "37",
+      "source": "S-QUALIFICATION",
+      "selector": "/initial/summary/candidate/assigned",
+      "operation": "exact readback of immutable finite qualification result"
+    },
+    "qualification.matches": {
+      "value": "34",
+      "source": "S-QUALIFICATION",
+      "selector": "/initial/summary/candidate/original_key_matches",
+      "operation": "exact readback of immutable finite qualification result"
+    },
+    "qualification.prequalified": {
+      "value": "36",
+      "source": "S-QUALIFICATION",
+      "selector": "/initial/summary/candidate/unique_reference_cases",
+      "operation": "exact readback of immutable finite qualification result"
+    },
+    "qualification.prematches": {
+      "value": "33",
+      "source": "S-QUALIFICATION",
+      "selector": "/initial/summary/candidate/unique_reference_matches",
+      "operation": "exact readback of immutable finite qualification result"
+    },
+    "qualification.assessments": {
+      "value": "74",
+      "source": "S-QUALIFICATION",
+      "selector": "/initial/assessment_count",
+      "operation": "exact readback of immutable finite qualification result"
+    },
+    "qualification.unique_after_review": {
+      "value": "33",
+      "source": "S-QUALIFICATION",
+      "selector": "/postoutput/partition/unique_qualified",
+      "operation": "length of array"
+    },
+    "qualification.occurrence_ambiguous": {
+      "value": "1",
+      "source": "S-QUALIFICATION",
+      "selector": "/postoutput/partition/occurrence_ambiguous",
+      "operation": "length of array"
+    },
+    "qualification.state_ambiguous": {
+      "value": "1",
+      "source": "S-QUALIFICATION",
+      "selector": "/postoutput/partition/state_ambiguous",
+      "operation": "length of array"
+    },
+    "qualification.underqualified": {
+      "value": "2",
+      "source": "S-QUALIFICATION",
+      "selector": "/postoutput/partition/retention_underqualified",
+      "operation": "length of array"
+    },
+    "qualification.targeted_assessments": {
+      "value": "8",
+      "source": "S-QUALIFICATION",
+      "selector": "/targeted_amendment/assessments",
+      "operation": "exact readback of immutable finite qualification result"
+    },
+    "qualification.targeted_matches": {
+      "value": "8",
+      "source": "S-QUALIFICATION",
+      "selector": "/targeted_amendment/matches",
+      "operation": "exact readback of immutable finite qualification result"
+    },
+    "boundary.recovery_blocks": {
+      "value": "2",
+      "source": "S-BOUNDARY-DERIVATION",
+      "selector": "/aggregate/recovery_block_count",
+      "operation": "exact count of distinct blocks with paired compatibility improvement, derived from full retained numeric graphs and qualified finite references"
     }
   },
   "checkpoint_contract_unchanged": true,
