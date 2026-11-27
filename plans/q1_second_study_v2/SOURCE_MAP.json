@@ -1,0 +1,181 @@
+{
+  "schema": "q1.uncertainty_boundary.sources/v2",
+  "date": "2026-11-26",
+  "tickets": [
+    "DLV-06",
+    "DLV-08",
+    "DLV-09",
+    "DLV-10",
+    "DLV-11"
+  ],
+  "scope": "targeted primary text and static source; no exhaustive corpus, runtime or field-accuracy claim",
+  "papers": [
+    {
+      "title": "MosaCD current v2",
+      "url": "https://arxiv.org/html/2509.23570v2",
+      "scope": "§4, §5, AppendixL.1; optional completion and its stagewise graph effect already covered",
+      "kind": "primary_paper_selected_passages",
+      "numerically_reproduced": false
+    },
+    {
+      "title": "ABAPC-LLM v2",
+      "url": "https://arxiv.org/html/2602.16481v2",
+      "scope": "§3.1–3.2, AppendixA.2–A.3; free-form rationale extraction and current hard directional facts",
+      "kind": "primary_paper_selected_passages",
+      "numerically_reproduced": false
+    },
+    {
+      "title": "chatPC v1",
+      "url": "https://arxiv.org/html/2406.07378v1",
+      "scope": "§3.1–3.2; uncertainty-bearing explanations, categorical responses and aggregation beforePC",
+      "kind": "primary_paper_selected_passages",
+      "numerically_reproduced": false
+    },
+    {
+      "title": "Abstention Inflation",
+      "url": "https://aclanthology.org/2026.emnlp-main.549.pdf",
+      "scope": "§3–5; output-format effects, reasoning/final-response distinctions",
+      "kind": "primary_paper_selected_passages",
+      "numerically_reproduced": false
+    },
+    {
+      "title": "Uncertainty Propagation survey",
+      "url": "https://arxiv.org/html/2604.23505v1",
+      "scope": "§P2.3; structured intermediate re-expression and uncertainty attachment",
+      "kind": "primary_paper_selected_passages",
+      "numerically_reproduced": false
+    },
+    {
+      "title": "Semantic-prior admission/retention",
+      "url": "https://arxiv.org/html/2611.14736v1",
+      "scope": "§3.1–3.4; direct versus propagated commitments and retained model adequacy",
+      "kind": "primary_paper_selected_passages",
+      "numerically_reproduced": false
+    },
+    {
+      "title": "DAGForge",
+      "url": "https://arxiv.org/html/2607.21859v1",
+      "scope": "§2–4; evidence/pair judgments/graph assembly and ambiguity",
+      "kind": "primary_paper_selected_passages",
+      "numerically_reproduced": false
+    },
+    {
+      "title": "SCHEMA",
+      "url": "https://arxiv.org/html/2608.00711v2",
+      "scope": "§2.1; fixed-prefix edited continuations",
+      "kind": "primary_paper_selected_passages",
+      "numerically_reproduced": false
+    },
+    {
+      "title": "GoT-CD",
+      "url": "https://arxiv.org/html/2608.02877v2",
+      "scope": "stored-output replay and downstream consequences",
+      "kind": "primary_paper_selected_passages",
+      "numerically_reproduced": false
+    },
+    {
+      "title": "Heuresis",
+      "url": "https://arxiv.org/html/2610.22846v1",
+      "scope": "traces, instrument checks and competing accounts",
+      "kind": "primary_paper_selected_passages",
+      "numerically_reproduced": false
+    },
+    {
+      "title": "CausalVerify",
+      "url": "https://arxiv.org/html/2609.07944v2",
+      "scope": "upstream correction and remaining downstream failure",
+      "kind": "primary_paper_selected_passages",
+      "numerically_reproduced": false
+    },
+    {
+      "title": "Correct Answers, Unsupported Findings",
+      "url": "https://arxiv.org/html/2610.09581v1",
+      "scope": "correctness/support distinctions and faithful comparator",
+      "kind": "primary_paper_selected_passages",
+      "numerically_reproduced": false
+    }
+  ],
+  "native": [
+    {
+      "system": "MATMCDnormal",
+      "commit": "ef2c3ecad0f5ddb9c3d20a8523c2c1043d213190",
+      "files": [
+        {
+          "path": "ConstrainAgent/LLMs.py",
+          "anchors": "236-255,564-591",
+          "fact": "two-stage prompt and exactYes/No parsing; no neither-token0fallback"
+        },
+        {
+          "path": "ConstrainAgent/ConstrainAgent.py",
+          "anchors": "157-173,202-228",
+          "fact": "raw domain collection and matrix assignment"
+        },
+        {
+          "path": "Utils_CausalDiscovery.py",
+          "anchors": "54-89",
+          "fact": "matrix to required/forbidden backgroundknowledge and actualPC"
+        }
+      ],
+      "identity_limit": "selected retained source hashes; whole runtime not qualified"
+    },
+    {
+      "system": "CopilotJudge",
+      "commit": "a31aa7c selectedbaselinefile identities",
+      "files": [
+        {
+          "path": "postprocess/context/pruning_prompt.txt",
+          "anchors": "9-13,46",
+          "fact": "explicit D unknown option"
+        },
+        {
+          "path": "postprocess/judge_functions.py",
+          "anchors": "277-308,322-338,426-471,473-483,551-594",
+          "fact": "parser,votes,no-op/edit dictionaries,KCI andcycles"
+        },
+        {
+          "path": "postprocess/judge.py",
+          "anchors": "42-130",
+          "fact": "actualbootstrap and directedit/pruning/cycle path"
+        }
+      ],
+      "identity_limit": "selected baseline source only"
+    },
+    {
+      "system": "MosaCD",
+      "commit": "0359fb4915267cb85a549e172ae5dbb196b93e6c",
+      "repository": "https://github.com/Alistair-Turcan/MosaCD",
+      "files": [
+        {
+          "path": "mosacd/api.py",
+          "git_blob": "95f5e2244df7937b74de592fd60d569d77545ffe"
+        },
+        {
+          "path": "mosacd/llm.py",
+          "git_blob": "02b09976a650f36af07acd4a2556b8e4a3ce76a8"
+        },
+        {
+          "path": "mosacd/propagation.py",
+          "git_blob": "7731c50fabf4287f5865896f37189047bc0e9cfd"
+        }
+      ],
+      "fact": "A/None no directionvote; documentedoptionalvote/topological completion",
+      "identity_limit": "source inspection; new native profile/runtime/redistributionrights unqualified"
+    },
+    {
+      "system": "PyWhy-LLMstaticonly",
+      "commit": "66f2d59b0cf74dfabf0a83704bd1de708f8520ac",
+      "repository": "https://github.com/py-why/pywhyllm",
+      "files": [
+        {
+          "path": "pywhyllm/suggesters/model_suggester.py",
+          "git_blob": "11b764225d5dd8870df5814834de67f2a8beecac"
+        }
+      ],
+      "fact": "Cneitherdirection→None, notepistemicabstention;invalid retries",
+      "funded": false
+    }
+  ],
+  "rights": "No upstream source code is vendored in this candidate. Preserve notices and establish applicable redistribution rights before any artifact distribution.",
+  "access_limits": "Paper extracts may lose mathematics/table values; no numerical replication. Native behavior is source-reachable, not empirically observed. Detailed private receipts bind snapshots and passage hashes.",
+  "review": "Three fresh-context gate advisers, then version-bound final candidate challenge; shared-model/source limitations, no human/outside scrutiny."
+}

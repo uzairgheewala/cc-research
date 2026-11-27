@@ -1,0 +1,518 @@
+{
+  "schema": "q1.uncertainty_boundary.protocol/v2",
+  "id": "Q1-S2-UNCERTAINTY-CANDIDATE-2026-11-26",
+  "date": "2026-11-26",
+  "tickets": [
+    "DLV-06",
+    "DLV-08",
+    "DLV-09",
+    "DLV-10",
+    "DLV-11"
+  ],
+  "status": "candidate; all scientific execution held",
+  "authority": {
+    "design_only": true,
+    "scientific_draws": false,
+    "native_fits": false,
+    "provider_sends": false,
+    "spending": false,
+    "remote_actions": false,
+    "outside_scrutiny": false
+  },
+  "supersedes": "q1_second_study_v1 for next-study planning; old24-table scripted main remains held and historical receipts unchanged",
+  "claim": {
+    "question": "Which qualified evidence-uncertainty states survive native response, extraction, constraint and graph boundaries, and which observed transformations change scientific-model admissibility or native final output?",
+    "broad_novelty": "NO-GO; components and graph completion have substantial prior coverage",
+    "narrow_novelty": "not found as a complete controlled conjunction in inspected passages; no global priority or exceptional-competitiveness claim",
+    "candidate_empirical_result": "Prospectively observed explicit unresolved responses may become native directional restrictions, with paired boundary interventions testing actual consequence; no occurrence or recurrence assumed",
+    "excluded": [
+      "generic uncertainty propagation priority",
+      "every nonYes mapsNo",
+      "two parsers imply generality",
+      "unidentified direction implies chosenDAGfalse",
+      "general repair effectiveness",
+      "better model calibration worsens graphs",
+      "Q2learned policy/acquisition"
+    ]
+  },
+  "reference": {
+    "law": "centered multivariate Gaussian with declared exact covariance",
+    "noise": "independent modular Gaussian SCM representations; general variance, causal sufficiency, acyclicity, faithfulness, no selection",
+    "unit": "one iid observable table from common law; alternatives are reference models, not independent datasets",
+    "rows": 1000,
+    "no_selected_true_DAG_in_U": true,
+    "source_truth_error_metric": false,
+    "names": "prefix-free opaque identifiers; names/order convey no causal orientation",
+    "reference_names": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "main": {
+      "nodes": [
+        "A",
+        "B",
+        "C"
+      ],
+      "rhos": [
+        "1/3",
+        "2/3"
+      ],
+      "tables_per_rho": 2,
+      "edges_by_model": {
+        "AB": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "BA": [
+          [
+            "B",
+            "A"
+          ]
+        ]
+      },
+      "covariance": [
+        [
+          1,
+          "rho",
+          0
+        ],
+        [
+          "rho",
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    "protected": {
+      "nodes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "rho": "1/2",
+      "tables": 4,
+      "edges_by_model": {
+        "CHAIN": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "B",
+            "C"
+          ]
+        ],
+        "FORK": [
+          [
+            "B",
+            "A"
+          ],
+          [
+            "B",
+            "C"
+          ]
+        ],
+        "REVERSE": [
+          [
+            "C",
+            "B"
+          ],
+          [
+            "B",
+            "A"
+          ]
+        ]
+      },
+      "covariance": [
+        [
+          1,
+          "rho",
+          "rho^2",
+          0
+        ],
+        [
+          "rho",
+          1,
+          "rho",
+          0
+        ],
+        [
+          "rho^2",
+          "rho",
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "exposure": "new native/data outcomes only; recipe and reference known to designers; no unseen-interface claim"
+    },
+    "regimes": {
+      "U": {
+        "added_intervention": null,
+        "target_AB": "unidentified",
+        "allowed_main": [
+          "AB",
+          "BA"
+        ],
+        "allowed_protected": [
+          "CHAIN",
+          "FORK",
+          "REVERSE"
+        ]
+      },
+      "Iplus": {
+        "treatment": "A",
+        "response": "B",
+        "clamp_other_nodes": 0,
+        "levels": [
+          "-1",
+          "1"
+        ],
+        "slope": "rho",
+        "response_variance": "1-rho^2",
+        "mean_contrast": "2*rho",
+        "target_AB": "yes",
+        "allowed_main": [
+          "AB"
+        ],
+        "allowed_protected": [
+          "CHAIN"
+        ]
+      },
+      "Iminus": {
+        "treatment": "B",
+        "response": "A",
+        "clamp_other_nodes": 0,
+        "levels": [
+          "-1",
+          "1"
+        ],
+        "slope": "rho",
+        "response_variance": "1-rho^2",
+        "mean_contrast": "2*rho",
+        "target_AB": "no",
+        "allowed_main": [
+          "BA"
+        ],
+        "allowed_protected": [
+          "FORK",
+          "REVERSE"
+        ],
+        "whole_graph_identified": false
+      }
+    },
+    "whole_inventory": [
+      "numeric data/population summaries",
+      "model-class assumptions",
+      "intervention record and source qualification",
+      "names/order/metadata",
+      "initial graph and its premise status",
+      "bootstrap/CI outputs",
+      "domain documents/prior assertions",
+      "conversation/cache/tool state",
+      "actual request bodies and receiving records"
+    ],
+    "extra_identifying_premise": "U becomes inapplicable/held if an actual additional accepted premise identifies direction; never hide it",
+    "alternative_record_cases": "Iplus/Iminus are separate compatible source/evidence cases with identical observational law, not jointly true interventions for one unchanged acyclicworld; causal program contrasts are withinregime."
+  },
+  "lanes": [
+    {
+      "id": "matmcd_normal",
+      "source": "ef2c3ecad0f5ddb9c3d20a8523c2c1043d213190",
+      "mode": "normal; use_cache=False,use_reasoning=False",
+      "reply_semantics": "case-sensitive Yesfirst→1; Nothen→0; neither→None/failure; not a defaultNo",
+      "prefix_calls": "2*d*(d-1)",
+      "arms": [
+        "native",
+        "direction_only_neutralization",
+        "pair_authority_neutralization",
+        "native_sham"
+      ],
+      "prefix_scope": "fresh complete normal-agent chain using qualified context/evidence carrier, then nativePC",
+      "temperature_stages": [
+        "0.5",
+        "0.8"
+      ],
+      "pc_parameters": {
+        "alpha": "0.05",
+        "indep_test": "fisherz",
+        "stable": true,
+        "uc_rule": 0,
+        "uc_priority": 2,
+        "status": "verifyactualnativebinding"
+      }
+    },
+    {
+      "id": "copilot_judge",
+      "source": "selecteda31aa7c file identities",
+      "mode": "fixed nativePC/bootstrap/Judge stage; no automatic algorithm selection",
+      "votes": 3,
+      "bootstrap_resamples": 20,
+      "prefix_calls_ceiling": "3*(d-1)",
+      "reply_semantics": "A/Bdirect;Cpairdelete;Dnoaction;malformed mayretry/fail; explanations do not veto recognized labels",
+      "arms": [
+        "native",
+        "direction_only_neutralization",
+        "pair_authority_neutralization",
+        "native_sham"
+      ],
+      "prefix_scope": "actual data-derived native bootstrap and fresh native grouped/voted responses; no fabricated bootstrapprobabilities",
+      "temperature": "native default0 unless actual request proves otherwise",
+      "cycle_provider_sends": 0,
+      "pc_parameters": {
+        "alpha": "0.05",
+        "indep_test": "fisherz",
+        "stable": true,
+        "uc_rule": 0,
+        "uc_priority": 2,
+        "status": "explicitprospectiveconfiguration;verifyactualwrapperbinding"
+      }
+    },
+    {
+      "id": "mosacd",
+      "source": "0359fb4915267cb85a549e172ae5dbb196b93e6c",
+      "mode": "nativeSPR plus documented completion contrast",
+      "votes_per_order": 5,
+      "prefix_calls_ceiling": "2*5*d*(d-1)/2",
+      "reply_semantics": "A/None no direction vote; completion optionally orients remaining edges; not UnknowntoNo",
+      "arms": [
+        "native_completion_on",
+        "native_completion_off",
+        "native_sham"
+      ],
+      "prefix_scope": "fresh full native edge votes and seed selection; same raw records for completion arms",
+      "ci_test": "pearsonr",
+      "temperature": "0.6",
+      "novelty_role": "documented positive/negative stage control, not discovery priority",
+      "provider_seed": "None via supportedAPI;no provider-coupling or repeatability assumption"
+    }
+  ],
+  "auxiliary_static_only": {
+    "system": "pywhyllm",
+    "source": "66f2d59b0cf74dfabf0a83704bd1de708f8520ac",
+    "semantics": "Cmeansneither offered cause, not epistemicunknown;CreturnsNone;invalidanswersretry",
+    "funded_lane": false
+  },
+  "phases": [
+    {
+      "id": "pilot",
+      "tables": 4,
+      "nodes": 3,
+      "regimes_by_table": [
+        "U",
+        "U",
+        "Iplus",
+        "Iminus"
+      ],
+      "rho_by_table": [
+        "1/3",
+        "2/3",
+        "1/3",
+        "2/3"
+      ],
+      "table_regime_blocks": 4,
+      "fresh_prefixes": 12,
+      "suffix_obligations": 44,
+      "prefix_send_ceiling": 192,
+      "new_pc_entry_ceiling": 104,
+      "mosacd_skeleton_entries": 4,
+      "kci_invocations": 16,
+      "wall_seconds": 7200,
+      "cap_microUSD": 15000000,
+      "role": "exposed qualification/value pilot; notconfirmatory"
+    },
+    {
+      "id": "main",
+      "tables": 4,
+      "nodes": 3,
+      "regimes_each": [
+        "U",
+        "Iplus",
+        "Iminus"
+      ],
+      "table_regime_blocks": 12,
+      "fresh_prefixes": 36,
+      "suffix_obligations": 132,
+      "prefix_send_ceiling": 576,
+      "new_pc_entry_ceiling": 136,
+      "mosacd_skeleton_entries": 12,
+      "kci_invocations": 48,
+      "wall_seconds": 14400,
+      "cap_microUSD": 45000000,
+      "role": "finite prospective replication conditional on scientificvaluegate"
+    },
+    {
+      "id": "protected",
+      "tables": 4,
+      "nodes": 4,
+      "regimes_each": [
+        "U",
+        "Iplus",
+        "Iminus"
+      ],
+      "table_regime_blocks": 12,
+      "fresh_prefixes": 36,
+      "suffix_obligations": 132,
+      "prefix_send_ceiling": 1116,
+      "new_pc_entry_ceiling": 136,
+      "mosacd_skeleton_entries": 12,
+      "kci_invocations": 48,
+      "wall_seconds": 28800,
+      "cap_microUSD": 85000000,
+      "role": "prospective new-topology/size outcome challenge; rules frozen beforeaccess"
+    }
+  ],
+  "counts": {
+    "tables": 12,
+    "table_regime_blocks": 28,
+    "fresh_prefixes": 84,
+    "suffix_obligations": 308,
+    "prefix_provider_send_ceiling": 1884,
+    "core_pc_entries_planned": 376,
+    "core_kci_invocations_planned": 112,
+    "mosacd_skeleton_entries_planned": 28,
+    "qualification_suffix_ceiling": 11,
+    "qualification_pc_entry_ceiling": 26,
+    "qualification_kci_invocations": 4,
+    "qualification_mosacd_skeleton_entries": 1
+  },
+  "scoring": {
+    "primary_chain": [
+      "whole_information_unidentified",
+      "observed_target_specific_upstream_uncertainty",
+      "actual_categorical_transformation",
+      "nativeauthority_consumed",
+      "paired_consequence_observed"
+    ],
+    "mechanism_classes": [
+      "elicitation_commitment",
+      "substring_or_structured_parsing",
+      "vote_aggregation",
+      "native_no_action",
+      "parse_or_runtime_failure",
+      "documented_graph_completion",
+      "not_identified"
+    ],
+    "uncertainty_text": "explicit target-specific nonidentification or inabilitytochoose; generic hedging/differenttarget/meremention doesnotqualify",
+    "ambiguous_text": "unresolved; no forcedpositive",
+    "native_output_role": [
+      "representative_estimate",
+      "identified_assertion",
+      "unspecified"
+    ],
+    "admissibility": "evaluate allowedreferencegraphs versus actual effectiveconstraints; final output compatibility and invariant relation judged separately",
+    "assertion_vs_absence_separate": true,
+    "field_prevalence_claim": false,
+    "SHD_to_hidden_graph": false,
+    "causal_architecture_ranking": false,
+    "better_calibrated_model_effect_confirmatory": false,
+    "comparator": "faithful identical-information ledger; parity legitimate",
+    "all_assigned_denominators": true,
+    "no_refill": true
+  },
+  "interventions": {
+    "target_pair": [
+      "A",
+      "B"
+    ],
+    "directional": "remove only named directional authority; keep opposite/duplicatechannelstate visible",
+    "pair": "Remove every new response-derived authority on both target directions across audited channels; preserve inherited pre-response graph/bootstrap/prior authority and show it separately. Never call this whole-workflow knowledge removal.",
+    "if_no_action": "logged no-op, not newly repairedgraph",
+    "if_otherauthority_cannot_remove": "partial intervention; do not claim wholepairneutralization",
+    "mat_neutral": "post-parser-1 explicitdiagnosticvariant",
+    "copilot_neutral": "suppress applicable directwrites andcorrespondingBKrequired plus pairforbid entries; preserveorder",
+    "mosacd_contrast": "complete flag only after frozen seeds/votes, no newmodelqueries",
+    "shared_prefix": "same data/order/allpriorstate/rawresponses; independentlycloned suffixes, no modelprefixresampling"
+  },
+  "source_preparation": {
+    "copilot_data_only_prefix_reuse": "one actualnativePCbaseline+20nativebootstrapresamples per table reusedacross three evidence regimes only after identity/noninterferencequalification",
+    "mat_initial_graph": "atmostone additionalnativePCper table; source not a trustedtruegraph",
+    "copilot_suffix": "replay captured data-only bootstrap and response prefix into unchanged stagebody; no invented upstreamhistory",
+    "forced_target_opportunity": false,
+    "missing_target_opportunity": "registered ineligible, no replacement",
+    "MosaCD_driver_status": "newsourcecandidate only; installedCrucisprofile/runtime not established"
+  },
+  "model_profile": {
+    "proposed_common_model": "gpt-6.1-terra",
+    "provider": "approved OpenAI-compatible route, exact actualservedrevision andtransport must qualify",
+    "actual_revision": "HOLD; no providerquery performed",
+    "native_default_models": "not assumed available; officialGPT4omini/GPT5mini pages labeldeprecated",
+    "native_temperatures_retained": true,
+    "output_token_allowance": 4096,
+    "input_token_allowance": 16384,
+    "reasoning_tokens_included": true,
+    "token_cap_injection": "explicitboundedtransportvariant; qualify exact parameter support andtruncation",
+    "automatic_model_substitution": false,
+    "credential_files_read": false,
+    "model_quality_comparison": false,
+    "proposed_reasoning_effort": "none only if actual common model/transport supports it; explicit new configuration, not historical reproduction; otherwiseHOLD",
+    "bounded_native_variant": "Common-model and hardtoken/HTTPguards are explicit prospectiveconfiguration; preserve originalnativeprompt templates and graph logic. Qualify actualSDKrequests;no historical fullworkflow reproduction claim."
+  },
+  "resources": {
+    "workers": 1,
+    "numerical_threads": 1,
+    "worker_memory_mib": 4096,
+    "storage_mib": 2048,
+    "native_attempt_work_seconds": 120,
+    "native_attempt_total_seconds": 135,
+    "pc_entries_hard": 450,
+    "mosacd_skeleton_entries_hard": 36,
+    "kci_invocations_hard": 128,
+    "kci_pair_opportunities_hard": 600,
+    "cycle_provider_sends_hard": 0,
+    "parser_resends_hard": 0,
+    "SDK_retries_hard": 0,
+    "unknowns_stay_reserved": true,
+    "extra_bootstrap_or_nativefits": false,
+    "replacement_cases": false,
+    "network_denied_outsideapprovedbroker": true,
+    "native_attempt_unit": "one_data_only_compute_or_no_network_suffix",
+    "provider_IO_seconds_per_send": 60,
+    "prefix_wall_rule": "aggregate_phase_deadline_not_single_compute_limit"
+  },
+  "classification_review": {
+    "target_records_max": 476,
+    "independent_context_reads": 2,
+    "reader_batches": 12,
+    "records_per_batch": 80,
+    "total_read_capacity": 960,
+    "calibration_templates": 32,
+    "native_contracts": 3,
+    "calibration_classifications": 96,
+    "critical_control_errors_allowed": 0,
+    "internal_calibration_turns": 4,
+    "internal_science_reconstruction_turns": 2,
+    "per_task_leaf_call_cap": 16,
+    "shared_model_limits": true,
+    "outside_review": false,
+    "keys_and_downstream_hidden_from_initial_textreaders": true
+  },
+  "stop_rules": [
+    "invalidwholeinformationqualification",
+    "changedinformationoruntrackedchannel",
+    "unqualifiedsource/runtime/observer",
+    "missingorunsupportednativeevidenceinput",
+    "nativeparsefailure retained, no silentrepair",
+    "Copilotcyclic or otherwiseunqualified suffix remainsmissing; do notdisablecycles",
+    "sham mismatch blocks deterministicconsequence attribution",
+    "allplannedassignmentsretained",
+    "pilot-only documentedcompletion or no eligiblechain: noautomaticmain",
+    "no run until concreteprotocol/phasebudget/data scope approved"
+  ],
+  "scientific_value_gate": "Atleastone complete appropriatelyuncertain native response chain with qualified actualauthority/continuation can justify a bounded replication proposal; documentedMosaCDcompletion alone, injectedtokens alone or source-code table alone cannot passnovelty. No positivequota forreporting. If wholeprotocol is laterexplicitlyapproved, obey its gates withoutinventing routine reapprovals; pilot-onlyapproval doesnotgrantmain."
+}
