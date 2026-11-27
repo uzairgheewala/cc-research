@@ -1,3 +1,36 @@
+# Assessment after current-draft integration — 26 November 2026
+
+Tickets: DLV-06, DLV-11. Both editions now contain the scoped prompt and PC
+observations. The older assessment saying the draft was not yet current is
+historical. The condensed main text is now7pages (17total), not6pages.
+Fresh review and sourceZIP rebuilds strengthen reporting and local
+reconstructibility; they do not establish broader performance or human validation.
+
+The strongest combined case is an audit of the gap between supplied evidence,
+represented answers and final consequences. The cohort preserves useful
+resolution alongside overreach; selected continuations show changed and
+persistent relations; the later component studies show that corrected prompts
+need not produce uniformly better answers and restored adjacency need not
+produce a correct graph. Interface controls test whether the auditor is entitled
+to interpret these outputs. The missing joint continuation is explicitly absent.
+
+The current scoped argument is coherent enough to put before independent human
+scientific and reconstruction reviewers with the prepared restricted packet,
+after recipient/artifact access and rights approval. It is not yet a demonstrated
+strong ICML acceptance case. Closest work already supplies important ingredients;
+the unresolved question is whether these combined empirical distinctions earn
+sufficient originality and significance. The same-information comparison has
+not established unique inference superiority. One exposed diagnostic source
+cannot establish population performance or a general repair strategy.
+
+The next decisive work is human/domain review and audience evidence qualification,
+then a gap-specific decision on held-out Q1 validation. A second study is not
+automatically justified by an AI preference or an uncalibrated acceptance score.
+Q2 policy/admission/acquisition effectiveness remains separate. Current venue
+policy references below retain their recorded access dates; concrete final
+eligibility, anonymity and release checks remain pending.
+
+
 # ICML2027 competitiveness: evidence-based author assessment
 
 ## Current assessment after fresh component observations — 26 November 2026

@@ -3,6 +3,7 @@ from collections import Counter
 from fractions import Fraction
 from hashlib import sha256
 import argparse
+import importlib.util
 import json
 from math import comb
 from pathlib import Path
@@ -25,7 +26,7 @@ def check():
     for s in sources:
         require(re.fullmatch('[0-9a-f]{64}',s['sha256']) is not None,'source digest')
         require(Path(s['filename']).name==s['filename'],'nonportable source identity')
-        if s['id'] in ('S-METHOD','S-HIST','S-HIST-LOCK','S-HIST-ENDPOINT'):
+        if s['id'] in ('S-METHOD','S-HIST','S-HIST-LOCK','S-HIST-ENDPOINT','S-DIAG'):
             require(sha256((HERE/s['filename']).read_bytes()).hexdigest()==s['sha256'],'changed local source '+s['id'])
     for key,n in numbers.items():
         Fraction(n['value'])
@@ -101,9 +102,12 @@ def check():
     for p in HERE.glob('*.json'):
         text=p.read_text(encoding='utf8')
         require(re.search(r'[A-Za-z]:\\\\|/Users/|/home/',text) is None,'absolute path in '+p.name)
+    spec=importlib.util.spec_from_file_location('final_diagnostic_check',HERE/'diagnostic_check.py')
+    diagnostic=importlib.util.module_from_spec(spec);spec.loader.exec_module(diagnostic)
+    diagnostic_receipt=diagnostic.check_diagnostics(HERE)
     return {'checks':'passed','comparisons':len(comparisons),'assigned_datasets':len(frame),
             'task_identities':sum(r['tasks'] for r in census),'complete_suffix_pairs':len(complete),
-            'claim_anchors':len(claims),'raw_source_qualification':'not reproduced by this check',
+            'claim_anchors':len(claims),'component_diagnostics':{k:diagnostic_receipt[k]for k in ('status','chains','pc_arms','number_bindings_checked')},'raw_source_qualification':'not reproduced by this check',
             'independent_manuscript_review':'not certified by this calculation','public_evidence_closure':False}
 
 def tex_numbers():
@@ -141,7 +145,7 @@ def main():
         if a.generate:(HERE/name).write_text(content,encoding='utf8')
         else:require((HERE/name).read_text(encoding='utf8')==content,'stale generated '+name)
     receipt['inputs']={name:sha256((HERE/name).read_bytes()).hexdigest() for name in (
-        'cohort.json','numbers.json','coverage.json','suffixes.json','claims.json','sources.json','figure-data.json')}
+        'cohort.json','numbers.json','coverage.json','suffixes.json','claims.json','sources.json','figure-data.json','diagnostics.json','diagnostic_check.py')}
     print(json.dumps(receipt,indent=2))
 
 if __name__=='__main__':main()

@@ -1,3 +1,44 @@
+# Current revision3 execution — 26 November 2026
+
+Tickets: DLV-06, DLV-11. V3_REVIEW_RESULTS.json binds current findings and actual
+access. The earlier sections below retain their original version/cutoff.
+
+Three initial roles reviewed v3-initial: scientific derivation, statistical/raw
+reconstruction and reader synthesis. Root prematurely disclosed the temperature
+finding and its own overflow warning to the first reader before seal. That
+deviation is retained; those observations do not count as blind corroboration.
+A NEW fresh-context final reader received only the amended manuscript/evidence
+packet, no author defenses, other verdicts or desired acceptance outcome.
+Scientific/reconstruction reviewers separately checked amendments after their
+initial seals. Final pointer repair was a later targeted reader comparison.
+All contexts share model/tool/corpus dependence. No human validation claimed.
+
+Science independently inspected all48 explanations and dependent binary replies,
+reconstructed support countermodels and ideal-model probabilities, and tested
+stronger skeleton/CPDAG assumptions. Reconstruction verified192 retained transport
+occurrences,96 dependencies, six enclosures and isolated sourceZIP checks.
+PC evidence here is projected matrices/pins, not new native execution.
+The final reader read both editions and appendices at recorded extraction limits,
+checked213 manifest hashes and96 transport pairs, visually inspected10report and
+9ICML pages including all figures/tables. Root's separate all-page check covers
+all45 final pages via full inspection plus exact unchanged-raster reuse.
+
+| Finding | Disposition |
+|---|---|
+| Stage temperatures incorrectly both0.8 | Corrected to explanation0.5/binary0.8, distinct bound values and actual-request assertion; original reviewers verified. |
+| Report Figure4 labels overlap | More vertical space/shorter labels; final render checked in both editions. |
+| D/T not introduced before main tally | Defined records before tally; stronger-premise and six-query limits retained. |
+| Combined lesson buried | Added shared synthesis, shortened abstract particulars; residual density remains a nonblocking preference. |
+| ACED bibliography title alleged stale | Not substantiated: pinned abstract metadata ACED-Bench versus HTML ACED. Bibliography retained, shortname ACED. |
+| AppendixF promised missing response census | Removed unsupported promise, distinguished branch assignments and pointed to later panel AppendixJ. Fresh reader checked repair. Earlier complete slot census remains unsupplied. |
+
+No major correctness/integration defect was identified at these inspected
+scopes. This is a bounded assessment, not a truth certificate or an ICML score.
+Original adverse outcomes, missingness and prior findings remain available.
+Raw-original reconstruction, reference authority, full literature significance,
+human scrutiny and rights/access remain explicit release obligations.
+
+
 # Review history and current dispositions
 
 ## New diagnostic review, separate from a revised manuscript

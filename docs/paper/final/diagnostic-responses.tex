@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering\small
+\caption{All later prompt decisions. Each cell lists the successive rounds; Y and N are parsed Yes and No, not support judgments. The reference column uses the stipulated generating chain. $\dagger$ marks the bare-No format exception.}
+\label{tab:diagnostic-responses}
+\begin{tabular}{lccccc}
+\toprule
+Target & Reference & C00 & C10 & C01 & C11\\
+\midrule
+$X_{1}\to X_{2}$ & Y & Y/Y & Y/Y & Y/Y & Y/Y\\
+$X_{2}\to X_{3}$ & Y & Y/Y & Y/Y & Y/Y & Y/Y\\
+$X_{3}\to X_{2}$ & N & N/N & N/N & N/N & Y/N\\
+$X_{3}\to X_{4}$ & Y & Y/N$\dagger$ & N/N & Y/Y & Y/N\\
+$X_{4}\to X_{3}$ & N & N/Y & N/N & N/N & N/N\\
+$X_{2}\to X_{5}$ & N & N/N & N/N & N/N & N/N\\
+\midrule
+Reference agreement & & \nm{diag.prompt.C00.agreement}/\nm{diag.prompt.per_condition} & \nm{diag.prompt.C10.agreement}/\nm{diag.prompt.per_condition} & \nm{diag.prompt.C01.agreement}/\nm{diag.prompt.per_condition} & \nm{diag.prompt.C11.agreement}/\nm{diag.prompt.per_condition}\\
+\bottomrule
+\end{tabular}
+\end{table}

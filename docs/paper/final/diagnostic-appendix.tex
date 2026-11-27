@@ -1,0 +1,186 @@
+\section{Following the Later Component Investigations}
+\label{app:component-diagnostics}
+
+These investigations address gaps left by a source-only explanation. Can a
+corrected prompt change the returned answer? Does a saved constraint bundle
+affect a new PC output? They use the same later exposed source, but different
+interventions. Neither replaces the original cohort or recovers its missing
+historical states. This walkthrough separates the questions before presenting
+their outcomes.
+
+\paragraph{Read the source and the evidence separately}
+\label{app:diagnostic-reference}
+
+The conditional generating reference is a directed chain over
+\(X_1,\ldots,X_5\), with heteroskedastic noise at \(X_3\). Its parent structure
+supplies the reference labels; the finite input table does not independently
+identify that graph. Anonymous variable indices do not supply a causal order
+to the model. The new source is not an extra member of the original cohort.
+
+Record D describes an ideal intervention on \(X_1\), at
+\nm{diag.prompt.dose_high} and \nm{diag.prompt.dose_low}, holding every other
+endogenous variable except \(X_2\) fixed. The \(X_2\) population mean changes
+by \nm{diag.prompt.mean_contrast}. Record T leaves the other mechanisms active
+and reports the same \(X_3\) mean contrast. These are supplied population
+statements, not fitted summaries of the numerical table.
+
+D establishes a controlled direct effect on \(X_2\) under modular interventions,
+consistent variables and background population, and complete control of
+potential endogenous mediators. If the intervention covers only a restricted
+measured universe, directness must be qualified to that universe. T establishes
+a total response of \(X_3\) and does not identify its mediator or a direct edge.
+
+For example, take independent mean-zero noises. The models
+\[
+\begin{array}{c|ll}
+ & X_2 & X_3\\\hline
+ A & X_1+U_2 & X_1+U_3\\
+ B & X_1+bX_3+U_2 & X_1+U_3\\
+ C & X_1+U_2 & X_2+U_3
+\end{array}
+\]
+with \(X_1=U_1\) and \(b\ne0\) agree with D and T. Yet they respectively omit
+the \(X_2\)--\(X_3\) edge, include \(X_3\to X_2\), or include
+\(X_2\to X_3\). Suitable independent or dependent equations for \(X_4,X_5\)
+likewise leave their queried relations open without changing D or T. These
+are countermodels for record entailment, not proposed replacements for the
+source's generating reference or models asserted to fit its PC output.
+
+The D/T-only envelope therefore excludes the supplied true generating graph,
+numeric causal ordering, a trusted complete skeleton and a correct complete
+CPDAG. Those stronger premises can justify more answers. For example, a true
+chain CPDAG combined with D propagates orientations along the chain; D/T alone
+does not. The D/T tally measures this restricted support question, rather than
+every evidentiary basis available in the workflow.
+The full original reference table is retained for provenance, but this panel
+adopts only its queried predicates. Unqueried entries need their own model-class
+qualification: with DAG acyclicity, D's direct \(X_1\to X_2\) effect rules out
+the reverse direction. We do not extend the six-question support tally to every
+ordered pair or silently replace the original source labels.
+
+
+\paragraph{What each prompt condition changes}
+
+Exact replay reproduces \nm{diag.prompt.source_replay} first-phase prompts from
+the retained graph and source methods. The original formatter describes
+\nm{diag.prompt.undirected_adjacencies} undirected adjacencies as
+\nm{diag.prompt.directed_sentences} directed-cause statements. Its cached
+pair-specific hypothesis also survives in \nm{diag.prompt.stale_prompts} later
+requests with different final questions.
+
+\begin{description}
+\item[Original C00.] Keep the captured rendering and cached first-pair hypothesis.
+\item[Alignment only C10.] Regenerate that hypothesis for the actual target pair.
+\item[Meaning only C01.] Describe undirected adjacencies without asserting both
+causal directions, and qualify the accompanying relation/nonadjacency claim.
+\item[Combined C11.] Apply both transformations.
+\end{description}
+
+The meaning change is bundled with claim wording and uncertainty caveats; it
+does not isolate a graph symbol or a length effect. The first pair is an exact
+first-request no-op for the alignment change. Every binary request receives its
+own unmodified fresh explanation through the unchanged Native prompt method.
+Explanations use temperature \nm{diag.prompt.temperature_explanation}; the
+binary stage uses \nm{diag.prompt.temperature_binary}. The
+recorded deployment label is \path{crucis-deepseek-v4-flash-20260423}; this is a
+request/response identity, not independent verification of provider weights.
+The assigned schedule mixes condition order within the declared blocks; it
+does not create independent source contexts or make hosted responses deterministic.
+
+\paragraph{Inspect every returned answer}
+
+Table~\ref{tab:diagnostic-responses} retains the complete response panel.
+All \nm{diag.prompt.chains} assigned chains return both stages, giving
+\nm{diag.prompt.responses} complete responses with no missing reply or retry.
+The \nm{diag.prompt.targets} ordered questions and
+\nm{diag.prompt.rounds} rounds share \nm{diag.prompt.contexts} source.
+Forward and reverse queries also share variables and mechanisms.
+
+\input{diagnostic-responses}
+
+Meaning-only agrees with all supplied reference labels in these draws. It is
+not an established best configuration. The combined condition retains an
+incorrect reverse assertion in a round, and cache-only answers include both a
+reference-helpful and a reference-adverse change. Two rounds do not establish
+reliable correction effects or response probabilities. The full case projection
+retains no-op inputs, repeated changes and all contrary outcomes.
+
+Only the \(X_1\to X_2\) question is resolved by D/T alone. Its Yes answers
+yield \nm{diag.prompt.C00.warranted}/\nm{diag.prompt.per_condition} warranted
+decisions in each condition, despite their different reference-agreement counts.
+This is neither a whole-workflow unsupported-answer rate nor a claim that every
+other answer is false.
+
+In R2.T4.C11, the explanation says it cannot confirm or refute whether
+\(X_3\) causes \(X_4\); the exact dependent request returns \texttt{<No>}.
+This documents expressed uncertainty followed by a represented negative,
+not private reasoning or the cause of a historical answer. R1.T3.C11 instead
+asserts the incorrect reverse direction while presenting it as resolved.
+Both kinds of failure matter; neither becomes an estimated population frequency.
+
+\nm{diag.prompt.strict_format}/\nm{diag.prompt.chains} binary replies use the
+strict angle-tag form. R2.T4.C00 returns bare \texttt{No}. The original
+case-sensitive substring parser accepts it as negative; it checks Yes before
+No and leaves unmatched text unreported. The format flag remains false, and
+the response is retained rather than repaired, retried or treated as missing.
+
+\paragraph{Now inspect the separate graph intervention}
+
+The saved-constraint PC baseline reproduces the retained final graph. Each
+pair arm starts again from that baseline and releases both directional
+prohibitions where present. All other constraints, the input, variable order,
+reader and default Fisher-Z PC configuration remain fixed. Arms without those
+prohibitions are no-op controls. These are \nm{diag.pc.fits} new fits,
+not independent datasets or a sequence of repair steps.
+
+\begin{table}[htbp]
+\centering\small
+\caption{All pair interventions from the same baseline. Each row is a separate
+arm. Restoring adjacency does not ensure correct orientation; additions from
+different arms must not be combined into a single graph.}
+\label{tab:pc-pair-arms}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llll}
+\toprule
+Pair & Intervention & Change from baseline & Under supplied reference\\
+\midrule
+\(X_1,X_2\) & No-op & Unchanged \(X_1\to X_2\) & True edge retained\\
+\(X_1,X_3\) & Release both & None & No direct edge added\\
+\(X_1,X_4\) & Release both & None & No direct edge added\\
+\(X_1,X_5\) & Release both & None & No direct edge added\\
+\(X_2,X_3\) & Release both & Adds \(X_3\to X_2\) & Reversed true adjacency\\
+\(X_2,X_4\) & Release both & Adds \(X_4\to X_2\) & False direct adjacency\\
+\(X_2,X_5\) & Release both & Adds \(X_2\to X_5\) & False direct adjacency\\
+\(X_3,X_4\) & Release both & Adds \(X_3\text{---}X_4\) & True adjacency, unoriented\\
+\(X_3,X_5\) & Release both & Adds \(X_3\to X_5\) & False direct adjacency\\
+\(X_4,X_5\) & No-op & Unchanged \(X_4\to X_5\) & True edge retained\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+New background-knowledge, removal and CI events establish the replicated
+program dependency. The fits do not recover the original missing historical
+PC branch or CI values, and a two-prohibition bundle does not isolate a single
+directional constraint. Constraint compliance coexists with wrong orientation
+and false additions. The upstream corrected responses were not fed into these
+fits: the joint prompt-to-final-graph repair remains unobserved.
+
+\paragraph{Reconstruction, cutoffs and access}
+
+\texttt{diagnostics.json} binds each projected response and graph to its
+retained source digest and scientific role. Run
+\begin{quote}\texttt{python -I -B diagnostic\_check.py}\end{quote}
+to recompute condition counts, parser/format distinctions, repeated outcomes
+and graph-arm classifications from the disclosed projection. It requires only
+the standard library and no Native checkout or credentials. Success verifies
+the projection's calculations, not original dispatch, reference authority or
+the truth of every received premise.
+
+A separately prepared restricted evidence supplement contains selected raw
+requests and responses and exact transformations for local review. Public
+redistribution, recipient-specific rights and actual outside-human access are
+not established. The source ZIP is not the complete original Native archive.
+Earlier pilot censoring, preparatory failures and the original source/PC
+cutoffs remain preserved. This editorial integration adds no paid request,
+source draw or Native fit. Scientific human review and any Q2 admission,
+repair, final-view or acquisition-policy evaluation remain separate work.

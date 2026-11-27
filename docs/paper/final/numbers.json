@@ -1,5 +1,5 @@
 {
-  "schema": "q1.final.numbers/v2",
+  "schema": "q1.final.numbers/v3",
   "entries": {
     "delivery_benefit.lower": {
       "value": "1/5",
@@ -727,6 +727,356 @@
       "source": "S-HIST-ENDPOINT",
       "selector": "/parameters/percentile_percent",
       "operation": "preserve original BND08 rule parameter or exact retained endpoint replay count"
+    },
+    "diag.prompt.contexts": {
+      "value": "1",
+      "source": "S-DIAG",
+      "selector": "/derived/prompt/contexts",
+      "operation": "exact readback; diagnostic_check.py derives from projected source-bound units"
+    },
+    "diag.prompt.targets": {
+      "value": "6",
+      "source": "S-DIAG",
+      "selector": "/derived/prompt/targets",
+      "operation": "exact readback; diagnostic_check.py derives from projected source-bound units"
+    },
+    "diag.prompt.rounds": {
+      "value": "2",
+      "source": "S-DIAG",
+      "selector": "/derived/prompt/rounds",
+      "operation": "exact readback; diagnostic_check.py derives from projected source-bound units"
+    },
+    "diag.prompt.conditions": {
+      "value": "4",
+      "source": "S-DIAG",
+      "selector": "/derived/prompt/conditions",
+      "operation": "exact readback; diagnostic_check.py derives from projected source-bound units"
+    },
+    "diag.prompt.chains": {
+      "value": "48",
+      "source": "S-DIAG",
+      "selector": "/derived/prompt/chains",
+      "operation": "exact readback; diagnostic_check.py derives from projected source-bound units"
+    },
+    "diag.prompt.responses": {
+      "value": "96",
+      "source": "S-DIAG",
+      "selector": "/derived/prompt/responses",
+      "operation": "exact readback; diagnostic_check.py derives from projected source-bound units"
+    },
+    "diag.prompt.per_condition": {
+      "value": "12",
+      "source": "S-DIAG",
+      "selector": "/derived/prompt/per_condition",
+      "operation": "exact readback; diagnostic_check.py derives from projected source-bound units"
+    },
+    "diag.prompt.temperature": {
+      "value": "0.8",
+      "source": "S-DIAG",
+      "selector": "/derived/prompt/temperature",
+      "operation": "exact readback; diagnostic_check.py derives from projected source-bound units"
+    },
+    "diag.prompt.strict_format": {
+      "value": "47",
+      "source": "S-DIAG",
+      "selector": "/derived/prompt/strict_format",
+      "operation": "exact readback; diagnostic_check.py derives from projected source-bound units"
+    },
+    "diag.prompt.missing": {
+      "value": "0",
+      "source": "S-DIAG",
+      "selector": "/derived/prompt/missing",
+      "operation": "exact readback; diagnostic_check.py derives from projected source-bound units"
+    },
+    "diag.prompt.source_replay": {
+      "value": "20",
+      "source": "S-DIAG",
+      "selector": "/derived/prompt/source_replay",
+      "operation": "exact readback; diagnostic_check.py derives from projected source-bound units"
+    },
+    "diag.prompt.stale_prompts": {
+      "value": "19",
+      "source": "S-DIAG",
+      "selector": "/derived/prompt/stale_prompts",
+      "operation": "exact readback; diagnostic_check.py derives from projected source-bound units"
+    },
+    "diag.prompt.undirected_adjacencies": {
+      "value": "4",
+      "source": "S-DIAG",
+      "selector": "/derived/prompt/undirected_adjacencies",
+      "operation": "exact readback; diagnostic_check.py derives from projected source-bound units"
+    },
+    "diag.prompt.directed_sentences": {
+      "value": "8",
+      "source": "S-DIAG",
+      "selector": "/derived/prompt/directed_sentences",
+      "operation": "exact readback; diagnostic_check.py derives from projected source-bound units"
+    },
+    "diag.prompt.dose_low": {
+      "value": "-1/2",
+      "source": "S-DIAG",
+      "selector": "/derived/prompt/dose_low",
+      "operation": "exact readback; diagnostic_check.py derives from projected source-bound units"
+    },
+    "diag.prompt.dose_high": {
+      "value": "1/2",
+      "source": "S-DIAG",
+      "selector": "/derived/prompt/dose_high",
+      "operation": "exact readback; diagnostic_check.py derives from projected source-bound units"
+    },
+    "diag.prompt.mean_contrast": {
+      "value": "1",
+      "source": "S-DIAG",
+      "selector": "/derived/prompt/mean_contrast",
+      "operation": "exact readback; diagnostic_check.py derives from projected source-bound units"
+    },
+    "diag.prompt.C00.agreement": {
+      "value": "10",
+      "source": "S-DIAG",
+      "selector": "/derived/prompt/C00/agreement",
+      "operation": "exact readback; diagnostic_check.py derives from all projected chains and references"
+    },
+    "diag.prompt.C00.warranted": {
+      "value": "2",
+      "source": "S-DIAG",
+      "selector": "/derived/prompt/C00/warranted",
+      "operation": "exact readback; diagnostic_check.py derives from all projected chains and references"
+    },
+    "diag.prompt.C00.unwarranted_yes": {
+      "value": "4",
+      "source": "S-DIAG",
+      "selector": "/derived/prompt/C00/unwarranted_yes",
+      "operation": "exact readback; diagnostic_check.py derives from all projected chains and references"
+    },
+    "diag.prompt.C00.unwarranted_no": {
+      "value": "6",
+      "source": "S-DIAG",
+      "selector": "/derived/prompt/C00/unwarranted_no",
+      "operation": "exact readback; diagnostic_check.py derives from all projected chains and references"
+    },
+    "diag.prompt.C00.assigned": {
+      "value": "12",
+      "source": "S-DIAG",
+      "selector": "/derived/prompt/C00/assigned",
+      "operation": "exact readback; diagnostic_check.py derives from all projected chains and references"
+    },
+    "diag.prompt.C00.strict_format": {
+      "value": "11",
+      "source": "S-DIAG",
+      "selector": "/derived/prompt/C00/strict_format",
+      "operation": "exact readback; diagnostic_check.py derives from all projected chains and references"
+    },
+    "diag.prompt.C00.repeat_changes": {
+      "value": "2",
+      "source": "S-DIAG",
+      "selector": "/derived/prompt/C00/repeat_changes",
+      "operation": "exact readback; diagnostic_check.py derives from all projected chains and references"
+    },
+    "diag.prompt.C10.agreement": {
+      "value": "10",
+      "source": "S-DIAG",
+      "selector": "/derived/prompt/C10/agreement",
+      "operation": "exact readback; diagnostic_check.py derives from all projected chains and references"
+    },
+    "diag.prompt.C10.warranted": {
+      "value": "2",
+      "source": "S-DIAG",
+      "selector": "/derived/prompt/C10/warranted",
+      "operation": "exact readback; diagnostic_check.py derives from all projected chains and references"
+    },
+    "diag.prompt.C10.unwarranted_yes": {
+      "value": "2",
+      "source": "S-DIAG",
+      "selector": "/derived/prompt/C10/unwarranted_yes",
+      "operation": "exact readback; diagnostic_check.py derives from all projected chains and references"
+    },
+    "diag.prompt.C10.unwarranted_no": {
+      "value": "8",
+      "source": "S-DIAG",
+      "selector": "/derived/prompt/C10/unwarranted_no",
+      "operation": "exact readback; diagnostic_check.py derives from all projected chains and references"
+    },
+    "diag.prompt.C10.assigned": {
+      "value": "12",
+      "source": "S-DIAG",
+      "selector": "/derived/prompt/C10/assigned",
+      "operation": "exact readback; diagnostic_check.py derives from all projected chains and references"
+    },
+    "diag.prompt.C10.strict_format": {
+      "value": "12",
+      "source": "S-DIAG",
+      "selector": "/derived/prompt/C10/strict_format",
+      "operation": "exact readback; diagnostic_check.py derives from all projected chains and references"
+    },
+    "diag.prompt.C10.repeat_changes": {
+      "value": "0",
+      "source": "S-DIAG",
+      "selector": "/derived/prompt/C10/repeat_changes",
+      "operation": "exact readback; diagnostic_check.py derives from all projected chains and references"
+    },
+    "diag.prompt.C01.agreement": {
+      "value": "12",
+      "source": "S-DIAG",
+      "selector": "/derived/prompt/C01/agreement",
+      "operation": "exact readback; diagnostic_check.py derives from all projected chains and references"
+    },
+    "diag.prompt.C01.warranted": {
+      "value": "2",
+      "source": "S-DIAG",
+      "selector": "/derived/prompt/C01/warranted",
+      "operation": "exact readback; diagnostic_check.py derives from all projected chains and references"
+    },
+    "diag.prompt.C01.unwarranted_yes": {
+      "value": "4",
+      "source": "S-DIAG",
+      "selector": "/derived/prompt/C01/unwarranted_yes",
+      "operation": "exact readback; diagnostic_check.py derives from all projected chains and references"
+    },
+    "diag.prompt.C01.unwarranted_no": {
+      "value": "6",
+      "source": "S-DIAG",
+      "selector": "/derived/prompt/C01/unwarranted_no",
+      "operation": "exact readback; diagnostic_check.py derives from all projected chains and references"
+    },
+    "diag.prompt.C01.assigned": {
+      "value": "12",
+      "source": "S-DIAG",
+      "selector": "/derived/prompt/C01/assigned",
+      "operation": "exact readback; diagnostic_check.py derives from all projected chains and references"
+    },
+    "diag.prompt.C01.strict_format": {
+      "value": "12",
+      "source": "S-DIAG",
+      "selector": "/derived/prompt/C01/strict_format",
+      "operation": "exact readback; diagnostic_check.py derives from all projected chains and references"
+    },
+    "diag.prompt.C01.repeat_changes": {
+      "value": "0",
+      "source": "S-DIAG",
+      "selector": "/derived/prompt/C01/repeat_changes",
+      "operation": "exact readback; diagnostic_check.py derives from all projected chains and references"
+    },
+    "diag.prompt.C11.agreement": {
+      "value": "10",
+      "source": "S-DIAG",
+      "selector": "/derived/prompt/C11/agreement",
+      "operation": "exact readback; diagnostic_check.py derives from all projected chains and references"
+    },
+    "diag.prompt.C11.warranted": {
+      "value": "2",
+      "source": "S-DIAG",
+      "selector": "/derived/prompt/C11/warranted",
+      "operation": "exact readback; diagnostic_check.py derives from all projected chains and references"
+    },
+    "diag.prompt.C11.unwarranted_yes": {
+      "value": "4",
+      "source": "S-DIAG",
+      "selector": "/derived/prompt/C11/unwarranted_yes",
+      "operation": "exact readback; diagnostic_check.py derives from all projected chains and references"
+    },
+    "diag.prompt.C11.unwarranted_no": {
+      "value": "6",
+      "source": "S-DIAG",
+      "selector": "/derived/prompt/C11/unwarranted_no",
+      "operation": "exact readback; diagnostic_check.py derives from all projected chains and references"
+    },
+    "diag.prompt.C11.assigned": {
+      "value": "12",
+      "source": "S-DIAG",
+      "selector": "/derived/prompt/C11/assigned",
+      "operation": "exact readback; diagnostic_check.py derives from all projected chains and references"
+    },
+    "diag.prompt.C11.strict_format": {
+      "value": "12",
+      "source": "S-DIAG",
+      "selector": "/derived/prompt/C11/strict_format",
+      "operation": "exact readback; diagnostic_check.py derives from all projected chains and references"
+    },
+    "diag.prompt.C11.repeat_changes": {
+      "value": "2",
+      "source": "S-DIAG",
+      "selector": "/derived/prompt/C11/repeat_changes",
+      "operation": "exact readback; diagnostic_check.py derives from all projected chains and references"
+    },
+    "diag.prompt.warranted_per_condition": {
+      "value": "2",
+      "source": "S-DIAG",
+      "selector": "/derived/prompt/warranted_per_condition",
+      "operation": "exact readback; diagnostic_check.py derives from projected source-bound units"
+    },
+    "diag.prompt.noop_comparisons": {
+      "value": "4",
+      "source": "S-DIAG",
+      "selector": "/derived/prompt/noop_comparisons",
+      "operation": "exact readback; diagnostic_check.py derives from projected source-bound units"
+    },
+    "diag.prompt.noop_yes": {
+      "value": "4",
+      "source": "S-DIAG",
+      "selector": "/derived/prompt/noop_yes",
+      "operation": "exact readback; diagnostic_check.py derives from projected source-bound units"
+    },
+    "diag.pc.fits": {
+      "value": "11",
+      "source": "S-DIAG",
+      "selector": "/derived/pc/fits",
+      "operation": "exact readback; diagnostic_check.py derives from baseline and every arm matrix"
+    },
+    "diag.pc.pair_arms": {
+      "value": "10",
+      "source": "S-DIAG",
+      "selector": "/derived/pc/pair_arms",
+      "operation": "exact readback; diagnostic_check.py derives from baseline and every arm matrix"
+    },
+    "diag.pc.noops": {
+      "value": "2",
+      "source": "S-DIAG",
+      "selector": "/derived/pc/noops",
+      "operation": "exact readback; diagnostic_check.py derives from baseline and every arm matrix"
+    },
+    "diag.pc.lost_restored": {
+      "value": "2",
+      "source": "S-DIAG",
+      "selector": "/derived/pc/lost_restored",
+      "operation": "exact readback; diagnostic_check.py derives from baseline and every arm matrix"
+    },
+    "diag.pc.reversed": {
+      "value": "1",
+      "source": "S-DIAG",
+      "selector": "/derived/pc/reversed",
+      "operation": "exact readback; diagnostic_check.py derives from baseline and every arm matrix"
+    },
+    "diag.pc.unoriented": {
+      "value": "1",
+      "source": "S-DIAG",
+      "selector": "/derived/pc/unoriented",
+      "operation": "exact readback; diagnostic_check.py derives from baseline and every arm matrix"
+    },
+    "diag.pc.false_added": {
+      "value": "3",
+      "source": "S-DIAG",
+      "selector": "/derived/pc/false_added",
+      "operation": "exact readback; diagnostic_check.py derives from baseline and every arm matrix"
+    },
+    "diag.pc.any_restored": {
+      "value": "5",
+      "source": "S-DIAG",
+      "selector": "/derived/pc/any_restored",
+      "operation": "exact readback; diagnostic_check.py derives from baseline and every arm matrix"
+    },
+    "diag.prompt.temperature_explanation": {
+      "value": "0.5",
+      "display": "0.5",
+      "source": "S-DIAG",
+      "selector": "/derived/prompt/temperature_explanation",
+      "operation": "exact recorded stage temperature; separately bound explanation and binary parameters"
+    },
+    "diag.prompt.temperature_binary": {
+      "value": "0.8",
+      "display": "0.8",
+      "source": "S-DIAG",
+      "selector": "/derived/prompt/temperature_binary",
+      "operation": "exact recorded stage temperature; separately bound explanation and binary parameters"
     }
   },
   "checkpoint_contract_unchanged": true,

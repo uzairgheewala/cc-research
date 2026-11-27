@@ -1,13 +1,13 @@
 # Full Q1 report and ICML candidate
 
-Tickets: DLV-06, DLV-11. Revision 2, 25 November 2026.
+Tickets: DLV-06, DLV-11. Revision 3, 26 November 2026.
 
 `report.tex` is the expanded course edition; `icml.tex` is the condensed,
 anonymous-format ICML2027 candidate. They share the scientific argument,
 linked values, references and walkthrough appendices. Both incorporate source
 models, condition/boundary definitions, record-relative support, unresolved
 outcomes, admission logic, native consequences and a separate historical audit.
-They are internally reviewed drafts. Evidence release, human scientific approval
+The revision3 review and build records bind the current candidate. Evidence release, human scientific approval
 and conference-readiness gates remain open; neither is submitted or published.
 The submitted checkpoint in `../q1/` is unchanged.
 
@@ -32,8 +32,16 @@ python -I -B check.py
 This checks all six finite-cohort enclosures, complete assigned identities,
 registry/figure/claim/citation bindings, task and continuation accounts, declared
 method parameters, preserved historical displays and the original historical
-endpoint point rule. No native model, source-repository import or credentials
+endpoint point rule. It also recomputes the later48-chain and11-fit diagnostic projections.
+No native model, source-repository import or credentials
 are required. Successful arithmetic is not original scientific premise validation.
+
+`python -I -B diagnostic_check.py` recomputes the new component panel. A separately
+supplied restricted supplement can be checked with
+`python -I -B diagnostic_check.py --capsule SUPPLEMENT`. That verifies exact
+retained transport bytes and fresh-explanation joins; it does not clear rights
+or establish a new outside-human validation. The sourceZIP includes projections
+and checkers, not the complete private archive.
 
 If a separately supplied scientific capsule is present under `capsule/`:
 
@@ -74,6 +82,7 @@ its scientific projections, compiler inputs and calculation checker.
 
 - `claims.json`, `numbers.json`, `sources.json`: claim/number/source identities and limits.
 - `cohort.json`, `coverage.json`, `suffixes.json`, `figure-data.json`: scientific projections, separate unit types and all original bounds.
+- `diagnostics.json`, `diagnostic_check.py`, `diagnostic-appendix.tex`: later one-source component observations, full outcomes and portable recomputation.
 - `methods.json`: declared source/observation parameters and source identity qualifications.
 - `historical-bridge.json`, `historical-lock-snapshot.json`: exact unchanged checkpoint aliases/displays; not a replacement editable registry.
 - `historical-endpoints.json`: original-rule and retained endpoint projection, distinct from raw stage reexecution.

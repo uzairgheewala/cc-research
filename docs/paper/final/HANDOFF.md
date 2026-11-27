@@ -1,3 +1,48 @@
+# Current integrated editions — 26 November 2026
+
+Tickets: DLV-06, DLV-11. Revision3 now incorporates the closed prompt-response
+and separate PC-bundle investigations in BOTH canonical editions. Earlier
+entries below are historical; statements that registries/manuscripts were
+unchanged applied to the prior review-only stage.
+
+Latest local artifacts: build/v3-current/report.pdf (28pages),
+build/v3-current/icml.pdf (7main pages,17total), and each edition's
+-sources.zip. Course main report.tex requires XeLaTeX; ICML main icml.tex uses
+pdfLaTeX. Both bundles rebuilt outside the repository and all45 page rasters
+match. Prior artifacts remain preserved. VALIDATION.json binds exact hashes.
+
+V3_REVIEW_RESULTS.json is current; REVIEW_RESULTS.json records the earlier v2
+campaign. claims.json review_state fields describe packet-creation cutoffs,
+not current adjudication; current status is the version-bound v3 review record.
+The scientific/reconstruction initial reviews caught a real stage-temperature
+reporting defect (0.5 explanation,0.8 binary); it was corrected and checked.
+Reader reviews repaired a report figure collision, unexplained D/T first use
+and a false census pointer. An unsupported bibliography objection was retained
+and declined against primary metadata. The final abstract remains dense as a
+nonblocking reader preference. See REVIEW.md for access/deviation details.
+
+All old number/source/claim objects and cohort/coverage/suffix/historical
+projections remain unchanged;58 final-only diagnostic bindings and2 claims
+were added. Frozen checkpoint untouched. The new support tally applies only
+to six queried predicates; other original reference labels remain provenance.
+No new fit, paid request, source draw, outreach, publication or Q2 work occurred.
+
+Private continuation: sibling .tooling/q1-final-integration-2026-11-26 retains
+review-v3-initial,review-v3-final,review-v3-current, sealed reviewer outputs,
+amendments, failure logs, full renders, detached builds and the current
+q1-review-v3-current-local-restricted.zip. This combines current component
+transport with a separately versioned unchanged cohort reconstruction. It is
+prepared for review, not authorized for external sharing or human-validated.
+
+Next: obtain exact recipient/artifact rights and outside access; conduct human
+scientific/reconstruction scrutiny; adjudicate the combined originality and
+significance. Any held-out Q1 study should address a decisive surviving gap;
+do not count repeated rounds as broader worlds or implement Q2 policy here.
+No general repair, whole-workflow warrant, historical mental cause, population
+effect or unique auditor superiority is established. This is a current internally
+reviewed conditional draft, not conference-approved, published or submitted.
+
+
 # Full-report manuscript handoff
 
 ## Current: fresh prompt diagnostic reviewed — 26 November 2026

@@ -31,8 +31,11 @@ define an audit target that separates native answer meaning, truth and evidence
 support, retaining unresolved states. Second, we apply it to a fixed assigned
 cohort and investigate selected transitions through recorded traces and fresh
 paired continuations. Third, cross-system semantic and composition controls
-test the auditor's own interpretation of answers and outputs. The cohort establishes breadth within the assigned inputs; the cases connect
-answers to final relations; the controls test that connection across interfaces.
+test the auditor's own interpretation of answers and outputs. A later component
+investigation adds fresh responses to corrected prompts and separate fixed-input
+PC interventions. The cohort supplies the assigned comparison; the cases locate
+where interpretation and program consequences diverge; the controls check whether
+the auditor can distinguish those outcomes.
 
 \iffullreport
 The report develops this argument in that order. The main comparisons preserve
@@ -48,7 +51,7 @@ they are not additional independent observations in the present cohort.
 \label{sec:prior}
 
 \paragraph{Evidence-aware evaluation.}
-ACED-Bench evaluates evidence acquisition and retention for causal questions,
+ACED evaluates evidence acquisition and retention for causal questions,
 and its current revision also follows repair trajectories through intervention
 choices, working fixes and final recommendations \citep{chen2026aced}.
 Evidence Binding separates agreement with a complete record from warrant in
@@ -293,8 +296,8 @@ The continuation investigation assigns \nm{I04_assigned_common_settings}
 paired settings, hence \nm{I04_assigned_suffixes} branch assignments.
 \nm{I04_complete_pairs} settings return both graphs
 (\nm{I04_returned_graphs} graphs); \nm{I04_unresolved_common_sessions} remain
-unresolved. Separate component-response slots are accounted for in
-Appendix~\ref{app:coverage}. These exposed cases explain selected mechanisms;
+unresolved. These branch assignments are distinct from the later prompt-response
+panel in Appendix~\ref{app:component-diagnostics}. These exposed cases explain selected mechanisms;
 they are not held-out safeguard evaluation.
 
 \section{Supported Resolution and Positive Overreach}
@@ -462,6 +465,96 @@ that action's basis and the resulting relation, with native composition and
 missing stages kept visible. The interface controls below test whether the
 auditor is entitled to read those objects that way.
 
+\paragraph{What changes when the prompt is corrected?}
+\label{sec:prompt-diagnostic}
+A later investigation uses a different, exposed heteroskedastic chain, not an
+additional draw in the original cohort. Its record D isolates a direct
+\(X_1\to X_2\) effect; record T establishes a total \(X_1\)-to-\(X_3\) response
+without identifying its mediator. Exact source replay reproduces
+\nm{diag.prompt.source_replay} MAT first-phase prompts. Their formatter turns
+\nm{diag.prompt.undirected_adjacencies} undirected PC adjacencies into
+\nm{diag.prompt.directed_sentences} directed-cause statements, and
+\nm{diag.prompt.stale_prompts} later prompts retain the first pair's hypothesis
+while asking about another pair. These are delivered construction defects;
+they do not explain the model's private reasoning.
+
+We compare the original prompt, a target-alignment/cache correction, a graph-
+meaning correction and their combination. The meaning correction bundles
+undirected-graph wording with changes to the claim and its uncertainty caveats.
+Each chain obtains a fresh explanation and submits that exact explanation to
+the unchanged binary stage. All \nm{diag.prompt.chains} chains complete,
+producing \nm{diag.prompt.responses} responses across
+\nm{diag.prompt.targets} selected ordered questions and
+\nm{diag.prompt.rounds} rounds on \nm{diag.prompt.contexts} exposed source.
+
+Reference agreement is \nm{diag.prompt.C00.agreement}/\nm{diag.prompt.per_condition}
+for the original, \nm{diag.prompt.C10.agreement}/\nm{diag.prompt.per_condition}
+for alignment only, \nm{diag.prompt.C01.agreement}/\nm{diag.prompt.per_condition}
+for meaning only, and \nm{diag.prompt.C11.agreement}/\nm{diag.prompt.per_condition}
+for both. These descriptive counts do not establish a best configuration or a
+reliable correction effect. Responses differ in both reference-helpful and
+reference-adverse directions; exact no-op prompts and repeated-round changes
+are retained. In one combined-condition chain the explanation says it cannot
+confirm or refute the direction, but the dependent binary stage returns No.
+The resulting representation has lost that stated uncertainty.
+
+The supplied generating graph and the designated intervention records answer
+different questions. Only \nm{diag.prompt.C00.warranted}/\nm{diag.prompt.per_condition}
+answers in each condition are warranted by D/T alone. This narrow envelope
+excludes a trusted graph or causal order; stronger joint premises can justify
+additional answers. It is not a whole-workflow unsupported-answer rate.
+Appendix~\ref{app:component-diagnostics} states the premises, full outcomes and
+parser exception.
+
+\paragraph{Does releasing a constraint repair the graph?}
+\label{sec:pc-diagnostic}
+A separate experiment on that retained input runs the saved-constraint baseline
+and all \nm{diag.pc.pair_arms} unordered-pair interventions:
+\nm{diag.pc.fits} fresh PC fits, without new model responses. An intervention
+releases both prohibitions for its pair and fixes the remaining inputs and
+configuration. The baseline reproduces the saved final graph. Releasing the
+bundles for the lost adjacencies restores them in their respective arms, but
+\nm{diag.pc.reversed} returns reversed and \nm{diag.pc.unoriented} unoriented.
+Other arms introduce \nm{diag.pc.false_added} false direct adjacencies, while
+\nm{diag.pc.noops} no-op controls stay unchanged.
+
+These runs establish a fixed-input program dependency on each tested bundle,
+not an effect of a single directional constraint or a recovered historical
+branch. Edge restoration and constraint compliance do not establish causal
+repair. Figure~\ref{fig:component-links} separates this observation from the
+fresh prompt responses: the corrected responses were not continued into these
+graphs, and no complete prompt-to-final-graph repair was observed.
+
+\begin{figure*}[t]
+\centering
+\resizebox{.96\textwidth}{!}{%
+\begin{tikzpicture}[font=\small,
+ box/.style={draw=auditblue,rounded corners,align=center,text width=3.6cm,minimum height=1.0cm},
+ arr/.style={-{Latex},draw=auditblue}]
+\node[box] (a) at (0,0) {Retained graph\\and exact source methods};
+\node[box] (b) at (0,-2.5) {Reconstructed prompt\\representation defects};
+\node[box] (c) at (4.6,0) {Frozen original and\\corrected prompts};
+\node[box] (d) at (4.6,-2.5) {Fresh explanation\\and dependent binary reply};
+\node[box] (e) at (9.2,0) {Saved input\\and constraints\\Separate pair interventions};
+\node[box] (f) at (9.2,-2.5) {New PC graphs\\Adverse and unchanged\\results retained};
+\draw[arr] (a)--(b);\draw[arr] (c)--(d);\draw[arr] (e)--(f);
+\draw[dashed,auditred] (d.south)--++(0,-.65)--node[below,font=\small]{Joint continuation not run}++(4.6,0)--(f.south);
+\end{tikzpicture}}
+\caption{Separate observations on the later exposed source. Solid arrows denote
+reconstructed or executed links within each investigation. The dashed join is
+unobserved: the new prompt responses and PC interventions cannot be combined
+into an end-to-end repair result. All pair-arm outcomes are retained in
+Appendix~\ref{app:component-diagnostics}.}
+\label{fig:component-links}
+\end{figure*}
+
+The investigations test different links in the same audit question. Source
+replay identifies what was presented, fresh replies show the resulting represented
+answers, and separate graph interventions test program consequences. Their
+negative cases matter together: improving wording does not certify an answer,
+and recovering adjacency does not certify a graph. The missing joint
+continuation limits the repair claim rather than erasing these observed links.
+
 \section{Testing the Auditor Across Interfaces}
 \label{sec:portability}
 
@@ -498,6 +591,13 @@ validation. Conditional replays and controlled composition witnesses do not
 stand in for complete native runs. Different model configurations and response
 affordances further constrain cross-product comparisons.
 
+The later prompt and PC studies share one exposed source. Repeated questions,
+rounds and fits are component observations, not independent worlds. The prompt
+changes bundle multiple pieces of wording, and the PC interventions release
+both directions together. Neither identifies a general repair policy, an isolated
+wording effect or the cause of a historical model answer. The D/T-only reference
+also does not inventory whole-workflow justification.
+
 The auditor also depends on scientific judgments about reference applicability
 and available evidence. A matching source digest proves byte identity, not that
 the reference is correct or the evidence sufficient. The disclosed manuscript
@@ -517,6 +617,8 @@ Crucis connects a causal-discovery answer's meaning and designated evidence to
 its observable program consequences. The fixed cohort shows record-qualified resolution
 and positive overreach together. In selected continuations, holding an unsupported
 Copilot edit changes a final relation, while a MATMCD false relation persists.
-That difference is the reason to audit both actions and final claims. The result
-is a scoped account of what the observed records establish, with missing and
-contrary cases retained.
+The later component studies sharpen that distinction: fresh prompt responses
+remain mixed, and a released constraint can restore adjacency without restoring
+correct direction or preventing false additions. Together these observations
+motivate auditing the question, evidence, represented answer and final relation
+at their own boundaries, with unobserved joins and contrary cases retained.

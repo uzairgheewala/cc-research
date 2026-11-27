@@ -235,3 +235,33 @@ after deriving counts; that access deviation is preserved. Same-model contexts
 and conditional references remain limits; no human validation is asserted.
 No new paid/provider/Native execution or Q2 policy work occurred in the paper
 review. Manuscript/number/source registries and prior builds were unchanged.
+
+## Both-edition diagnostic integration and review — 26 November 2026
+
+Important author instruction: "proceed autonomously with integrating this into
+both drafts, updating the evidence and review packets, then running fresh
+scientific and readability reviews and builds."
+AI implemented a portable diagnostic projection/checker, final-only number/source
+bindings, shared manuscript explanations, all-outcome tables and a figure of
+separate observed links. It retained original cohort/checkpoint and study cutoffs.
+No new native fit, paid response or Q2 policy implementation occurred here.
+
+Fresh in-app scientific and reconstruction initial contexts examined raw responses,
+mathematical assumptions, transport dependencies and scoped calculations. They
+caught an actual stage-temperature reporting error, corrected through separate
+bindings and rechecked. Reader critique prompted a figure-spacing fix, a D/T
+definition and clearer synthesis. Root disclosed another reviewer's finding to
+the first reader before sealing; that access deviation remains recorded and
+a separate fresh final reader received no verdicts/defenses. Its census-pointer
+finding was corrected and checked in a later amendment stage. A proposed
+bibliographic correction was declined against pinned primary metadata rather
+than accepted merely to satisfy a reviewer.
+
+Validation included thirteen author contract/mutation cases, independent-context
+raw reconstruction, both detached sourceZIP builds, all45 PDF pages inspected
+with raster-bound reuse after the pointer repair, exact-index gates and preserved
+hooks. These checks do not independently validate every original premise,
+distribution rights, human scientific review or ICML competitiveness. All review
+contexts share model/tool dependence. No acceptance probability was inferred.
+The human author sets direction and approves scientific/disclosure decisions;
+final human scientific approval remains pending.

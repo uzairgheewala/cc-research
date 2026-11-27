@@ -1,25 +1,25 @@
 Causal-discovery agents combine statistical procedures with language-model
-judgments. How can we tell whether a supplied record supports an agent's answer,
-and whether that answer changes its final graph? We introduce Crucis, an
-independent framework for answering these questions at the interfaces of
-externally developed systems. Each audit separates the meaning of the answer,
-its truth under a stated reference, its support from the designated evidence,
-and its observable program consequences.
-Across \nm{core_input_datasets} synthetic datasets from fixed source models,
-we compare direct-record against no-designated-record conditions, and an
-over-scoped direct-edge interpretation against a qualified path interpretation.
-For a delivered-evidence Copilot variant, the dataset-average contrast in
-correct answers supported by the designated record lies in
-\([\nm{delivery_benefit.lower},\nm{delivery_benefit.upper}]\).
-The contrast in unsupported positive assertions lies in
+judgments, but a final graph score does not reveal which evidence supports an
+answer or which intermediate decision changed the output. We introduce Crucis,
+an independent framework for auditing externally developed systems by separating
+answer meaning, truth under a stated reference, support from designated evidence,
+and observable program consequences.
+Across \nm{core_input_datasets} datasets from fixed source models, the
+delivered-evidence Copilot variant has a record-qualified resolution contrast in
+\([\nm{delivery_benefit.lower},\nm{delivery_benefit.upper}]\) and an
+unsupported-positive overreach contrast in
 \([\nm{delivery_overreach_harm.lower},\nm{delivery_overreach_harm.upper}]\).
-These finite-cohort outer enclosures retain unresolved outcomes; they are not
-sampling confidence intervals or isolated effects of a prompt edit.
-Stock Copilot's contrast signs remain unresolved.
-Selected traces and fresh paired continuations connect these judgments to
-outputs: holding an unsupported edit changes a final relation in a completed
-Copilot case, while analogous MATMCD interventions leave selected relations
-unchanged. Cross-system controls test the auditor's interpretation of unlike
-answers and graph objects. Together, the results show where an evidence-aware
-audit changes the interpretation of a causal-discovery result, and where the
-available records leave that interpretation unresolved.
+These finite-cohort outer enclosures preserve unresolved outcomes; they are
+neither sampling confidence intervals nor isolated prompt effects. Stock
+Copilot's contrast signs remain unresolved.
+Selected continuations show a false relation disappearing when a Copilot edit
+is held, while analogous MATMCD interventions leave selected targets unchanged.
+Later component investigations add fresh prompt responses and separate PC
+constraint interventions on an exposed source. Prompt-condition outcomes are
+mixed; releasing constraint bundles restores selected adjacencies with wrong
+or unresolved directions and adds false adjacencies in other arms. These
+observations do not establish an end-to-end repair.
+Cross-system controls test the auditor's interpretation of unlike answers and
+graph objects. The combined account shows why evidence support, answer conversion
+and final-graph consequences require separate checks, and where available records
+leave the connection unresolved.
