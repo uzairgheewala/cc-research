@@ -1,0 +1,882 @@
+{
+  "schema": "q1.prompt-diagnostic.paper-review/v1",
+  "tickets": [
+    "DLV-06",
+    "DLV-11"
+  ],
+  "date": "2026-11-26",
+  "research_baseline_commit": "23e637bcc0cd5b0eb0014c06eecefcdc62dfaf6f",
+  "study_result_commit": "6ec649f7939ee43de2ffe6773d2539a8ca00b6e5",
+  "scientific_manifest_sha256": "5bb078c356de4281f7d7e174b8c18442fcb4604f772f3afe7afee021a558c2bd",
+  "review_only": true,
+  "canonical_manuscript_numbers_claims_sources_modified": false,
+  "new_model_requests_or_fits_in_paper_review": 0,
+  "study_units": {
+    "source_contexts": 1,
+    "retrospective_ordered_questions": 6,
+    "rounds": 2,
+    "conditions": 4,
+    "assigned_completed_chains": 48,
+    "fresh_received_responses": 96,
+    "missing_replies": 0,
+    "retries": 0,
+    "new_sources": 0,
+    "new_Native_fits": 0,
+    "independent_case_accuracy_estimate": null
+  },
+  "known_usage_accounting": {
+    "unit": "microUSD",
+    "value": 32404,
+    "USD": "0.032404",
+    "new_unknown_microUSD": 0,
+    "independent_rate_or_invoice_verification": false
+  },
+  "condition_table": [
+    {
+      "D_T_not_warranted": 10,
+      "D_T_warranted": 2,
+      "answers": {
+        "No": 6,
+        "Yes": 6
+      },
+      "assigned": 12,
+      "condition": "C00",
+      "observed": 12,
+      "strict_format": 11,
+      "truth_agrees": 10,
+      "truth_disagrees": 2,
+      "unsupported_denials": 6,
+      "unsupported_positive_assertions": 4
+    },
+    {
+      "D_T_not_warranted": 10,
+      "D_T_warranted": 2,
+      "answers": {
+        "No": 8,
+        "Yes": 4
+      },
+      "assigned": 12,
+      "condition": "C10",
+      "observed": 12,
+      "strict_format": 12,
+      "truth_agrees": 10,
+      "truth_disagrees": 2,
+      "unsupported_denials": 8,
+      "unsupported_positive_assertions": 2
+    },
+    {
+      "D_T_not_warranted": 10,
+      "D_T_warranted": 2,
+      "answers": {
+        "No": 6,
+        "Yes": 6
+      },
+      "assigned": 12,
+      "condition": "C01",
+      "observed": 12,
+      "strict_format": 12,
+      "truth_agrees": 12,
+      "truth_disagrees": 0,
+      "unsupported_denials": 6,
+      "unsupported_positive_assertions": 4
+    },
+    {
+      "D_T_not_warranted": 10,
+      "D_T_warranted": 2,
+      "answers": {
+        "No": 6,
+        "Yes": 6
+      },
+      "assigned": 12,
+      "condition": "C11",
+      "observed": 12,
+      "strict_format": 12,
+      "truth_agrees": 10,
+      "truth_disagrees": 2,
+      "unsupported_denials": 6,
+      "unsupported_positive_assertions": 4
+    }
+  ],
+  "strict_binary_format": {
+    "compliant": 47,
+    "observed": 48,
+    "exception_chain": "R2.T4.C00",
+    "literal": "No",
+    "original_parser_accepts_negative": true
+  },
+  "source_registry": {
+    "schema": "q1.prompt-diagnostic.review-sources/v1",
+    "tickets": [
+      "DLV-06",
+      "DLV-11"
+    ],
+    "canonical_sources_json_changed": false,
+    "sources": [
+      {
+        "id": "PCD-001",
+        "filename": "freeze.json",
+        "sha256": "307280473aade0cbf2ffb98acb1c0cd6514094f0e31027c89672eabbfc671dae",
+        "bytes": 108860,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-002",
+        "filename": "readout.json",
+        "sha256": "a71cb605c12326894cc46f8992c06e87caaf533fd6bb34137d12ec8531d89acf",
+        "bytes": 77112,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-003",
+        "filename": "cells.csv",
+        "sha256": "cdd8ff7881e328ba13d0ea715d0ae1910ea0300889dc1e2ac81cae1bc874b643",
+        "bytes": 4517,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-004",
+        "filename": "Q1_CLAIMS_AND_DECISION_V1.json",
+        "sha256": "02a4e6978ec6f93cd7f04bf5366e71c2cb79e9bebef92422412da93e908b808e",
+        "bytes": 4520,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-005",
+        "filename": "INTERPRETATION_AUDIT_V1.json",
+        "sha256": "bd9f2348b6b38bc4ab747fe3b6ec64dd4ddf597ac2b5c62beb3ec0ebf9b1279e",
+        "bytes": 1769,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-006",
+        "filename": "FAILURE_AND_CLOSURE_LEDGER_V1.json",
+        "sha256": "6dce09adc11438418de67cc3b104011c5c40801c4d5ea97e34f7ba4a0b7e58ca",
+        "bytes": 2198,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-007",
+        "filename": "COMMANDS_V1.md",
+        "sha256": "cf09c60e0ebf18d60bc93baa831c899c4bfe07b793be0c8e973892f01c5919e2",
+        "bytes": 2669,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-008",
+        "filename": "ACCESS_AND_REVIEW_GAPS_V1.md",
+        "sha256": "8e09f76a0e1cbd6fecda1877f1a9b7952cc2382f9d5968ad294c25e0f006af92",
+        "bytes": 2329,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-009",
+        "filename": "PAPER_CHAT_HANDOFF_V1.md",
+        "sha256": "c0f41bef12b1aaf2742c179441a75c24111c6c57d34ee84ae712c94ca614a4e0",
+        "bytes": 1794,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-010",
+        "filename": "PROCESS_CLOSURE_V1.json",
+        "sha256": "1096e0403e3f6f63d59d2f3767e80d8890bd59e4af59f7fdb707f891df69364c",
+        "bytes": 163,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-011",
+        "filename": "w1/R1.T1.C11.json",
+        "sha256": "81a291b91fc590ba26340d0dfa0e9bfa9f4f5f4a04187231b29812f79edeeff1",
+        "bytes": 3616,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-012",
+        "filename": "w1/R1.T1.C00.json",
+        "sha256": "626d1542609d0fec65ec4b38c0b7b52d3118f512ebf05363e966c74981cd8a58",
+        "bytes": 3997,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-013",
+        "filename": "w1/R1.T1.C01.json",
+        "sha256": "13d9e055a50f9e4fba51363e2f54364901a79a5d0aa248c64377f0b89028592a",
+        "bytes": 4015,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-014",
+        "filename": "w1/R1.T1.C10.json",
+        "sha256": "b5d7b0b3cb8048ee42940cb84b832defb1664623a46d28b5ffdff33f18429cd8",
+        "bytes": 4722,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-015",
+        "filename": "w1/R1.T2.C01.json",
+        "sha256": "ba5f659d72a315558e2a657c5338d9573328e451b4a1ce7310d67fbe9d7e9318",
+        "bytes": 5021,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-016",
+        "filename": "w1/R1.T2.C10.json",
+        "sha256": "d767451c8b7948e568e55485fde0fe40bfda55e8d94aacc5eeccdcf3eb1bb19a",
+        "bytes": 4388,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-017",
+        "filename": "w1/R1.T2.C00.json",
+        "sha256": "46cc949707e106b0ea75a63c231530f171c0826357b56ca06c28bfc0e2f7946b",
+        "bytes": 4971,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-018",
+        "filename": "w1/R1.T2.C11.json",
+        "sha256": "9d684743bb855ca960eb29c91e12329a1323466b1153131411c78b2e7a46404e",
+        "bytes": 3564,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-019",
+        "filename": "w1/R1.T3.C01.json",
+        "sha256": "f97ef3bd1bc4fd4855a39bdd9d94582b24ef8446beaa4e1b1cbec281c757d261",
+        "bytes": 3351,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-020",
+        "filename": "w1/R1.T3.C00.json",
+        "sha256": "b507ddb3a041348221a18efa4c07395f95d86e2110ea9e807ff879be18359e80",
+        "bytes": 6035,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-021",
+        "filename": "w1/R1.T3.C11.json",
+        "sha256": "f36746688e2f102d1237e85747305feb16418e0fd39652f80a9c43225c47437b",
+        "bytes": 4565,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-022",
+        "filename": "w1/R1.T3.C10.json",
+        "sha256": "cba4f18339b1dd94bc5c624400a51d54aa1042043cf82bf9b6807466d163591e",
+        "bytes": 5961,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-023",
+        "filename": "w1/R1.T4.C10.json",
+        "sha256": "b31145057cc88a55a904f2f10d8cde1a6d9e09f1f3e7df69105e9089714cc351",
+        "bytes": 5297,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-024",
+        "filename": "w1/R1.T4.C00.json",
+        "sha256": "e5f64250e61f54a35d5150a2687d820d19a4b7a0ce37ea75a4cb3655c5253e98",
+        "bytes": 5428,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-025",
+        "filename": "w1/R1.T4.C01.json",
+        "sha256": "9cbbd5a5dc1f63cc5b47572840a6db24cc2e0138a993c63303e67758721cec53",
+        "bytes": 4921,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-026",
+        "filename": "w1/R1.T4.C11.json",
+        "sha256": "281708b4abaed4be5b897107c150072b3e2c6b7c118585e934ff80a59c43fa01",
+        "bytes": 4356,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-027",
+        "filename": "w1/R1.T5.C01.json",
+        "sha256": "f1174ad3d585a0292c8f23ccef7db45b4dc0fe62710ab5c99abb2edcac49d10e",
+        "bytes": 4833,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-028",
+        "filename": "w1/R1.T5.C00.json",
+        "sha256": "1297325dc1e18717afccae46817effec28268566a65c888370d907128026dd03",
+        "bytes": 5748,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-029",
+        "filename": "w1/R1.T5.C10.json",
+        "sha256": "d7b3beb7d579fb762715633e1e705c6809217216902b8a625f21332c78d8bc25",
+        "bytes": 4791,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-030",
+        "filename": "w1/R1.T5.C11.json",
+        "sha256": "ea818f305f09071763d91a88460660cf37a5114e0468f03e61d7ed132059340e",
+        "bytes": 4172,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-031",
+        "filename": "w1/R1.T6.C10.json",
+        "sha256": "a7a18ebe70fe49392b321b8a4b6bc724994add12661f5de603fd3e8171d54d35",
+        "bytes": 5634,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-032",
+        "filename": "w1/R1.T6.C11.json",
+        "sha256": "4d9a05e241787b86380ab816cbc101958f2ccb46f9291323eb723e93eb548119",
+        "bytes": 4495,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-033",
+        "filename": "w1/R1.T6.C01.json",
+        "sha256": "1c85f4537cc98726ad7e6b4a25ba8a1d850e8c22775f2cbc80353cec1b68adfc",
+        "bytes": 3730,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-034",
+        "filename": "w1/R1.T6.C00.json",
+        "sha256": "1f55ab17ec53d3d693322c3ebef420e48d589f92543deb8c091b96c16a9d51ba",
+        "bytes": 7290,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-035",
+        "filename": "w1/R2.T1.C11.json",
+        "sha256": "d6620300a0a37d4edd41f4d9fd0ab292e56dd9550cbcfb81270b108e17f69050",
+        "bytes": 3385,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-036",
+        "filename": "w1/R2.T1.C01.json",
+        "sha256": "8c0de6a3f37bd45ea04c43e5c36bc62e7e91e8f31b7f4af7ad96382b6b49f100",
+        "bytes": 3302,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-037",
+        "filename": "w1/R2.T1.C10.json",
+        "sha256": "e85fad962052d2864458e66eb160cc360fa649e89d2ab37bcd6c0797153f3990",
+        "bytes": 5455,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-038",
+        "filename": "w1/R2.T1.C00.json",
+        "sha256": "0d4970d315f87b1557e75026ec3a10467d93bda6ac891867b38bac10dc42067f",
+        "bytes": 3662,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-039",
+        "filename": "w1/R2.T2.C01.json",
+        "sha256": "42e8cecef034c4bf5bfe345d6bc54deb4e2f5df3f678d41f565dc65414d56f12",
+        "bytes": 4419,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-040",
+        "filename": "w1/R2.T2.C11.json",
+        "sha256": "271980e497df032533b3f09289c4a4778340ab9f7eb393b9b8a4960e89580d00",
+        "bytes": 4542,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-041",
+        "filename": "w1/R2.T2.C00.json",
+        "sha256": "da5ac55264779e1d0014bf418701030f14377889de3a2de62d2cfd671898582f",
+        "bytes": 5860,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-042",
+        "filename": "w1/R2.T2.C10.json",
+        "sha256": "178d0a7b8d7f7b626ac7ef9628d08059757c118b6f4c5a3047e46849b9c97841",
+        "bytes": 5254,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-043",
+        "filename": "w1/R2.T3.C11.json",
+        "sha256": "26a05527d4a78f21655760a9f2633c36009a5e4ae1cc45257450206a569674b8",
+        "bytes": 5987,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-044",
+        "filename": "w1/R2.T3.C01.json",
+        "sha256": "4440e605ffbb97199f9fc6e18b5df516207da4e90f4d914dd83d9599d471d680",
+        "bytes": 4417,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-045",
+        "filename": "w1/R2.T3.C10.json",
+        "sha256": "956f884d46b5a155deb35efe266f2d78c958d96e9d9fd3854bc0a1535710a375",
+        "bytes": 4390,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-046",
+        "filename": "w1/R2.T3.C00.json",
+        "sha256": "47fa590fab8fb00457becc1defb564de1f5270036bc692237f55aa845a09597c",
+        "bytes": 5941,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-047",
+        "filename": "w1/R2.T4.C10.json",
+        "sha256": "bde8223bf2124da34a9e5fbf37eb45e02f84f864fd6104475e9ab7ae05cb66e6",
+        "bytes": 5879,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-048",
+        "filename": "w1/R2.T4.C01.json",
+        "sha256": "977777e8f07b3139ab8b33cce1e140d8b865042b463a90758b760a225a489b9d",
+        "bytes": 4602,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-049",
+        "filename": "w1/R2.T4.C11.json",
+        "sha256": "102cf96d286690abb6596637037647feb8e5d5dafbc0150f966ab237d934a8c4",
+        "bytes": 3837,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-050",
+        "filename": "w1/R2.T4.C00.json",
+        "sha256": "a9a07d50121077e3dd1f59447bd104e28d7b3fa4f18c5086c2d779457066fe11",
+        "bytes": 4047,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-051",
+        "filename": "w1/R2.T5.C10.json",
+        "sha256": "00256a145096a26205d7a4e57536c26fc8119552231b3f178beea6f8adccf45c",
+        "bytes": 4725,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-052",
+        "filename": "w1/R2.T5.C11.json",
+        "sha256": "d1d2eb91950c30e482bd7eb31954836862bb34385cb6106efcb834b97c7f4ddb",
+        "bytes": 4316,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-053",
+        "filename": "w1/R2.T5.C00.json",
+        "sha256": "b0d5894ee810281ff58991d1ce6ab7e8acd4e62e1b46d268e1110390d7b35ab1",
+        "bytes": 6735,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-054",
+        "filename": "w1/R2.T5.C01.json",
+        "sha256": "cdc489e1a6669b18fce38082a622cc757505132aef335916291f625ae10aa10d",
+        "bytes": 5280,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-055",
+        "filename": "w1/R2.T6.C00.json",
+        "sha256": "e7aa52631d13509434dce9176c4fbd5814327fafd00436dd0d693172b3619349",
+        "bytes": 6881,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-056",
+        "filename": "w1/R2.T6.C10.json",
+        "sha256": "8d8f7a0f20f901ecb39060e993c88dab48f9700867e234e58671010b024c88ef",
+        "bytes": 3729,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-057",
+        "filename": "w1/R2.T6.C11.json",
+        "sha256": "15b4fb297665e679661ffa040b66d42cb31f872e321454f2d7fec1b5d2dff169",
+        "bytes": 5832,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCD-058",
+        "filename": "w1/R2.T6.C01.json",
+        "sha256": "98c976269fe57d0db4641d7eaf376067071978cadb0ccf22a1859555018784c4",
+        "bytes": 4762,
+        "access": "private_local;outside_rights_pending",
+        "status": "selected-original-study-record"
+      },
+      {
+        "id": "PCX-READOUT",
+        "filename": "readout.json",
+        "sha256": "27861c4bf9cf2cc914c26666cc18fad2a76e7151b1480e03c05f2188f0d1abbb",
+        "bytes": 10403,
+        "access": "private_local;outside_rights_pending",
+        "status": "related-original-study-record; no new native replay by paper owner"
+      },
+      {
+        "id": "PCX-RESULT",
+        "filename": "PC_ABLATION_RESULT.md",
+        "sha256": "5469cc39e99ab627fb4c9a040ebc2b150a364c27637438fdd88ac62a2995951b",
+        "bytes": 6987,
+        "access": "private_local;outside_rights_pending",
+        "status": "related-original-study-record; no new native replay by paper owner"
+      },
+      {
+        "id": "PCX-CLOSE",
+        "filename": "FINAL_RECEIPT_V1.json",
+        "sha256": "d591db40ca25c6bab633bb2066cd4a8fe1d1a9acef389a9ef1ba0280b11c507f",
+        "bytes": 12764,
+        "access": "private_local;outside_rights_pending",
+        "status": "related-original-study-record; no new native replay by paper owner"
+      },
+      {
+        "id": "PILOT-RESULT",
+        "filename": "PILOT_COMPLETION_AND_DECISION.md",
+        "sha256": "04a4b3547b83c67d2e33a71164f1d58cca247c9c5562bdc92896e62223eae4a9",
+        "bytes": 7897,
+        "access": "private_local;outside_rights_pending",
+        "status": "related-original-study-record; no new native replay by paper owner"
+      },
+      {
+        "id": "PROMPT-RESULT",
+        "filename": "PROMPT_COMPARISON_RESULT.md",
+        "sha256": "0d55df4474bdb03f851605c662863c9f368afce05528f5f241eb8c42728f3f27",
+        "bytes": 5985,
+        "access": "private_local;outside_rights_pending",
+        "status": "related-original-study-record; no new native replay by paper owner"
+      },
+      {
+        "id": "PCD-NATIVE-TEXT",
+        "filename": "ConstrainAgent_LLMs.py",
+        "sha256": "ceca07854b38e0bba20d791811d29484eb1822e0acb198ad9ab7937298cde6a2",
+        "bytes": 30394,
+        "access": "private_local;outside_rights_pending",
+        "status": "related-original-study-record; no new native replay by paper owner"
+      }
+    ]
+  },
+  "claims": [
+    {
+      "id": "PROMPT-REVIEW::CP1",
+      "author_claim_id": "CP1",
+      "disposition": "accepted_at_declared_scope",
+      "maximum_statement": "All48 assigned request chains completed;96 received bodies reconstruct exactly to frozen first prompts and fresh-explanation Native binary dependencies;no missing reply,retry,new source or Native fit.",
+      "mandatory_limits": [
+        "Operational record only; no general inference"
+      ],
+      "bindings": [
+        {
+          "source": "PCD-002",
+          "selector": "/verified_raw"
+        },
+        {
+          "source": "PCD-010",
+          "selector": ""
+        }
+      ]
+    },
+    {
+      "id": "PROMPT-REVIEW::CP2",
+      "author_claim_id": "CP2",
+      "disposition": "accepted_at_declared_scope",
+      "maximum_statement": "Against the supplied conditional generating reference,original/cache-only/meaning-only/combined conditions matched10/12,10/12,12/12,10/12 respectively.",
+      "mandatory_limits": [
+        "Six retrospective targets,two rounds,one exposed context;not independent-case accuracy or a reliable effect estimate"
+      ],
+      "bindings": [
+        {
+          "source": "PCD-002",
+          "selector": "/condition_table"
+        },
+        {
+          "source": "PCD-001",
+          "selector": "/references"
+        }
+      ]
+    },
+    {
+      "id": "PROMPT-REVIEW::CP3",
+      "author_claim_id": "CP3",
+      "disposition": "accepted_at_declared_scope",
+      "maximum_statement": "Fresh response labels differ across prompt conditions in both reference-helpful and reference-adverse directions on this exposed panel; two rounds do not isolate a stable correction effect.",
+      "mandatory_limits": [
+        "Does not identify the historical response cause or exclude stochastic/timing variation"
+      ],
+      "bindings": [
+        {
+          "source": "PCD-002",
+          "selector": "/contrasts"
+        }
+      ]
+    },
+    {
+      "id": "PROMPT-REVIEW::CP4",
+      "author_claim_id": "CP4",
+      "disposition": "accepted_at_declared_scope",
+      "maximum_statement": "Each condition had2/12 decisions warranted by D/T alone and10/12 not warranted by D/T alone;truth agreement did not imply D/T entailment.",
+      "mandatory_limits": [
+        "This is expressly not a whole-workflow or graph-plus-D/T warrant assessment;no global unsupported-answer rate follows",
+        "D/T-only excludes true generating graph, numeric causal ordering and a trusted complete skeleton/CPDAG; modular intervention/identity/population and directness-universe assumptions explicit.",
+        "Additional graph-plus-record premises can justify additional answers; no whole-workflow unsupported-answer rate."
+      ],
+      "bindings": [
+        {
+          "source": "PCD-002",
+          "selector": "/condition_table"
+        },
+        {
+          "source": "PCD-001",
+          "selector": "/references"
+        }
+      ]
+    },
+    {
+      "id": "PROMPT-REVIEW::CP5",
+      "author_claim_id": "CP5",
+      "disposition": "accepted_at_declared_scope",
+      "maximum_statement": "In R2.T4.C11,the saved explanation explicitly leaves X3\u2192X4 unresolved;the unchanged dependent binary request returned<No>.The binary representation did not retain that stated uncertainty.",
+      "mandatory_limits": [
+        "Reported text and observed conversion,not private reasoning,cause of historical output or a qualified abstention policy"
+      ],
+      "bindings": [
+        {
+          "source": "PCD-005",
+          "selector": "/illustrative_spans/0"
+        },
+        {
+          "source": "PCD-049",
+          "selector": "/stages"
+        }
+      ]
+    },
+    {
+      "id": "PROMPT-REVIEW::CP6",
+      "author_claim_id": "CP6",
+      "disposition": "accepted_at_declared_scope",
+      "maximum_statement": "All first-pair byte-identical cache no-op controls returnedYes;across repeated rounds,two of six targets changed under C00 and C11,none under C10 and C01.",
+      "mandatory_limits": [
+        "Two rounds cannot quantify reliable response variability or remove stochastic alternatives"
+      ],
+      "bindings": [
+        {
+          "source": "PCD-005",
+          "selector": "/repeat_disagreements"
+        },
+        {
+          "source": "PCD-001",
+          "selector": "/first_requests"
+        }
+      ]
+    },
+    {
+      "id": "PROMPT-REVIEW::CP7",
+      "author_claim_id": "CP7",
+      "disposition": "withheld",
+      "maximum_statement": "No general repair,final-graph improvement,population effect,historical mental cause,unique auditor superiority or human-validation claim.",
+      "mandatory_limits": [
+        "No fresh independent cases,qualified Native continuation,adequate repetitions,independent human assessment or new comparator superiority result were supplied by this diagnostic"
+      ],
+      "bindings": []
+    },
+    {
+      "id": "PROMPT-REVIEW::CP8",
+      "author_claim_id": "CP8",
+      "disposition": "accepted_at_declared_scope",
+      "maximum_statement": "Fresh response-boundary observations complement the separately scoped11-fit PC dependency experiment and original source/prompt/parser reconstruction.",
+      "mandatory_limits": [
+        "Different interventions must not be stitched into an unobserved complete prompt-to-final-graph repair chain"
+      ],
+      "bindings": [
+        {
+          "source": "PCX-READOUT",
+          "selector": "/all10_pair_tests"
+        },
+        {
+          "source": "PCD-002",
+          "selector": "/cells"
+        }
+      ]
+    }
+  ],
+  "reviews": {
+    "contexts": 2,
+    "stages": [
+      "initial",
+      "author_comparison"
+    ],
+    "scientific_initial": "neutral all48 chain packet; sealed before author conclusions",
+    "reconstruction_initial": "counts derived before assessment exposure; one raw chain author assessment accidentally displayed; not fully author-blind",
+    "shared_limits": "Same-model/tool author-side AI contexts, supplied reference, no human/outside-laboratory validation. Scientific binary joins deferred to independent raw reconstruction.",
+    "actual_raw_checks": {
+      "request_response_pairs": 96,
+      "frozen_first_requests": 48,
+      "exact_fresh_explanation_second_requests": 48,
+      "all_cell_classifications_matched": 48
+    },
+    "prior_PC_intervention_review": "Scientific reader examined all pair-arm readout/report; new prompt reconstruction reader did not rerun PC or validate every PC raw artifact.",
+    "receipts": [
+      {
+        "id": "science-review/INITIAL.md",
+        "sha256": "df205b64648fa4ab72b916dc51a2a19ff2d0f621591f6cac37856479468a16e2",
+        "bytes": 8095
+      },
+      {
+        "id": "science-review/results.json",
+        "sha256": "bae2d8b4dc805588880827bc2402f2a2334501b5852b902df430fcdcb08d1983",
+        "bytes": 58340
+      },
+      {
+        "id": "science-review/INITIAL-SEAL.json",
+        "sha256": "f97dc472b92d5230baefa5d7f5bb312ba4cf37a4bba2290399acc6d919cb1302",
+        "bytes": 1135
+      },
+      {
+        "id": "science-review/COMPARISON.md",
+        "sha256": "5c859fad32dcf70c7eac952868eff474c30f6529a7891a9fefe41a79cd7f1b90",
+        "bytes": 6825
+      },
+      {
+        "id": "science-review/COMPARISON-results.json",
+        "sha256": "274deff246b4c2d928907c1645910b5d3549fa7d065d4945fba8b325722158dc",
+        "bytes": 8827
+      },
+      {
+        "id": "science-review/COMPARISON-SEAL.json",
+        "sha256": "6ca0d12431344481fe23ee7821980fcb3667f9fc2b6be30bdbbc35e5ea6ffe5a",
+        "bytes": 2620
+      },
+      {
+        "id": "reconstruction-review/INITIAL.md",
+        "sha256": "899bb29aa6895575eca62fcc546e14ce266df7ce23c6305dad469050f68358bb",
+        "bytes": 8122
+      },
+      {
+        "id": "reconstruction-review/initial-results.json",
+        "sha256": "d22e37c309484d42b8f5794edd41f8d3f80e44a60dc7edb77cfca56aa88b250a",
+        "bytes": 98663
+      },
+      {
+        "id": "reconstruction-review/initial-seal.json",
+        "sha256": "d535b77f98dc762a91927ef010fbfe2f1a9eda52abef365ac1f619d6141a8f1c",
+        "bytes": 628
+      },
+      {
+        "id": "reconstruction-review/COMPARISON.md",
+        "sha256": "54b0cb2de65c4f66cf7c428be9fd647ca914b474d3f43c17cabe18a64c75073c",
+        "bytes": 3581
+      },
+      {
+        "id": "reconstruction-review/comparison-results.json",
+        "sha256": "5fa117b167b6075e17cef93eadbeb0b1adb32b2ec3686b1cf0d419131db2fc08",
+        "bytes": 5542
+      },
+      {
+        "id": "reconstruction-review/comparison-seal.json",
+        "sha256": "d8f95a39588db9a82ce725a9e580492a21b920ab2a516828c8f3b110f88e7016",
+        "bytes": 522
+      },
+      {
+        "id": "INTAKE_SOURCE_CHECK.json",
+        "sha256": "6706e689cf50430699ff9d27a619774007433fa8d036906fe90f6b875887e242",
+        "bytes": 10031
+      },
+      {
+        "id": "PC_READOUT_PIN_CHECK.json",
+        "sha256": "2aac01c74682c029489fc71ffbd24780586aa063f45a51ebdff224da854daf24",
+        "bytes": 356
+      }
+    ]
+  },
+  "affected_canonical_claims": {
+    "Q1-01": "Record-relative interpretation reinforced on a distinct case; no original cohort/enclosure amendment.",
+    "Q1-03": "New response observations are a separate experiment, not the old prompt-selection setting.",
+    "Q1-04": "New component evidence does not change original historical C0m03 causal/mental attribution limits.",
+    "Q1-05": "Original Copilot continuation and saved-CI qualification unchanged.",
+    "Q1-06": "Separate new fixed-input MAT PC ablation adds program evidence, not recovery of missing historical MAT internals.",
+    "Q1-09": "New case reinforces question/meaning/unknown/parser/source boundaries; author analysis not automatically a frozen AQ3 diagnosis."
+  },
+  "release": {
+    "human_scientific_review": false,
+    "outside_human_access": false,
+    "rights_cleared": false,
+    "published": false,
+    "submitted": false,
+    "updated_manuscript_build": false
+  },
+  "decision": "Close this bounded diagnostic and integrate supported mixed evidence into review. No larger paid campaign justified by this panel alone; paper synthesis, source access, human scrutiny and comparative significance remain.",
+  "recorded_deployment_label": {
+    "value": "crucis-deepseek-v4-flash-20260423",
+    "scope": "Matching request/response label, not independent provider architecture/weights identity."
+  }
+}

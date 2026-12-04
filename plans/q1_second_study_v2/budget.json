@@ -1,0 +1,55 @@
+{
+  "schema": "q1.uncertainty_boundary.budget/v2",
+  "date": "2026-11-26",
+  "tickets": [
+    "DLV-06",
+    "DLV-08",
+    "DLV-09",
+    "DLV-10",
+    "DLV-11"
+  ],
+  "status": "proposed;no authority",
+  "currency": "USD",
+  "input_cap": 16384,
+  "completion_cap": 4096,
+  "input_price_ceiling_USD_per_million": "2",
+  "output_price_ceiling_USD_per_million": "10",
+  "per_physical_send_reservation_microUSD": 73728,
+  "sends": {
+    "pilot": 192,
+    "main": 576,
+    "protected": 1116,
+    "total": 1884
+  },
+  "reservations_microUSD": {
+    "pilot": 14155776,
+    "main": 42467328,
+    "protected": 82280448,
+    "total": 138903552
+  },
+  "phase_caps_microUSD": {
+    "pilot": 15000000,
+    "main": 45000000,
+    "protected": 85000000
+  },
+  "unallocated_microUSD": 5000000,
+  "hard_cap_microUSD": 150000000,
+  "remaining_after_worst_case_microUSD": 11096448,
+  "actual_deployment_prices_confirmed": false,
+  "price_basis": "admissible rate ceiling including applicable premiums; not a providerquote; no discountsassumed",
+  "native_cycle_sends": 0,
+  "automatic_retries": 0,
+  "full_matrix_generation_included": true,
+  "full_automatic_orchestrator_included": false,
+  "cloud_rental_allowed": false,
+  "other_paid_tools_allowed": false,
+  "predecessor_liabilities_must_fit_approved_account": true,
+  "approval_recommendation": "qualification/offline guards +pilot phase only first; main/challenge require concreteauthority andscientificgate; no executionbythisdesignapproval",
+  "superseded": "old optional$25/160send envelope isNOT reused",
+  "reader_work": "availableinapp only underdeclaredrole/batchcaps; no externalLLMdispatch",
+  "rate_reference": {
+    "url": "https://openai.com/api/pricing/",
+    "accessed": "2026-11-26",
+    "note": "standardcurrentmodelrates used only as context; actualnativeendpoint/revisionunqualified"
+  }
+}

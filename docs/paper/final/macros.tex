@@ -1,0 +1,11 @@
+\usepackage{tikz}
+\usepackage{float}
+\usetikzlibrary{arrows.meta,positioning,fit}
+\definecolor{auditblue}{RGB}{32,88,130}
+\definecolor{auditred}{RGB}{156,63,45}
+\input{numbers}
+\makeatletter
+\newcommand{\nm}[1]{\@ifundefined{nm@#1}{\PackageError{numbers}{Undefined number #1}{Run check.py}}{\csname nm@#1\endcsname}}
+\makeatother
+\newcommand{\editionnote}{Research draft: not submitted or published.}
+\setlength{\emergencystretch}{1em}

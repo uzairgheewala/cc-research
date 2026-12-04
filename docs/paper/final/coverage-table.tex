@@ -1,0 +1,21 @@
+\begin{table}[H]
+\caption{Assigned task identities by product and lane. These are execution
+obligations, not counts of independent datasets or successful graph outputs.
+All core contrasts use the same \nm{core_input_datasets} datasets. A dash denotes
+no assignment in that cell.}
+\label{tab:coverage}
+\centering\small
+\begin{tabular}{l@{\hspace{1.2em}}r@{\hspace{1.2em}}r@{\hspace{1.2em}}r@{\hspace{1.2em}}r}
+\toprule
+Product & Core & Harder & Measured & Frontier\\\midrule
+Copilot, delivery & \nm{tasks.copilot_delivery.core} & --- & --- & ---\\
+Copilot, stock & \nm{tasks.copilot_stock.core} & \nm{tasks.copilot_stock.harder} & \nm{tasks.copilot_stock.measured} & \nm{tasks.copilot_stock.frontier}\\
+MATMCD Azure & \nm{tasks.matmcd_azure.core} & \nm{tasks.matmcd_azure.harder} & --- & ---\\
+PC & \nm{tasks.pc.core} & \nm{tasks.pc.harder} & \nm{tasks.pc.measured} & \nm{tasks.pc.frontier}\\
+FCI & \nm{tasks.fci.core} & \nm{tasks.fci.harder} & \nm{tasks.fci.measured} & \nm{tasks.fci.frontier}\\
+GES & \nm{tasks.ges.core} & \nm{tasks.ges.harder} & \nm{tasks.ges.measured} & \nm{tasks.ges.frontier}\\
+GIES & \nm{tasks.gies.core} & \nm{tasks.gies.harder} & \nm{tasks.gies.measured} & \nm{tasks.gies.frontier}\\\midrule
+Total & \nm{tasks.core} & \nm{tasks.harder} & \nm{tasks.measured} & \nm{tasks.frontier}\\
+\bottomrule
+\end{tabular}
+\end{table}

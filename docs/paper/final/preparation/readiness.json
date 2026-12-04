@@ -1,0 +1,169 @@
+{
+  "schema": "q1.methods.incorporation_readiness/v1",
+  "tickets": [
+    "DLV-06",
+    "DLV-11"
+  ],
+  "date": "2026-11-25",
+  "state": "ready_for_bounded_methods_incorporation_with_release_holds",
+  "manuscript_state": "unchanged first draft; accepted corrections pending incorporation",
+  "scientific_release": false,
+  "icml_competitiveness_assessed": false,
+  "native_experiments": 0,
+  "paid_external_model_dispatches": 0,
+  "prepared_source_turns": 6,
+  "fresh_reviewer_turns": 3,
+  "review_scope": "methods incorporation readiness, not full paper grading or calibration",
+  "reviewed_manifest_sha256": "6ed3c71a58e1e176a74af1461ef6741126f28a48520bff42447c456b4f7f156b",
+  "repaired_manifest_sha256": "7b242b88813d12e81377fc52a10098fa92464f00ec7a40c1c538c28279de4c5c",
+  "independent_recheck_of_repairs": "pending",
+  "reviews": {
+    "methods": {
+      "findings_sha256": "90b518aa01658e8dafe12b1faa027f838f20574a813c842acbe0c4ca2f04d5aa",
+      "review_sha256": "75c9c8b64f0f6a695de06290aac5d04e411da8f10f657412be9f257ba26c935e"
+    },
+    "software": {
+      "findings_sha256": "7d0145221d68a3e949e217832508152de075d5a273991857bc8605ffcca55c97",
+      "review_sha256": "24c0478359558d557e1d967601b1b2391079c05306c6b37e0794a0e8a917e9ab"
+    },
+    "novelty": {
+      "findings_sha256": "0ea6ea6d8793f4aa2d7b12d6db16a327ec5c9585849b90db447581622c546d2c",
+      "review_sha256": "ae698d86c97b18ed48852f662c65469b097c71ee3ea45b80a746a485fb8aecbb"
+    }
+  },
+  "workbench_snapshots": {
+    "initial_review_snapshot": "fd82ca256c1d20acc4ffa418d0b42a6ac00dd0615c83a1078a77a3a2cca19615",
+    "root_repair_snapshot": "7cc4c714565c660261e5bcbdbbf7b7e6faf94a6a467313075ec25a6f2b46ca9d",
+    "snapshot_members": [
+      24,
+      24
+    ],
+    "storage_scope": "Typed immutable declared-membership snapshots of raw review artifacts, not a validated complete Finding/Adjudication claim graph.",
+    "time_basis": "unknown; no invented observation timestamp"
+  },
+  "semantic_challenges": {
+    "tickets": [
+      "DLV-06",
+      "DLV-11"
+    ],
+    "scope": "root-authored deterministic software regression challenges; not reviewer calibration, blind testing or scientific premise validation",
+    "results": [
+      {
+        "case": "sound",
+        "expected": "pass",
+        "returncode": 0,
+        "final_error": null,
+        "manifest_rehashed_after_mutation": false
+      },
+      {
+        "case": "duplicate_case",
+        "expected": "reject",
+        "returncode": 1,
+        "final_error": "ValueError: comparison dataset frame",
+        "manifest_rehashed_after_mutation": true
+      },
+      {
+        "case": "headline",
+        "expected": "reject",
+        "returncode": 1,
+        "final_error": "ValueError: headline delivery_benefit.lower",
+        "manifest_rehashed_after_mutation": true
+      },
+      {
+        "case": "original_matrix",
+        "expected": "reject",
+        "returncode": 1,
+        "final_error": "ValueError: original stage all_cycle_matrix_changes",
+        "manifest_rehashed_after_mutation": true
+      },
+      {
+        "case": "suffix_target",
+        "expected": "reject",
+        "returncode": 1,
+        "final_error": "ValueError: suffix target",
+        "manifest_rehashed_after_mutation": true
+      },
+      {
+        "case": "received_array",
+        "expected": "reject",
+        "returncode": 1,
+        "final_error": "ValueError: received array differs from source projection",
+        "manifest_rehashed_after_mutation": true
+      },
+      {
+        "case": "oracle_input",
+        "expected": "reject",
+        "returncode": 1,
+        "final_error": "ValueError: candidate fields",
+        "manifest_rehashed_after_mutation": true
+      },
+      {
+        "case": "omitted_comparison",
+        "expected": "reject",
+        "returncode": 1,
+        "final_error": "ValueError: comparison frame",
+        "manifest_rehashed_after_mutation": true
+      }
+    ],
+    "pass": true
+  },
+  "condition_records": 360,
+  "datasets": 30,
+  "exact_cohort_contrasts": 6,
+  "complete_suffix_pairs": 11,
+  "unresolved_common_settings": 5,
+  "saved_vector_replays": 16,
+  "admission_observations_reconstructed": 19,
+  "missing_projected_input_hashes": 8,
+  "historical_replay": {
+    "actual_stage_and_endpoint_reconstruction_matches_retained_receipt": true,
+    "checkpoint_numerical_source_recheck": true,
+    "causalbench_receipt_reuse": {
+      "tickets": [
+        "DLV-06",
+        "DLV-11"
+      ],
+      "retained_receipt_sha256": "f9039c9be0d5829918d0c98e65b3455b975b06e6925bfe896b2db0be21181111",
+      "arrays": [
+        {
+          "cell_line": "k562",
+          "bytes": 414727664,
+          "sha256": "513d763a466efcbeb9cdd30f219c6162e857035d3af1e7f574dbb7103764c57a",
+          "matches_all_receipt_array_pins": true
+        },
+        {
+          "cell_line": "rpe1",
+          "bytes": 259094712,
+          "sha256": "a1f728261be13972e6739345dc70db6dde10e6248aef04fa3b2261ffec18d9ba",
+          "matches_all_receipt_array_pins": true
+        }
+      ],
+      "reused_evaluations": 86,
+      "new_evaluator_calls": 0,
+      "native_calls": 0,
+      "raw_h5ad_preprocessing_replayed": false,
+      "qualification": "Compatible retained filtered-array replay; this pass verified bytes and did not rerun all evaluations. Initial check used wrong receipt field cell instead of line and failed; repaired selector, no source changes."
+    }
+  },
+  "files": {
+    "ADJUDICATION.md": "85974bd6832e1cbfbb469150a026dd28433f3317cf7bb41382e519eda0e7fddf",
+    "admission.py": "0c4b38752692aa862ae79868d822c676cb5a80d0de03abeaa498fb9b8ad0288a",
+    "check.py": "94a0aa45409d569558b47caca6cb3a02fc53e95a520907690642550241ef9a3e",
+    "HISTORICAL.md": "dedf7848c7d1a767c0eca86a7234e4cb50c8b39769c5e2fa58719900e6aeb869",
+    "INCORPORATION_PLAN.md": "5543b94b231801c9fc2e61507c81cec55f9fe4f025a1654b7625bdbaa9c59e42",
+    "METHODS.md": "759e39537d37a14a12eeb2fd6eb0c6017e1d3e53dd24ede09cb903eb849edf90",
+    "prior-work.json": "c7b96288fff5763dfd594f72f739180733d50bb24b638342de819e52cb67465d",
+    "README.md": "25916f5820c7ec44a4a0c62b748dd3f5eecebb9a8e4cae5651cfbd34f89afe74"
+  },
+  "release_holds": [
+    "Actual generator/input implementation closure",
+    "Qualified received-basis inventories and four no-answer utility closures",
+    "Unavailable served model snapshots and MAT intermediate states",
+    "Audience and redistribution review",
+    "Independent challenge of repaired capsule and amended scientific claims",
+    "Manuscript incorporation, complete reader/visual/build review and human scientific approval"
+  ],
+  "new_pdf": false,
+  "bindings_scope": "Historical preparation milestone at commit1c9e5a4; current reconstruction and manuscript supersede it. See ../VALIDATION.json and ../REVIEW.md.",
+  "superseded_for_current_revision": true
+}

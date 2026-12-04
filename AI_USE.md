@@ -112,3 +112,309 @@ correctness, independence of simulated reviewers or whole-paper native replay.
 See `docs/paper/q1/POST_SUBMISSION_AUDIT.md` and the archive's review receipts for
 the precise remaining checks. The author confirmed submitting the report and combined code ZIP. The
 submission record identifies the local artifacts and the level of confirmation.
+
+## Final-report preparation update — 25 November 2026
+
+AI assistance now also covers the first full-Q1 report and shorter conference
+candidate, reconstruction of the new assigned-cohort and mechanism evidence,
+reference-model derivations, runtime/delivery qualification, a closest-work
+comparison and three fresh-context methods-readiness reviews. Three source
+preparation agents worked for two turns each with author/source context. They
+are not counted as blind manuscript reviewers. Later fresh reviewers received
+sanitized, version-bound packets and separately investigated causal/statistical
+methods, experimental/software reconstruction, and novelty/combined significance.
+
+The author directed the scope and approved autonomous preparation. AI did not
+supply new human scientific approval, native experimental outcomes or a calibrated
+acceptance forecast. The reviewers shared a model family and disclosed missing
+raw evidence and unavailable served-model versions. Their findings led to a
+stronger portable checker, recovery of the actual bounded admission rule,
+narrower interpretation requirements and a methods-incorporation plan. Root
+software regressions are separate from independent reviewer calibration. The
+campaign's call-accounting ambiguity is recorded in its adjudication, rather
+than describing every reviewer as uniformly budget-compliant.
+
+Selected pages of **Continue W2 audit protocol** and **Audit commit workflow and
+repo** were directly retrieved for this update. This is bounded access to those
+two conversations, not recovery of every historical message. The following
+additional important excerpts were verified against user messages; snippets are
+verbatim, with only the first sentence used for the dossier instruction:
+
+> “Great yes, let’s walk through the complete E1 and E2 examples with the exact information packets, common state, Native boundaries, references and measurements, then close the remaining contract choices and proceed to the bounded build”
+
+> “Great yes, let’s walk through the eight mechanism dossiers with concrete examples, what we can soundly claim in the Q1 paper, what remains unresolved, and exactly how each finding informs what we should build and test in Q2.”
+
+> “Ok great let's prepare a self-contained kickoff prompt for the separate Codex project to extract the generic tools without carrying over private IP, build the reviewer system, and use the Crucis paper as the first test case”
+
+These prompts explain the example-led design, bounded implementation and review
+process without exposing private tooling or unrelated records. The final-report
+methods package records its exact validation scope. No new native/model campaign
+or paid external dispatch was performed for this update. AI model calls made
+inside the studied causal-discovery systems remain a separate experimental role.
+
+## Methods-incorporated draft and review update — 25 November2026
+
+The author approved incorporating the methods into both editions and running
+fresh scientific/readability review and builds before an ICML assessment. AI
+assistance included source-model/support derivations, a versioned historical
+registry bridge, bibliography/version checks, manuscript and figure revision,
+portable reconstruction code and archive/build inspection. Two author-side
+source-preparation turns were separate from seven fresh-context scientific,
+software, novelty/synthesis, main-reader, appendix-reader and challenge turns, including a separately budgeted interpretation check.
+
+Important current instruction: “proceed autonomously with incorporating all the
+methodological detail and fixes into both drafts, then run the fresh scientific
+and readability reviews and builds before giving me a grounded assessment of
+ICML competitiveness.”
+
+Reviewers received sanitized draft-bound packets without previous verdicts or
+author defenses. Actual findings exposed a packet dependency error, a grammar
+mismatch in an independent code reconstruction, stale CI-vector metadata and
+closer prior-work overlap. They also identified contrast/unit/branch-label and
+appendix-navigation problems. The original failures, no-findings, amendments and
+access ceilings were retained. Fresh challenge checked the repaired commands,
+admission logic, graph accounts and historical rule; root build/page inspection
+is labeled separately. Shared model/corpus/tool correlation and unexposed served
+versions remain. This was internal author-side critique, not human independent
+validation or an ICML committee review. No acceptance probability was inferred.
+
+No new native/model campaign or paid external dispatch was run for this writing
+revision. The checkpoint lock and original six cohort bounds were preserved.
+Final human scientific approval, source-rights and audience-complete empirical
+reproduction remain explicit obligations. The original AI_USE sections retain
+historical task and important-prompt records; this update does not claim a
+complete verbatim transcript inventory or undocumented human verification.
+
+
+## Q1 strengthening design — 25 November 2026
+
+The author asked to distinguish recoverable evidence, new Q1 experiments and
+work that would effectively implement Q2, requiring a reasoned case for material
+scientific value before spending. AI inspected the existing evidence/claim and
+Q2 scope, checked selected primary prior work, verified retention of selected
+source pins and independently calculated illustrative sizing bounds. Two fresh
+in-app proposal challenges addressed the Q1/Q2/novelty boundary and statistics.
+The resulting plan makes the strongest same-information comparison a local gate
+before any paid scaling. It is a proposal, not a new study result or a guarantee
+of competitiveness; no native/provider experiment, manuscript change or human
+outreach occurred. New budgets, data scopes and scientific freezes remain explicit.
+
+## Q1 checker and audience preparation — 25 November 2026
+
+The author asked to “proceed autonomously with the checker fixes and fresh
+independent tests, prepare the outside reproduction and human review packets”.
+AI implemented new-version receiving, route and source-pin contracts, preserved
+older failures and tested exact mathematical controls. A fresh-context constructor
+received only a scientific/input specification before generating a sealed
+challenge; later code inspection found a shared malformed-covariance parser
+failure, which was repaired and retained as exposed regression. A separate
+primary-source investigation assessed the surviving contribution. Packet
+preparation and a fresh detached reconstruction reader were separate roles;
+neutral human first-pass evidence and author comparison material are separated.
+
+Testing includes full output/rejection comparison, affected unit tests, structural
+DAG branch tests, detached standard-library execution and repository staged-tree
+gates. Counts, actual defects and limits are in analysis/q1_checker_v4/VALIDATION.json
+and docs/paper/final/Q1_GAP_INVESTIGATION.md. The contexts share a model and tools;
+preparation is not completed human review or independent-laboratory validation.
+No new native/provider study, paid dispatch, outreach or public release occurred.
+Original cohort/checkpoint numbers and manuscript builds were preserved. Human
+scientific judgment, rights/access and any material study budget remain explicit.
+
+## Corrected-prompt review integration — 26 November 2026
+
+Important author instruction: "integrate the supported findings into the Q1
+review with exact source bindings, retaining adverse outcomes and earlier
+failures/missingness." AI inspected the closed diagnostic and related records,
+prepared a neutral all-chain packet and separate scientific/reconstruction
+initial and author-comparison stages. It checked source pins and selectors,
+clarified D/T versus stronger graph/order premises, preserved mixed and malformed
+format outcomes, and assessed the remaining combined-contribution argument.
+The reconstruction context accidentally saw one raw chain's author assessment
+after deriving counts; that access deviation is preserved. Same-model contexts
+and conditional references remain limits; no human validation is asserted.
+No new paid/provider/Native execution or Q2 policy work occurred in the paper
+review. Manuscript/number/source registries and prior builds were unchanged.
+
+## Both-edition diagnostic integration and review — 26 November 2026
+
+Important author instruction: "proceed autonomously with integrating this into
+both drafts, updating the evidence and review packets, then running fresh
+scientific and readability reviews and builds."
+AI implemented a portable diagnostic projection/checker, final-only number/source
+bindings, shared manuscript explanations, all-outcome tables and a figure of
+separate observed links. It retained original cohort/checkpoint and study cutoffs.
+No new native fit, paid response or Q2 policy implementation occurred here.
+
+Fresh in-app scientific and reconstruction initial contexts examined raw responses,
+mathematical assumptions, transport dependencies and scoped calculations. They
+caught an actual stage-temperature reporting error, corrected through separate
+bindings and rechecked. Reader critique prompted a figure-spacing fix, a D/T
+definition and clearer synthesis. Root disclosed another reviewer's finding to
+the first reader before sealing; that access deviation remains recorded and
+a separate fresh final reader received no verdicts/defenses. Its census-pointer
+finding was corrected and checked in a later amendment stage. A proposed
+bibliographic correction was declined against pinned primary metadata rather
+than accepted merely to satisfy a reviewer.
+
+Validation included thirteen author contract/mutation cases, independent-context
+raw reconstruction, both detached sourceZIP builds, all45 PDF pages inspected
+with raster-bound reuse after the pointer repair, exact-index gates and preserved
+hooks. These checks do not independently validate every original premise,
+distribution rights, human scientific review or ICML competitiveness. All review
+contexts share model/tool dependence. No acceptance probability was inferred.
+The human author sets direction and approves scientific/disclosure decisions;
+final human scientific approval remains pending.
+
+## Combined-contribution and presentation challenge — 26 November 2026
+
+Important author instruction: "judge ICML competitiveness again" and
+"Challenge the combined contribution and presentation."
+AI retrieved current official ICML2027 guidance and selected primary literature,
+froze the unchanged draft and a neutral evidence packet, and ran two fresh
+in-app initial reviews. One examined the combined scientific increment against
+close work; the other sealed a main-only reading before inspecting appendices
+and sources. Root sealed its own author-exposed assessment before reviewer
+verdicts, then adjudicated findings rather than averaging scores.
+
+The challenge preserved valid scoped findings while distinguishing R's changing
+support criterion, missing mechanism state, practical transfer evidence and
+presentation needs. A small existing condition-projection check supplied an
+unchanged-answer illustration; an initial missing-semantic-record error was
+corrected without imputing a native answer. No manuscript/registry/PDF edit,
+new native/model study, paid external-model dispatch or Q2 policy work occurred.
+Existing compatible build checks were reused; required staged-tree and hook
+checks apply to the documentation commit. Public searches were capped and
+selected reading was not an exhaustive literature review. Contexts share models,
+tools and framing; no human validation or acceptance probability is claimed.
+
+## Q1 refinement planning — 26 November 2026
+
+Important author request: "work out a plan" to refine the drafts and resolve
+remaining challenges. AI inspected current instructions, challenge findings,
+previous plans and reusable-tool/calibration scope, then prepared a proposed
+remaining DAG with bundle outputs, acceptance evidence, ownership, parallel work
+and conditional study/release gates. Structural checks cover dependencies,
+finding coverage, conditional study authority and unchanged input pins.
+No manuscript, registry or PDF changed; no new study or reviewer dispatch ran.
+Planning is not execution or scientific acceptance. Existing compatible evidence
+checks remain reusable, with actual scope and limits preserved.
+
+## Q1 refinement execution — 26 November 2026
+
+Important author instruction: "Proceed autonomously through the evidence,
+drafting, review and build work, then bring me both updated drafts and a
+grounded decision on whether we need another Q1 study. And no outside scrutiny
+will be taking place."
+
+AI-assisted author tasks reconstructed existing answer/warrant transitions,
+built a standard-library worked audit, checked current close primary work and
+rewrote the course and condensed drafts. The work clarified designated-record
+warrant versus actual component visibility, preserved the original results,
+and kept adverse and missing outcomes. New numerical bindings and claim IDs
+are final-report amendments, not changes to the submitted checkpoint.
+
+Separate internal reviewers assessed scientific assumptions and statistics,
+closest work and the combined contribution, software/evidence reconstruction,
+main-first reading and the course/appendix walkthrough. Their initial responses
+were sealed before author feedback or other verdicts. Three contexts were new;
+two retained only an earlier unrelated synthetic calibration. Role-specific
+synthetic defect and sound controls, and a later ambiguity challenge, tested
+detection and restraint at those narrow scopes. Shared model/tool dependence
+remains; these are author-side AI reviews, not outside scientific validation.
+
+The reviews identified a selected-export manifest failure, diagram overlap,
+ambiguous presence/truth wording, a rendered command-glyph problem and an
+incorrect template submission notice. Exact findings, failures, amendments and
+verification scopes are retained. An initial packet wildcard also included old
+workflow files; reviewers reported filename/hash or mechanical-scan access
+without reading verdict contents. The replacement uses an explicit input
+allowlist. Passing reconstruction does not authenticate every original source
+premise or clear evidence-distribution rights. This work adds no native fit,
+source draw, paid model dispatch, external review or Q2 policy implementation.
+
+The author chose the research direction, authorized the work and excluded
+outside scrutiny. AI critique and successful local builds do not establish
+human validation, a general repair method or an ICML acceptance probability.
+
+## Q1 completion, passive-auditor repair and boundary evidence — 27 November 2026
+
+The author approved a bounded local completion path: source consolidation,
+passive-auditor/reference repairs, a finite packet-only qualification, redrafting,
+internal review and inspected builds. This phase does not authorize new provider
+experiments, Native fits, outside scrutiny or Q2 policy development. Earlier
+separately authorized A/B execution is a different completed phase.
+
+AI assisted the scientific interpretation of that completed study, explicit
+projection/checker preparation, primary-source comparison and reconstruction
+documentation. The passive procedure repair distinguishes what a record warrants
+from an unknown historical event. Separate contexts constructed a finite panel,
+challenged its references before outputs, and later adjudicated observed key
+disagreements. Original keys/results remained unchanged. The fresh panel also
+exposed ambiguous or missing reference premises; it must not be reported as a
+clean pass by replacing its original score after seeing the results. The
+postoutput challenger disclosed exposure beyond its intended selected accounts.
+
+The boundary comparison retains its selective-response improvement alongside
+the simpler suppression baseline, positive/negative controls, blanket-abstention
+losses and inherited graph failures. Private or historical Native scientific
+premises are not independently authenticated by portable projection checks.
+Some bare Unknown annotations remain disputed; no model mental state is inferred.
+
+Important instruction provenance:
+
+- Direct author approval in this paper chat, recorded in the completion authority:
+  “Great, I approve R0–R7. Proceed autonomously through the repairs, qualification,
+  redrafting, reviews and builds, making local commits along the way. Then once
+  it's all done bring me both updated drafts.”
+- The completed study authority records the author’s separate instruction:
+  “I approve of all of it including the later A execution and B paid approval”.
+  This is an excerpt retained by the study, not an independently recovered full
+  transcript of every related chat.
+- The assistant-authored design dispatch began: “Prepare one coordinated
+  DESIGN-ONLY package for two separate Q1 modules: A, frozen-rule auditor
+  validation; B, a narrow fixed-explanation response-contract comparison.”
+  It was a preparation specification, later superseded only within the author’s
+  separate execution approval. It is not presented as an original human prompt.
+
+The private assistance workbench is described by function: evidence indexing,
+versioned claim/review packets, bounded execution accounting and release checks.
+Its implementation, private identifiers and unrelated records are excluded.
+The author determines direction, scope and scientific/editorial choices and is
+responsible for the final content. This does not mean every line was manually
+written or independently inspected by a human. No mentor authorship, outside
+review, independent-model corroboration or acceptance probability is claimed.
+
+This completion-phase disclosure is finalized against the release’s actual
+review/build receipts. A local successful check does not imply original raw
+source access, lawful distribution or final author submission. Historical task
+families and unavailable exact model versions/prompts remain disclosed above;
+this is not a claim of a complete verbatim chat archive.
+
+The completion review used seven fresh internal roles, with separate synthetic
+defect/restraint exercises before manuscript access. AI-assisted follow-up
+recovered existing numeric reference/constraint/graph objects for detached
+derivation, tightened adopted registry-metadata checks, repaired event-read
+qualification for latent-motive warrant, and corrected a rendered diagram.
+Original test scores and reference-key problems were retained; exposed repairs
+were not relabelled fresh validation. Actual tests, review access, failures and
+build inspections are bound by the current release records. This work involved
+no new scientific dataset, native learner fit, provider response or spending.
+
+## Final repository readiness and publication (4 December 2026)
+
+AI assisted the repository audit, clean-checkout reproduction tests, source and
+disclosure integration, documentation and CI repairs, result maps and publication
+verification. The author explicitly instructed:
+
+> “proceed onward with all these detailed implementations and publications so
+> that the repo is essentially all green and just waiting for the final PDF”
+
+A pristine export revealed that the read-only calculation check expected ignored
+generated TeX. Explicit initialization creates missing outputs but rejects
+existing discrepancies; adopted scientific records and checkpoint values remain
+unchanged. New tests exercise first-run success and non-overwrite failures.
+Internal review and exact-commit gates qualify their own scope, not original
+provider records or causal truth. The revised Overleaf source/PDF is pending and
+must be bound separately. No new paid/native scientific run or submission is
+part of this code-release work.

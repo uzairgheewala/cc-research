@@ -1,0 +1,489 @@
+{
+  "schema": "q1.refinement.plan/v1",
+  "version": 1,
+  "date": "2026-11-26",
+  "tickets": [
+    "DLV-06",
+    "DLV-11"
+  ],
+  "state": "proposed_not_executed",
+  "baseline_commit": "da2526c44b14fc7256edd3db1dffeb719b42b449",
+  "baseline_pins": {
+    "ICML_CHALLENGE_2026-11-26.md": "bd14b79cb88d01523e10516878eb8104fe199c3072e4b091871ae16822ab9f88",
+    "ICML_CHALLENGE_2026-11-26.json": "49a8ae9f8fd61a5fbcaa7827ca948ffbaf61fec259c39f8e80b729e0e8f7a022",
+    "VALIDATION.json": "f285a1acf1c844a432b2f90b9a3d6145903be5a98206eb82ba04a5814e938577",
+    "claims.json": "9b2d6371ce8eecc75d239a0fe2a5b9642caacdf9ba957ffacf1d1263daf8766d",
+    "numbers.json": "96c7fcec4bbe7a93b1b8dee0f4ad7dfdcc6f8794252ff0c8531a3a007797a2e3",
+    "sources.json": "c1267934ed65f382e76a734cd28f8d27366ce0142eb842044a5ddf9dd2d83602",
+    "cohort.json": "31a7ba4079670a8fe4ab6041747787270a2a3b65815bffdd8f045cad01938dc9",
+    "coverage.json": "8e8021443605d1f46a6271713050b266f77c11eb7068be1cbb2c2b64eea6e492",
+    "suffixes.json": "09eb63714f59da137a4e5032895fdbca7e55399330c845ad4882e424aa218120",
+    "diagnostics.json": "b028fe559998d988a274b4f43642475e7fbf9ecb88de49f46667870c5fcdec8c",
+    "manuscript.tex": "8e33cb47e9613484855bd93f1c84e5ae190bd2b933a0fd78de4b1a14832fb4bf",
+    "abstract.tex": "3a90cebddc64a58ae1c15d8654881815ef3a1000650709ad103e8f58232bba51"
+  },
+  "plan_markdown_sha256": "41a124071bb4b9cc5057714343ce29510bc9c1819303e7c0f9c86ff7d5d25654",
+  "nodes": [
+    {
+      "id": "freeze",
+      "depends_on": [],
+      "owner": "paper",
+      "execution_status": "not_started",
+      "condition": "always",
+      "inputs": [
+        "current draft/review/evidence identities"
+      ],
+      "outputs": [
+        "baseline and claim obligations",
+        "ownership and job budgets"
+      ],
+      "must_show": [
+        "old results and builds pinned",
+        "original framework/auditor/multi-system goals retained"
+      ]
+    },
+    {
+      "id": "records",
+      "depends_on": [
+        "freeze"
+      ],
+      "owner": "paper with bounded study-owner recovery",
+      "execution_status": "not_started",
+      "condition": "always",
+      "inputs": [
+        "condition/source/cutoff records"
+      ],
+      "outputs": [
+        "paired C/T/W transition account",
+        "qualification and discrepancy ledger"
+      ],
+      "must_show": [
+        "assigned frame and weights preserved",
+        "truth/target/reference identity verified",
+        "missing versus No versus noncommitment retained",
+        "joint feasibility preserved; no unique causal attribution",
+        "original bounds reproduced or explicit conflict raised"
+      ]
+    },
+    {
+      "id": "positioning",
+      "depends_on": [
+        "freeze"
+      ],
+      "owner": "paper literature author",
+      "execution_status": "not_started",
+      "condition": "always",
+      "inputs": [
+        "pinned primary versions and relevance leads"
+      ],
+      "outputs": [
+        "passage-level overlap matrix",
+        "strongest rival and residual question"
+      ],
+      "must_show": [
+        "new close leads read at required methods depth",
+        "bounded search gaps visible",
+        "specific empirical/protocol increment",
+        "no required unique inference superiority"
+      ]
+    },
+    {
+      "id": "access",
+      "depends_on": [
+        "freeze"
+      ],
+      "owner": "paper preparation; human disclosure authority",
+      "execution_status": "not_started",
+      "condition": "always",
+      "inputs": [
+        "existing restricted exports and claim obligations"
+      ],
+      "outputs": [
+        "recipient/artifact rights map",
+        "updated neutral packet and manifests"
+      ],
+      "must_show": [
+        "only changed dependencies repackaged",
+        "all nested inventories verified",
+        "external sharing not implied by preparation"
+      ]
+    },
+    {
+      "id": "worked_audit",
+      "depends_on": [
+        "records"
+      ],
+      "owner": "paper integration author",
+      "execution_status": "not_started",
+      "condition": "always",
+      "inputs": [
+        "qualified retained case and controls"
+      ],
+      "outputs": [
+        "portable example and outputs",
+        "human-versus-computed operation map",
+        "main visual specification"
+      ],
+      "must_show": [
+        "extracted operation works without private paths or source imports",
+        "sound and unresolved controls retained",
+        "changed bindings rejected",
+        "research consumer distinguished from registered core"
+      ]
+    },
+    {
+      "id": "combined_argument",
+      "depends_on": [
+        "records",
+        "positioning",
+        "worked_audit"
+      ],
+      "owner": "paper",
+      "execution_status": "not_started",
+      "condition": "always",
+      "inputs": [
+        "qualified findings and comparison matrix"
+      ],
+      "outputs": [
+        "combined claim/dependency map",
+        "information-view account",
+        "equal-information comparison"
+      ],
+      "must_show": [
+        "different information views not mislabeled method comparisons",
+        "parity recorded honestly",
+        "component-removal inference specified",
+        "unobserved joins and original ambitions retained"
+      ]
+    },
+    {
+      "id": "drafts",
+      "depends_on": [
+        "combined_argument"
+      ],
+      "owner": "paper single canonical writer",
+      "execution_status": "not_started",
+      "condition": "always",
+      "inputs": [
+        "adopted argument and figures"
+      ],
+      "outputs": [
+        "expanded report revision",
+        "ICML revision",
+        "reviewed final-only numerical amendments if needed"
+      ],
+      "must_show": [
+        "shared facts/IDs/derivations; different editorial emphasis",
+        "worked operation and two question-driven cases",
+        "all figures/values source-bound",
+        "honest limits and page/template checks"
+      ]
+    },
+    {
+      "id": "review",
+      "depends_on": [
+        "drafts"
+      ],
+      "owner": "fresh reviewers; root adjudication/build",
+      "execution_status": "not_started",
+      "condition": "always",
+      "inputs": [
+        "frozen new drafts and sanitized evidence"
+      ],
+      "outputs": [
+        "sealed initial reviews",
+        "adjudications and targeted rechecks",
+        "reviewed matching PDF/sourceZIPs"
+      ],
+      "must_show": [
+        "all seven investigation areas covered or explicitly open",
+        "main-only reader pass precedes supporting material",
+        "five scoped initial jobs default24leaf each",
+        "no earlier verdicts/defenses; related-model limits",
+        "initial/response/focused stages separated",
+        "all pages inspected; detached bundles build"
+      ]
+    },
+    {
+      "id": "human_review",
+      "depends_on": [
+        "review",
+        "access"
+      ],
+      "owner": "actual authorized humans",
+      "execution_status": "not_started",
+      "condition": "authorized_recipient_and_access",
+      "inputs": [
+        "reviewable neutral artifact and authorized recipient access"
+      ],
+      "outputs": [
+        "actual scientific/reconstruction findings",
+        "author adjudications"
+      ],
+      "must_show": [
+        "concrete sharing authorization before contact/export",
+        "actual access and expertise recorded",
+        "preparation not completed review",
+        "unchecked premises not certified"
+      ]
+    },
+    {
+      "id": "study_decision",
+      "depends_on": [
+        "review"
+      ],
+      "owner": "paper synthesis with human inputs",
+      "execution_status": "not_started",
+      "condition": "always",
+      "inputs": [
+        "evidence/review gaps and available human feedback"
+      ],
+      "outputs": [
+        "existing_sufficient or new_required or insufficient_basis",
+        "original-goal fulfillment ledger"
+      ],
+      "must_show": [
+        "judge against original ambitions",
+        "essential missing human/premise input prevents false green",
+        "specific conclusion and competing explanation",
+        "narrowing does not silently fulfill broader goal"
+      ]
+    },
+    {
+      "id": "course_package",
+      "depends_on": [
+        "review"
+      ],
+      "owner": "paper and human author",
+      "execution_status": "not_started",
+      "condition": "always",
+      "inputs": [
+        "current course requirements and reviewed evidence cutoff"
+      ],
+      "outputs": [
+        "course artifact/code guide/AI_USE",
+        "author submission decision"
+      ],
+      "must_show": [
+        "course path independent of conditional later study",
+        "no planned result presented as observed",
+        "matching reviewed source/PDF and honest scope",
+        "concrete submission authorization remains separate"
+      ]
+    },
+    {
+      "id": "study_handoff",
+      "depends_on": [
+        "study_decision"
+      ],
+      "owner": "paper proposes; study owner designs",
+      "execution_status": "not_started",
+      "condition": "study_decision=new_required",
+      "inputs": [
+        "explicit material remaining Q1 gap"
+      ],
+      "outputs": [
+        "scientific question/protocol brief",
+        "costed and bounded study proposal"
+      ],
+      "must_show": [
+        "exposure/holdout and reference qualification",
+        "controls/estimand/precision rationale",
+        "success/failure/missing criteria",
+        "concrete budget and data approval required; no launch here"
+      ]
+    },
+    {
+      "id": "study_return",
+      "depends_on": [
+        "study_handoff"
+      ],
+      "owner": "separate study owner; paper adjudicates",
+      "execution_status": "not_started",
+      "condition": "new_required AND separate_protocol_budget_approved",
+      "inputs": [
+        "separately approved protocol and actual returned artifacts"
+      ],
+      "outputs": [
+        "reviewed evidence return",
+        "supported claim/registry amendments or explicit adverse disposition"
+      ],
+      "must_show": [
+        "no Q2 policy absorption",
+        "actual execution/access failures preserved",
+        "unfavorable result allowed",
+        "not auto-executed by plan approval"
+      ]
+    },
+    {
+      "id": "icml_readiness",
+      "depends_on": [
+        "review",
+        "access",
+        "human_review",
+        "study_decision"
+      ],
+      "owner": "paper and human author",
+      "execution_status": "not_started",
+      "condition": "always",
+      "inputs": [
+        "current claims/artifacts/reviews",
+        "conditional reviewed study return"
+      ],
+      "outputs": [
+        "competitiveness reassessment",
+        "explicit release state"
+      ],
+      "must_show": [
+        "required study return present when new_required",
+        "insufficient_basis cannot release",
+        "original scientific goals and residual gaps explicit",
+        "rights/access/human and venue checks current",
+        "no acceptance probability or automatic publication"
+      ],
+      "conditional_depends_on": [
+        {
+          "when": "study_decision=new_required",
+          "node": "study_return"
+        }
+      ]
+    }
+  ],
+  "conditional_requirements": {
+    "icml_readiness": [
+      "study_decision != insufficient_basis",
+      "if study_decision=new_required then reviewed study_return is required"
+    ],
+    "study_return": [
+      "separate concrete protocol/budget/data approval",
+      "actual execution is owned by study workstream"
+    ]
+  },
+  "initial_parallel": [
+    "records",
+    "positioning",
+    "access"
+  ],
+  "later_parallel": [
+    [
+      "worked_audit",
+      "positioning"
+    ],
+    [
+      "human_review",
+      "study_decision",
+      "course_package"
+    ]
+  ],
+  "parallel_rule": "Only once prerequisites pass; pending human or rights steps do not fabricate completion or block independent work. Proposal outputs have distinct ownership. Shared registry/draft integration is single-writer.",
+  "finding_coverage": {
+    "C1": [
+      "positioning",
+      "combined_argument",
+      "worked_audit",
+      "review",
+      "study_decision"
+    ],
+    "C2": [
+      "records",
+      "drafts",
+      "review"
+    ],
+    "C3": [
+      "records",
+      "review",
+      "study_decision"
+    ],
+    "C4": [
+      "worked_audit",
+      "combined_argument",
+      "study_decision",
+      "study_handoff"
+    ],
+    "C5": [
+      "records",
+      "access",
+      "human_review",
+      "icml_readiness"
+    ],
+    "PRES-01": [
+      "worked_audit",
+      "drafts",
+      "review"
+    ],
+    "PRES-02": [
+      "drafts",
+      "review"
+    ],
+    "PRES-03": [
+      "combined_argument",
+      "drafts",
+      "review"
+    ],
+    "PRES-04": [
+      "records",
+      "drafts",
+      "review"
+    ],
+    "PRES-05": [
+      "drafts",
+      "review",
+      "course_package"
+    ]
+  },
+  "review_coverage": [
+    "causal_domain",
+    "statistics_missingness",
+    "experiment_mechanism",
+    "originality_significance",
+    "reproducibility",
+    "combined_argument",
+    "presentation"
+  ],
+  "initial_review_assignments": [
+    "science_statistics_design",
+    "closest_work_synthesis",
+    "software_evidence_reconstruction",
+    "icml_main_first_reader",
+    "course_appendix_reader"
+  ],
+  "review_limits": {
+    "initial_leaf_calls_per_job": 24,
+    "stages": [
+      "initial",
+      "author_response_adjudication",
+      "focused_material_challenge"
+    ],
+    "extra_full_round_requires": "materially changed science/evidence or new material defect",
+    "campaign_budget_custody": "Explicit separate job receipts; no silent borrowing of previous protected reserves",
+    "quality": "Actual covered investigations and access, not role names, agreement or averaged scores",
+    "fresh_calibration_required": true,
+    "calibration_scope": "Separate synthetic/public defects, sound and ambiguous controls; sealed keys, explicit misses/unsupported objections; no field sensitivity inference. Failed investigations do not count as qualified coverage."
+  },
+  "authority": {
+    "current_action": "planning and local documentation only",
+    "proposed_local_path": "existing evidence recovery, scoped checks, editorial work, in-app review and builds after plan adoption",
+    "new_native_paid_study": "requires separate concrete protocol/budget/data approval",
+    "external_messages_sharing": "requires exact recipient/artifact authorization",
+    "push_publish_submit": "separate concrete authorization"
+  },
+  "original_goals": [
+    "reusable independent audit framework",
+    "validation of the auditor",
+    "convincing combined multi-system empirical argument"
+  ],
+  "may_mark_original_goal_met_by_narrowing": false,
+  "preservation": {
+    "checkpoint": "78entries/13sources/19files unchanged",
+    "original_final_values_sources_bounds": "no silent change; discrepancy/correction and reviewed amendments only",
+    "missing_adverse_nulls": "retained",
+    "canonical_manuscript": "cc-research only",
+    "private_source_and_workbench_internals": "outside generic distributions/automatically publishable packets",
+    "q2": "new portable policy efficacy and autonomous evidence acquisition separate"
+  },
+  "reuse": {
+    "previous_receipts": "checker challenges, closed diagnostics, raw transport and prior detached builds reused only for identical inputs/scope",
+    "legacy_dag": "Earlier pending integration/build labels not commands to redo completed v3 work",
+    "implementation_status": "No declared operational or scientific gate passes merely because planned."
+  }
+}

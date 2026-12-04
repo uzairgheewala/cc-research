@@ -1,0 +1,23 @@
+% !TEX TS-program = xelatex
+% Tickets: DLV-06, DLV-11. Full course edition; checkpoint source is unchanged.
+\documentclass[12pt,letterpaper]{article}
+\usepackage{style/dsc180reportstyle}
+\newif\iffullreport\fullreporttrue
+\input{macros}
+\title{Crucis: Auditing What Causal-Discovery Systems\\ Answer, Support, and Change}
+\author{Uzair Gheewala\\\texttt{ugheewala@ucsd.edu}}
+\date{Quarter 1 final report --- draft for review}
+\begin{document}
+\maketitle
+\begin{center}\small\editionnote\end{center}
+\begin{abstract}\input{abstract}\end{abstract}
+\input{manuscript}
+\input{disclosures}
+\begingroup\small\raggedright
+\interlinepenalty=10000
+\bibliographystyle{style/dsc180bibstyle}
+\bibliography{references}
+\endgroup
+\clearpage\appendix
+\input{appendices}
+\end{document}

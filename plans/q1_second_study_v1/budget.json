@@ -1,0 +1,69 @@
+{
+  "schema": "q1.second_study.budget/v1",
+  "date": "2026-11-26",
+  "tickets": [
+    "DLV-06",
+    "DLV-08",
+    "DLV-09",
+    "DLV-10",
+    "DLV-11"
+  ],
+  "status": "proposed ceilings, no spending authority",
+  "currency": "USD",
+  "core": {
+    "physical_provider_sends": 0,
+    "provider_cost_microUSD": 0,
+    "cloud_rental_authorized": false
+  },
+  "optional": {
+    "default_enabled": false,
+    "physical_send_ceiling": 160,
+    "input_tokens_per_send": 32000,
+    "total_completion_tokens_per_send": 8000,
+    "admissible_input_price_USD_per_million": "2",
+    "admissible_output_price_USD_per_million": "10",
+    "per_send_reservation_microUSD": 144000,
+    "pilot_reservation_microUSD": 4608000,
+    "main_and_challenge_reservation_microUSD": 18432000,
+    "total_request_reservation_microUSD": 23040000,
+    "hard_cap_microUSD": 25000000,
+    "unallocated_headroom_microUSD": 1960000,
+    "price_ceiling_is_actual_quote": false,
+    "automatic_retry_allowance": 0,
+    "unknown_charges_stay_reserved": true,
+    "other_tools_or_storage_charges_allowed": false
+  },
+  "illustration_only": {
+    "model": "OpenAI gpt-5-mini (official page labels deprecated; actual native Azure deployment not qualified)",
+    "input_USD_per_million": "0.25",
+    "output_USD_per_million": "2",
+    "total_at_token_caps_microUSD": 3840000,
+    "azure_quote_confirmed": false
+  },
+  "full_mat_matrix_contrast": {
+    "main_dimensions": [
+      6,
+      7,
+      7,
+      8
+    ],
+    "tables_per_dimension": 6,
+    "calls_per_successful_chain": "2*d*(d-1)",
+    "calls_per_condition": 2040,
+    "two_conditions_calls": 4080,
+    "cost_at_conservative_price_and_token_caps_microUSD": 587520000,
+    "excluded": true
+  },
+  "rate_sources": [
+    {
+      "url": "https://developers.openai.com/api/docs/models/gpt-5-mini",
+      "accessed": "2026-11-26"
+    },
+    {
+      "url": "https://azure.microsoft.com/en-us/pricing/details/azure-openai/",
+      "accessed": "2026-11-26",
+      "result": "price placeholders; not an authenticated native account quote"
+    }
+  ],
+  "admission_rule": "reserve full per-send worst-case liability before physical send; actual bound rate including region/surcharges must fit ceilings; reject if model/transport/output accounting cannot be qualified; all local and historical aggregate liabilities must fit remaining approved account authority"
+}

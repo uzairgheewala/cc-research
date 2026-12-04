@@ -25,7 +25,8 @@ class StagedTreeGate(unittest.TestCase):
             "checks": [["{python}", "-B", "check.py"]]}), encoding="utf-8")
 
     def git(self, *args):
-        return subprocess.check_output(["git", "-C", str(self.repo), *args], stderr=subprocess.DEVNULL)
+        return subprocess.check_output(["git", "-C", str(self.repo), *args], stderr=subprocess.DEVNULL,
+                                       env=GATE.git_environment())
 
     def stage(self, value):
         (self.repo / "value.txt").write_text(value, encoding="utf-8")
@@ -62,6 +63,24 @@ class StagedTreeGate(unittest.TestCase):
         with patch.object(GATE, "git", side_effect=[b"tree", stream.getvalue()]):
             with self.assertRaises(ValueError):
                 GATE.extract_index(self.repo, self.repo / "export")
+
+    def test_hook_repository_context_is_not_inherited_by_fixture_checks(self):
+        from unittest.mock import patch
+        check = ("import os, subprocess\n"
+                 "from pathlib import Path\n"
+                 "assert not any(k in os.environ for k in ('GIT_DIR','GIT_WORK_TREE','GIT_INDEX_FILE','GIT_CONFIG_COUNT'))\n"
+                 "subprocess.run(['git','init','--bare','--quiet','fixture.git'],check=True)\n"
+                 "assert Path('value.txt').read_text() == 'good'\n")
+        (self.repo / "check.py").write_text(check, encoding="utf-8")
+        self.stage("good")
+        before = self.git("write-tree")
+        with patch.dict(os.environ, {"GIT_DIR": str(self.repo / ".git"),
+                                    "GIT_WORK_TREE": str(self.repo),
+                                    "GIT_INDEX_FILE": str(self.repo / ".git/index"),
+                                    "GIT_CONFIG_COUNT": "0"}):
+            GATE.validate(self.repo)
+        self.assertEqual(self.git("config", "--local", "core.bare").strip(), b"false")
+        self.assertEqual(self.git("write-tree"), before)
 
 
 if __name__ == "__main__":
