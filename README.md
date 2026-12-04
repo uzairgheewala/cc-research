@@ -13,6 +13,22 @@ drafts, reconstruction scope and open release conditions. These later drafts
 are separate from the submitted checkpoint; local preparation is not publication
 or a new submission.
 
+## Final Q1 code and evidence: start without model calls
+
+The [final-code guide](docs/Q1_CODE_RELEASE.md) lists supported calculations,
+inputs, environments and access limits. From a fresh checkout, run:
+
+```sh
+python -I -B tools/check_final_ci.py
+```
+
+This uses Python 3.11+ and the standard library. It checks an explicit detached
+input set, initializes only missing generated TeX, and verifies the disclosed
+calculations without a model call, private checkout or native learner fit.
+Original-source qualification and restricted native records are separate limits.
+The author is revising the final report in Overleaf: its final source/PDF binding
+is **pending**, and older locally built drafts are historical.
+
 ## Checkpoint: start without model calls
 
 The [checkpoint archive](docs/paper/q1/releases/checkpoint-2026-11-06/README.md)
@@ -57,7 +73,7 @@ tree against `manifests/baseline_a31aa7c.sha256` and aborts if a baseline file i
 
 Repository, CI and the Causal Atlas site: `docs/REPO.md`. Forking Causal-Copilot: `docs/FORK.md`.
 
-## One-time setup
+## Historical live harness setup (not needed for offline verification)
 
 Open PowerShell in this folder (`...\DSC 180A\cc-research`).
 

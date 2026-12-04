@@ -184,11 +184,26 @@ def tex_bounds():
     return '\n'.join(rows)+'\n'
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--generate',action='store_true');a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__)
+    mode=p.add_mutually_exclusive_group()
+    mode.add_argument('--generate',action='store_true',help='explicitly regenerate author TeX outputs')
+    mode.add_argument('--initialize',action='store_true',help='create missing TeX outputs; reject existing discrepancies')
+    a=p.parse_args()
     receipt=check()
-    for name,content in (('numbers.tex',tex_numbers()),('bounds.tex',tex_bounds())):
-        if a.generate:(HERE/name).write_text(content,encoding='utf8')
-        else:require((HERE/name).read_text(encoding='utf8')==content,'stale generated '+name)
+    expected={'numbers.tex':tex_numbers(),'bounds.tex':tex_bounds()}
+    if a.initialize:
+        # Check every existing file before creating any missing file.
+        for name,content in expected.items():
+            if (HERE/name).exists():
+                require((HERE/name).read_text(encoding='utf8')==content,'stale generated '+name)
+        for name,content in expected.items():
+            if not (HERE/name).exists():
+                with (HERE/name).open('x',encoding='utf8',newline='\n') as f:f.write(content)
+    for name,content in expected.items():
+        if a.generate:(HERE/name).write_text(content,encoding='utf8',newline='\n')
+        else:
+            require((HERE/name).is_file(),'missing generated '+name+'; run check.py --initialize first')
+            require((HERE/name).read_text(encoding='utf8')==content,'stale generated '+name)
     receipt['inputs']={name:sha256((HERE/name).read_bytes()).hexdigest() for name in (
         'cohort.json','numbers.json','coverage.json','suffixes.json','claims.json','sources.json','figure-data.json','diagnostics.json','diagnostic_check.py',
         'transitions.json','transition_check.py','audit-examples.json','audit_example_check.py')}

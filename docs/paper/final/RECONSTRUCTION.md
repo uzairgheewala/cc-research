@@ -91,3 +91,12 @@ time and receipt must come from the accessible submission system; this preparati
 did not verify them. Later instructor repository-ZIP and structured AI-use
 directions supersede historical checkpoint-link wording. Preparing an archive
 does not submit or authorize public upload.
+
+## First-checkout initialization
+
+Generated `numbers.tex` and `bounds.tex` are deliberately not stored in Git.
+`check.py --initialize` derives missing files from the adopted scientific records
+and refuses to overwrite any existing discrepancy. Plain `check.py` remains
+read-only and fails on missing or stale outputs. The explicit author command
+`--generate` is separate; it is not an automatic recovery for a failed check.
+This setup change does not revise a number, scientific reference or protocol.

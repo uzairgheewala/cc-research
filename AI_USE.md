@@ -400,3 +400,21 @@ Original test scores and reference-key problems were retained; exposed repairs
 were not relabelled fresh validation. Actual tests, review access, failures and
 build inspections are bound by the current release records. This work involved
 no new scientific dataset, native learner fit, provider response or spending.
+
+## Final repository readiness and publication (4 December 2026)
+
+AI assisted the repository audit, clean-checkout reproduction tests, source and
+disclosure integration, documentation and CI repairs, result maps and publication
+verification. The author explicitly instructed:
+
+> “proceed onward with all these detailed implementations and publications so
+> that the repo is essentially all green and just waiting for the final PDF”
+
+A pristine export revealed that the read-only calculation check expected ignored
+generated TeX. Explicit initialization creates missing outputs but rejects
+existing discrepancies; adopted scientific records and checkpoint values remain
+unchanged. New tests exercise first-run success and non-overwrite failures.
+Internal review and exact-commit gates qualify their own scope, not original
+provider records or causal truth. The revised Overleaf source/PDF is pending and
+must be bound separately. No new paid/native scientific run or submission is
+part of this code-release work.

@@ -21,7 +21,8 @@ premise. Outside scrutiny is excluded by the author; none is implied here.
 From this directory or the detached calculation capsule, using Python3.11+:
 
 ```sh
-python -I -B check.py
+python -I -B check.py --initialize  # first checkout: creates only missing generated TeX
+python -I -B check.py               # read-only verification
 python -I -B completion_check.py
 python -I -B qualification_check.py
 python -I -B boundary_check.py
@@ -89,3 +90,12 @@ AI assistance, important prompt provenance and human responsibility are recorded
 in the root `AI_USE.md` and report disclosure. Contexts share model/tool dependence;
 agreement is not outside corroboration or an acceptance probability. Local
 validation, public release and author submission are separate states.
+
+## First-checkout initialization
+
+Generated `numbers.tex` and `bounds.tex` are deliberately not stored in Git.
+`check.py --initialize` derives missing files from the adopted scientific records
+and refuses to overwrite any existing discrepancy. Plain `check.py` remains
+read-only and fails on missing or stale outputs. The explicit author command
+`--generate` is separate; it is not an automatic recovery for a failed check.
+This setup change does not revise a number, scientific reference or protocol.
