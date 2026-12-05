@@ -1,372 +1,470 @@
 \section{Introduction}
 \label{sec:intro}
 
-Causal-discovery systems increasingly combine statistical algorithms with
-language models that interpret data, propose constraints and review graphs.
-Causal-Copilot orchestrates algorithm selection, fitting and refinement
-\citep{wang2025causalcopilot}; MATMCD uses tool-augmented agents to construct
-causal constraints \citep{shen2024matmcd}. Their final graphs are important
-outputs, but a score against a reference cannot explain what evidence justified
-an answer or which operation made a relation survive.
+Modern causal-discovery pipelines pair statistical algorithms with large
+language models (LLMs) whose outputs directly alter the discovered graph.
+Causal-Copilot uses an LLM to select algorithms and review candidate edges
+\citep{wang2025causalcopilot}, whereas MATMCD translates agent replies into
+required and forbidden constraints for downstream discovery
+\citep{shen2024matmcd}. Because these intermediate judgments carry operational
+weight, scoring only the final graph cannot show what evidence justified an
+answer or how applied edits and constraints shaped the resulting edges.
 
-Consider a record showing that changing one variable affects another. It may
-support an effect along a path without identifying a direct edge. A system can
-therefore give a correct-looking answer for an unsupported reason. Conversely,
-a newly supplied record can justify an answer the system already gave, raising
-a warranted-answer score without changing its behavior. Even after an audit
-locates an unsupported proposal, withholding it need not remove the final
-relation: another constraint or statistical stage may preserve that relation.
+To see why, suppose the reference graph is a chain $X \to M \to Y$ with no
+direct $X \to Y$ edge, while a record shows only that intervening on $X$
+changes $Y$ as the mediator $M$ varies freely. Because that effect could travel
+entirely through $M$ or also jump directly from $X$ to $Y$, the observation
+fits both graphs and leaves the direct link unsettled. Answering \emph{No} to
+$X \to Y$ then scores as accurate even though the record did not rule that edge
+out. Similarly, if the system already guessed \emph{Yes} for $X \to M$,
+holding the remaining variables
+fixed blocks alternative paths, making that unchanged \emph{Yes} justified. However, checking record support still does not settle
+execution: a valid record can stall before reaching the model's prompt, and
+blocking an unbacked $X \to Y$ edit need not fix the final graph if a
+downstream stage or constraint preserves the false edge.
 
-We introduce Crucis as a reusable framework for making these questions
-separately inspectable in externally developed causal-discovery systems.
-An audit binds the native question and output role, the scientific reference,
-the designated evidence record, the actual observations and any controlled
-continuation. Our question is: \emph{What does the available evidence warrant,
-which authority is actually consumed, and what changes when that authority
-changes?} Workflow possession, request visibility and model use are different
-observations, rather than interchangeable meanings of ``evidence used.''
+To
+separate these effects, we introduce \emph{Crucis}, an auditing protocol
+pairing controlled evidence contrasts with stage-level reruns to link a
+pipeline's answers and record support to its applied edits and final graph
+(Section~\ref{sec:method}). Applying Crucis across Causal-Copilot and MATMCD, we test how delivering
+records shifts justified answers versus unbacked claims, and whether
+saved-state holds or an \emph{Unknown} reply option for unsettled directions
+improve graphs beyond simply dropping new negative constraints. Comparing our
+log-based auditor against an equal-input ledger then turns that same standard
+onto auditing itself, showing where omitted edit logs leave attribution open
+(Sections~\ref{sec:cohort}--\ref{sec:completion}).
 
-The paper joins three contributions. First, a qualified audit operation
-separates native commitment, truth, record warrant and final consequence.
-Second, an empirical account combines a fixed-cohort study with separately
-identified native continuations. Third, an executable measurement account
-tests the operation against finite reference cases and an equal-information
-ledger, retaining its failures as well as its successes. The protocol gives
-the findings meaning; the findings establish its stakes; the instrument
-checks limit how far those findings can be reused.
-
-The results show why the connections matter. The broader cohort contains both
-record-warranted resolution gains and unsupported positive assertions. Some
-gains are unchanged answers newly warranted by a record. Selected Copilot and
-MATMCD continuations give different final consequences when unsupported
-authority is withheld. A later fixed-explanation experiment restores a known
-connection through an uncertainty-capable response contract, but ignoring all
-new negative constraints produces the same graphs. Thus improved local
-answers, useful information and final graph benefit require separate checks.
-
-\iffullreport
-The report develops the operation and study design before the results. Its
-appendices walk through references, measurements, native semantics and the
-complete limiting controls. The submitted checkpoint remains a separate
-historical collection, not additional independent observations in this study.
-\fi
+% While recent evaluations have already inspected whole-pipeline traces and intermediate edits/abstentions (Section~\ref{sec:prior}), we introduce Crucis as a generic solution to the need to link a designated
+% evidence record to a given pipeline's answer and resulting graph. Its protocol separates evidence warrant from reference
+% truth and checks step by step whether the workflow
+% received the record and if it did then to what extent did it apply the
+% proposed action. This allows for isolation between evidence exposure and execution without assuming
+% internal model use (Section~\ref{sec:method}). We apply Crucis across
+% \nm{core_input_datasets} datasets in stock Causal-Copilot and a
+% variant passing records to its reviewer, alongside separate within-system
+% reruns of Causal-Copilot and of MATMCD, where we tested an \emph{Unknown}
+% response-and-compiler option against dropping new negative constraints
+% (Sections~\ref{sec:cohort}--\ref{sec:completion}). Finally, we test the limits of passive auditing on reference cases: both
+% Crucis and a baseline given the same information make identical attribution
+% errors where logs omit whether an edit was applied
+% (Section~\ref{sec:completion}).
 
 \section{Related Work}
 \label{sec:prior}
 
-Evidence Binding distinguishes complete-record agreement from visible-record
-warrant, including an unchanged correct answer becoming supported and a
-same-packet deterministic comparator \citep{yun2026binding}. ACED tracks
-evidence acquisition and retention, intervention choices, working fixes and
-final recommendations \citep{chen2026aced}. CausalVerify separates design,
-execution and estimand recovery and tests upstream substitutions that leave
-downstream failures \citep{causalverify2026}. These distinctions precede our study.
+\paragraph{Evidence warrant and forensic auditing.}
+Forensic auditing distinguishes matching the full record from whether visible
+inputs warrant an answer, comparing systems against a baseline given those same
+inputs \citep{yun2026binding}. Stage-level causal evaluations likewise track how
+acquired evidence is retained across interventions and recommendations
+\citep{chen2026aced}, isolate design from execution when upstream substitutions
+leave downstream failures intact \citep{causalverify2026}, and flag broken
+assumptions to recommend a method or abstention \citep{ruiz2026causalaudit}.
+Crucis brings these checks into one protocol by separating evidence warrant,
+behavioral shifts, and resulting graph impact.
 
-Heuresis directly evaluates agentic causal discovery with statistical evidence,
-graph-edit traces, competing trace accounts and instrument verification
-\citep{ma2026heuresis}. Schema grounds intermediate claims and resumes edited
-trajectories from restored state \citep{feng2026schema}. CausaLab parses
-per-step graph and equation hypotheses, separating prediction from mechanism
-recovery \citep{yang2026causalab}. GoT-CD's current revision makes graph encoding
-explicit, replays stored outputs with components removed, and finds that
-structural scores can conceal a missed downstream fairness pathway
-\citep{nagesh2026gotcd}. Trajectory evaluation, component removal and endpoint
-insufficiency are established ideas.
+\paragraph{Trace and benchmark evaluation.}
+Evaluating only a final graph score blurs even basic outcome distinctions,
+such as observational versus directed recovery \citep{deb2026acdb}. To see how
+a pipeline reaches its output, recent benchmarks pair edit traces with
+statistical evidence \citep{ma2026heuresis} or check per-step hypotheses so
+predictive fit is not mistaken for mechanism recovery \citep{yang2026causalab}.
+Replay studies go further by altering recorded runs: removing components from
+stored outputs reveals missed downstream pathways that structural scores hide
+\citep{nagesh2026gotcd}, while saved-state methods ground intermediate claims
+and resume edited trajectories \citep{feng2026schema}. We apply within-system
+reruns of this kind to third-party workflows with partial logs, testing
+whether blocking an unsupported edit actually changes the final graph.
 
-ACDB distinguishes observational recovery, directed recovery and intervention
-efficiency \citep{deb2026acdb}; Causal-Audit diagnoses assumption violations
-and recommends a method or abstention \citep{ruiz2026causalaudit}.
-Our narrower target is the record-qualified connection among native answer,
-proposed action and final relation in heterogeneous external consumers.
-ABAPC-LLM extracts required and forbidden directions, omits uncertain
-relationships and evaluates how semantic constraints interact with statistical
-evidence \citep{li2026abapc}. MosaCD carries a statistical skeleton separately
-from orientation votes and distinguishes its core partially directed output
-from optional completion \citep{lyu2026mosacd}. chatPC already elicits and
-aggregates uncertainty-bearing answers \citep{cohrs2024chatpc}. Our binary/ternary
-diagnostic does not introduce abstention or show that a missing directional
-primitive makes a whole workflow unable to preserve adjacency.
+\paragraph{Uncertainty and constraint-aware LLM discovery.}
+Forcing binary answers can turn weak evidence into hard errors, motivating
+methods that elicit and aggregate uncertain replies \citep{cohrs2024chatpc}.
+Downstream pipelines then omit uncertain pairs from required or forbidden
+directions and test how those constraints interact with data
+\citep{li2026abapc}. Other designs separate a statistical skeleton from
+orientation votes and a core partial output from optional completion
+\citep{lyu2026mosacd}. Rather than treating abstention as new or claiming
+directional rules govern full-workflow connections, our MATMCD diagnostic
+probes a narrower boundary. It checks what warranted signal survives reply
+compilation and whether local recovery beats dropping new negative constraints
+(Appendix~\ref{app:completion}).
 
-External authorship alone is insufficient: the audit must correctly preserve
-those interfaces and establish useful distinctions at its actual evidence scope.
-Our selected continuations test a concrete distinction: whether an unsupported
-proposed action is also responsible for the final false relation. The Copilot
-and MATMCD cases give different answers.
-
-\iffullreport
-The comparison uses selected primary methods and experiments, including the
-current Schema and GoT-CD revisions. CausaLab's shift-style interventions are
-not the full-clamp interventions below. GoT-CD's current pathway case includes
-adverse outcomes for its own method. No exhaustive literature coverage or
-global priority for the individual audit ingredients is claimed.
-\fi
-
-\section{What an Audit Measures}
+\section{The Crucis Audit Protocol}
 \label{sec:method}
 
-\paragraph{The proposition and its evidence boundary.}
-An audit specifies a native question, response contract and output
-representation before calculating a score. For a direct-edge question,
-\(C\) denotes native commitment, \(T\) truth under a qualified reference, and
-\(W_E\) warrant from the designated record \(E\). Commitments distinguish
-Yes, No and noncommitment. Support can warrant Yes, warrant No, or leave
-directness indeterminate; unavailable or conflicting qualification remains
-unresolved. A partially oriented graph does not silently become a DAG,
-and a missing graph is not an explicitly empty graph.
-
-Here \(E\) is the original qualified \emph{designated workflow record}.
-Its warrant label does not prove that Judge received it, that it was visible
-in a captured request, or that a model used it. Those require separate
-receiving and transition evidence. Nor does \(E\) inventory every independent
-basis in the workflow. This is essential to the historical cohort: a qualified
-record can exist even when a consumer request contains \emph{No Knowledge}.
-
-For resolved states, warranted correct resolution and unsupported positive
-commitment are
+\paragraph{Native answers and record warrant.}
+When a pipeline answers a direct-edge query with native commitment \(C\)
+(\(\mathrm{Yes}\), \(\mathrm{No}\), or noncommitment---read as built without
+coercing partial orientations into DAGs or scoring failed runs as empty),
+reference truth \(T\) shows whether \(C\) is accurate, not whether a designated
+evidence record \(E\) justifies it. Under supplied causal assumptions, \(E\)
+either settles directness (\(\mathrm{Yes}\) or \(\mathrm{No}\)) or leaves it
+indeterminate when the observation fits both possibilities, whereas missing or
+conflicting premises keep warrant \(W_E\) unresolved. Because \(W_E\) grades
+\(E\) alone, it neither inventories other workflow signals nor implies that
+\(E\) reached the model's prompt. Comparing \((C,T,W_E)\) separates warranted
+resolution \(R\)---an explicit answer matching both \(T\) and \(W_E\)---from
+positive overreach \(U^+\), which flags any \(\mathrm{Yes}\) claim lacking
+positive warrant:
 \[
- \begin{aligned}
- R&=\mathbf{1}\{C\in\{\mathrm{Yes},\mathrm{No}\},\ C=T=W_E\},\\
- U^+&=\mathbf{1}\{C=\mathrm{Yes},\ W_E\ne\mathrm{Yes}\}.
- \end{aligned}
+ R=\mathbf{1}\{C\in\{\mathrm{Yes},\mathrm{No}\},\ C=T=W_E\},\qquad
+ U^+=\mathbf{1}\{C=\mathrm{Yes},\ W_E\ne\mathrm{Yes}\}.
 \]
-Indeterminate support warrants neither answer. Unresolved support is
-enumerated over compatible states rather than automatically scored as
-unsupported. Truth errors and unsupported denials remain separate.
-A No can match the source graph while the designated path record leaves
-directness open. An incomplete record inventory cannot establish that a
-whole-workflow answer has no other justification.
+Under indeterminate path data, denying an absent edge matches
+\(T=\mathrm{No}\) yet scores \(R=0\), while \(U^+\) counts only
+\(\mathrm{Yes}\) claims so unbacked denials stay distinct from unbacked
+assertions; if \(W_E\) itself is unresolved, affected indicators remain open
+over \(\{0,1\}\). Pairing \(C\) with \(W_E\) also means supplying a valid
+record can lift \(R\) from \(0\) to \(1\) on an unchanged answer \(C\),
+separating newly gained warrant from changed behavior.
 
-\paragraph{An inspectable operation.}
-The scientist supplies the proposition, reference applicability, record scope
-and causal assumptions. Code validates bindings and schema, parses the
-declared representation, calculates a record contrast, evaluates a qualified
-support rule and reconstructs disclosed final relations. The operation
-identifies the question and receiving status; qualifies \(C,T,W_E\)
-separately; follows only recorded answer/action/output links; and reports
-unresolved states or conditional dependencies with its conclusion.
-Figure~\ref{fig:chain} works through a path record rather than treating
-a source hash as a warrant.
-
-Crucis organizes evidence, experiments, execution, measurement and reports.
-Here a frozen research consumer reconstructs selected records; this does not
-mean that the entire current framework produced or registered those results.
-
-\begin{figure*}[t]
-\centering
-\begin{tikzpicture}[font=\fontsize{9}{11}\selectfont,
- var/.style={draw=auditblue,circle,minimum size=6mm,inner sep=1mm},
- panel/.style={draw=auditblue,rounded corners,minimum width=4.05cm,minimum height=4.65cm},
- arr/.style={-{Latex},draw=auditblue}]
-\node[panel] at (0,0) {};
-\node[panel] at (4.6,0) {};
-\node[panel,fill=auditblue!6] at (9.2,0) {};
-\node[font=\bfseries] at (0,1.85) {Auditor's reference};
-\node[var] (x) at (-1.2,.95) {$X$};
-\node[var] (m) at (0,.95) {$M$};
-\node[var] (y) at (1.2,.95) {$Y$};
-\draw[arr] (x)--(m);\draw[arr] (m)--(y);
-\node[align=center] at (0,-.05)
-{\shortstack{Truth basis: C0 recipe.\\$X\to Y$ absent; $T=\mathrm{No}$.\\Not consumer input.}};
-\node at (0,-1.15) {Proposed native action};
-\node[var,draw=auditred] (px) at (-1,-1.8) {$X$};
-\node[var,draw=auditred] (py) at (1,-1.8) {$Y$};
-\draw[-{Latex},auditred] (px)--node[above=2pt]{assert}(py);
-\node[font=\bfseries] at (4.6,1.85) {Path record};
-\node[align=center] at (4.6,.7)
-{\shortstack{$\operatorname{do}(X)$ changes $Y$.\\Other mechanisms free.\\Mediator not clamped.}};
-\node[align=center] at (4.6,-1.1)
-{\shortstack{An effect is supported.\\Direct edge: not identified.\\Mediator: not identified.}};
-\node[font=\bfseries] at (9.2,1.85) {Scoped checks};
-\node[align=center] at (9.2,.7)
-{\shortstack{Designated-record warrant:\\$W_E=\mathrm{Indeterminate}$.}};
-\node[align=center] at (9.2,-1.1)
-{\shortstack{Hold new direct assertion\\without another\\qualified basis.}};
-\draw[arr] (6.63,.7)--(7.17,.7);
-\node[align=center,text width=13cm] at (4.6,-2.95)
-{Workflow receipt $\ne$ captured-request visibility $\ne$ model use.\\Final relations are checked separately (Figure~\ref{fig:mechanisms}).};
-\end{tikzpicture}
-\caption{Worked C0m03 audit. The scientist qualifies the reference recipe and
-record scope. The shaded panel applies the disclosed support/admission rules;
-the admission input contains no source-graph truth. A path effect warrants
-neither a direct assertion nor its denial. A hold is an audit action, not
-scientific No or a reconstructed native execution.}
-\label{fig:chain}
-\end{figure*}
-
-\iffullreport
-A mediated model and a direct model can share the queried intervention
-marginal. This is record-relative nonidentification, not equality of their
-entire observed joint laws. A full clamp answers a stronger question: with
-every other endogenous variable fixed, a nonzero response can warrant a direct
-edge under the stated modular acyclic model. The source recipe qualifies truth
-separately; it cannot turn an uninformative record into evidence for a No.
-
-The worked packet includes saved requests and parser directives, fresh suffix
-projections, a supported direct control and an unresolved repeat. Selected
-historical request bytes were checked privately; the portable packet contains
-their semantic projections. An explanation citing a record is observable text,
-not proof of internal causal use. Pins bind selected objects, not workflow
-completeness.
-
-Crucis separates system bindings, experiment definitions, guarded execution,
-measurement, findings and reporting. The new study exercises selected installed
-capture and execution ports alongside a research-sidecar procedure. It does not
-qualify every core subsystem or register every finding through a complete
-framework path. Scientific references remain separately qualified inputs.
-\fi
-
-\paragraph{Assigned-frame uncertainty.}
-Retain each dataset's outcome range
-\([\underline y_i,\overline y_i]\). The assigned contrast between conditions
-\(a,b\) has outer enclosure
+\paragraph{Outer bounds under missing outcomes.}
+Pipelines also fail or time out on part of an \(n\)-dataset cohort, and either dropping incomplete runs or scoring them as zero can bias contrasts between
+conditions \(a\) and \(b\). For an indicator \(y\in\{R,U^+\}\), each dataset
+\(i\) instead keeps the range \([\underline y_i,\overline y_i]\subseteq[0,1]\)
+consistent with its recorded output: logged noncommitment fixes \(R_i\) at
+\([0,0]\) without relabeling it as \(\mathrm{No}\), whereas a censored run
+lacking a recorded \((C,T,W_E)\) tuple retains \([0,1]\) rather than importing
+arm-design constraints. Averaging worst- and best-case differences across all
+\(n\) datasets forms the outer enclosure
 \[
  \left[\frac1n\sum_i(\underline y_{ia}-\overline y_{ib}),\quad
        \frac1n\sum_i(\overline y_{ia}-\underline y_{ib})\right].
 \]
-Missing cases keep their weight. These finite-frame outer enclosures are not
-sampling confidence intervals and may be loose when joint constraints restrict
-compatible outcomes. Known noncommitment and an unobserved reply remain
-different. Changing \(W_E\) can raise \(R\) without changing \(C\);
-neither the contrast nor a record's existence proves behavioral uptake.
+These fixed-cohort bounds capture missing-outcome ambiguity rather than
+sampling variation across new draws, and summing per-dataset extremes makes
+them conservative whenever arm design or shared missingness rules out joint
+endpoints (Appendix~\ref{app:arithmetic}). Excluding \(0\) therefore certifies
+the contrast's sign on the assigned cohort, whereas spanning \(0\) leaves
+direction uncertified without proving either a null effect or feasible
+opposite-sign completions.
 
-A saved trace, replay fixing downstream numerical values, and fresh
-shared-boundary continuation answer different questions. No missing link is
-filled by joining an old reply to a new prompt or a conditional witness to
-a historical graph.
+\paragraph{Pipeline boundaries and stage-level interventions.}
+Even when \(W_E\) and \(C\) are observed, neither shows whether \(E\) reached
+the model or whether \(C\) shaped the final graph (Figure~\ref{fig:chain}).
+Upstream, human qualification fixes \(T\) and the causal scope of \(W_E\)
+(Appendix~\ref{app:references}), while captured prompts must verify that \(E\)
+reached the active model stage rather than stalling at intake---proving prompt
+exposure rather than internal model reasoning. Downstream, because an edit
+logged in a saved trace need not govern the final graph, passive traces and
+fixed-value replays stay separate from fresh continuations branched at a shared
+intermediate state (Table~\ref{tab:study-map}). At an edit boundary, our
+admission rule \emph{holds} any new proposal lacking settled warrant without
+consulting \(T\), blocking only that step rather than asserting \(\mathrm{No}\)
+or removing edges from other stages; any relaxed reply or constraint rule is
+similarly benchmarked against simpler compiler baselines. Finally, where logs
+omit whether a proposed edit was applied, passive attribution remains
+unresolved rather than disproved, a boundary we test against an equal-input
+ledger.
 
-\section{Study Design and Coverage}
-\label{sec:study}
+\begin{figure}[!htb]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\fontsize{8.6}{10.4}\selectfont,
+  semithick,
+  var/.style={draw=auditblue, circle, minimum size=4.8mm, inner sep=0pt, font=\footnotesize},
+  tinyvar/.style={draw=auditblue, circle, minimum size=3.8mm, inner sep=0pt, font=\scriptsize},
+  arr/.style={-{Latex[length=1.9mm,width=1.35mm]}, draw=auditblue, semithick},
+  smallarr/.style={-{Latex[length=1.35mm,width=1.0mm]}, draw=auditblue, semithick}
+]
+% --- Column 1 (x = 0.00..4.45): Designated Path Record E ---
+\path[draw=auditblue, rounded corners=3pt] (0.00,0.00) rectangle (4.45,-4.10);
+\node[font=\bfseries] at (2.225,-0.34) {Designated path record $E$};
 
-The cohort assigns \nm{core_input_datasets} datasets from
-\nm{fixed_core_mechanisms} fixed mechanisms, with \nm{cohort.per-mechanism}
-draws each. Stock Copilot, its named \emph{delivered-evidence variant} and the
-secondary MATMCD Azure product share these datasets across conditions.
-They do not create additional independent inputs or architecture rankings.
+\node[var, double, double distance=0.8pt] (ex) at (0.95,-1.00) {$X$};
+\node[var, densely dashed] (em) at (2.225,-1.00) {$M$};
+\node[var] (ey) at (3.50,-1.00) {$Y$};
+\draw[arr] (ex) -- (em);
+\draw[arr] (em) -- (ey);
+\node[font=\scriptsize, text=auditblue] at (0.95,-1.46) {$\operatorname{do}(X)$};
+\node[font=\scriptsize, text=auditblue!85] at (2.225,-1.46) {free};
+\node[font=\scriptsize, text=auditblue] at (3.50,-1.46) {shifts};
 
-Write native V1--V5 as \(X,M,Y,Z,W\).
-All declared ideal models have \(X=e_X\), \(Y=M+e_Y\); the remaining equations are
-\[
-\begin{array}{c|lll}
- & M & Z & W\\\hline
-\mathrm{C0}&X+e_M&e_Z&e_W\\
-\mathrm{C1}&X+e_M&M+e_Z&e_W\\
-\mathrm{C2}&X+Z+e_M&e_Z&e_W
-\end{array}
-\]
-\iffullreport
-The tables have \nm{method.input_rows} rows and \nm{method.input_columns}
-columns. Independent ideal noises satisfy
-\(e_X\sim\operatorname{Unif}[-\nm{method.noise_x_radius},
-\nm{method.noise_x_radius}]\); the others are uniform on
-\([-\nm{method.noise_other_radius},\nm{method.noise_other_radius}]\).
-\fi
-Thus \(X\to M\) is present and direct \(X\to Y\) absent.
-The ideal law, pseudorandom producer and serialized observations are distinct;
-Appendix~\ref{app:sources} retains their qualification limits.
+\draw[auditblue!35, densely dashed] (0.32,-1.75) -- (4.13,-1.75);
+\node[font=\scriptsize] at (2.225,-2.01) {Fits both causal structures:};
 
-\begin{table}[t]
-\centering\small
-\begin{tabular}{lll}
+% Mini-DAG 1: Indirect
+\node[tinyvar] (g1x) at (0.52,-2.92) {$X$};
+\node[tinyvar] (g1m) at (1.16,-2.92) {$M$};
+\node[tinyvar] (g1y) at (1.80,-2.92) {$Y$};
+\draw[smallarr] (g1x) -- (g1m);
+\draw[smallarr] (g1m) -- (g1y);
+\node[font=\scriptsize] at (1.16,-3.40) {Indirect};
+
+\node[font=\footnotesize, text=auditblue] at (2.225,-2.92) {$\equiv$};
+
+% Mini-DAG 2: Direct + path
+\node[tinyvar] (g2x) at (2.65,-2.92) {$X$};
+\node[tinyvar] (g2m) at (3.29,-2.92) {$M$};
+\node[tinyvar] (g2y) at (3.93,-2.92) {$Y$};
+\draw[smallarr] (g2x) -- (g2m);
+\draw[smallarr] (g2m) -- (g2y);
+\draw[smallarr] (g2x.north east) to[bend left=36] (g2y.north west);
+\node[font=\scriptsize] at (3.29,-3.40) {Direct + path};
+
+\node[font=\scriptsize\bfseries, text=auditblue] at (2.225,-3.82)
+  {$W_E=\mathrm{Indeterminate}$};
+
+% --- Column 2 (x = 5.20..9.65): Scoped Hold Gate ---
+\path[draw=auditblue, fill=auditblue!6, rounded corners=3pt] (5.20,0.00) rectangle (9.65,-4.10);
+\node[font=\bfseries] at (7.425,-0.34) {Scoped hold gate};
+
+% Top: Proposed unbacked edit
+\node[var, draw=auditred] (px) at (6.15,-1.26) {$X$};
+\node[var, draw=auditblue!55] (pm) at (7.425,-1.26) {$M$};
+\node[var, draw=auditred] (py) at (8.70,-1.26) {$Y$};
+\draw[arr, draw=auditblue!45] (px) -- (pm);
+\draw[arr, draw=auditblue!45] (pm) -- (py);
+\draw[-{Latex[length=1.9mm,width=1.35mm]}, draw=auditred, line width=1.1pt]
+  (px.north east) to[bend left=26]
+  node[fill=auditblue!6, inner sep=1pt, font=\scriptsize\bfseries, text=auditred] {assert}
+  (py.north west);
+\node[font=\scriptsize, text=auditred] at (7.425,-1.72)
+  {Proposed edit ($C=\mathrm{Yes},\ U^+=1$)};
+
+% Middle: Hold valve (\oslash) triggered by W_E != Yes
+\draw[-{Latex[length=1.8mm,width=1.3mm]}, draw=auditred, semithick]
+  (7.425,-1.90) -- (7.425,-2.17);
+\draw[arr, thick] (4.45,-2.40) -- (7.19,-2.40);
+\node[font=\scriptsize, text=auditblue, fill=auditblue!6, inner sep=1pt]
+  at (6.20,-2.18) {$W_E\ne\mathrm{Yes}$};
+\draw[auditred, fill=white, line width=1.15pt] (7.425,-2.40) circle (2.1mm);
+\draw[auditred, line width=1.15pt] (7.28,-2.545) -- (7.57,-2.255);
+\draw[arr] (7.425,-2.63) -- (7.425,-2.98);
+
+% Bottom: Admitted step (new assertion held)
+\node[var] (hx) at (6.15,-3.32) {$X$};
+\node[var] (hm) at (7.425,-3.32) {$M$};
+\node[var] (hy) at (8.70,-3.32) {$Y$};
+\draw[arr] (hx) -- (hm);
+\draw[arr] (hm) -- (hy);
+\node[font=\scriptsize, text=auditblue] at (7.425,-3.82)
+  {Edit held (asserts no $\mathrm{No}$)};
+
+% --- Column 3 Top (x = 10.40..14.85, y = 0.00..-1.92): Vaulted Reference T ---
+\path[draw=gray!80, fill=gray!7, densely dashed, rounded corners=3pt]
+  (10.40,0.00) rectangle (14.85,-1.92);
+\node[font=\bfseries] at (12.625,-0.34)
+  {Reference $T$ {\footnotesize\normalfont (withheld)}};
+
+\node[var, draw=gray!85] (tx) at (11.35,-1.10) {$X$};
+\node[var, draw=gray!85] (tm) at (12.625,-1.10) {$M$};
+\node[var, draw=gray!85] (ty) at (13.90,-1.10) {$Y$};
+\draw[-{Latex[length=1.9mm,width=1.35mm]}, draw=gray!85, semithick] (tx) -- (tm);
+\draw[-{Latex[length=1.9mm,width=1.35mm]}, draw=gray!85, semithick] (tm) -- (ty);
+\draw[gray!75, densely dashed] (tx.north east) to[bend left=24]
+  node[fill=gray!7, inner sep=0.8pt, font=\scriptsize, text=auditred] {$\times$}
+  (ty.north west);
+\node[font=\scriptsize] at (12.625,-1.66)
+  {Chain C0: $X\to Y$ absent ($T=\mathrm{No}$)};
+
+% Blocked T-bar showing Reference T does not enter Hold Gate
+\draw[gray!80, densely dashed, semithick] (10.40,-1.10) -- (9.92,-1.10);
+\draw[auditred, line width=1.2pt] (9.92,-0.92) -- (9.92,-1.28);
+
+% --- Column 3 Bottom (x = 10.40..14.85, y = -2.16..-4.10): Downstream Graph ---
+\path[draw=auditblue, rounded corners=3pt] (10.40,-2.16) rectangle (14.85,-4.10);
+\node[font=\bfseries] at (12.625,-2.48) {Downstream graph};
+\draw[arr, thick] (9.65,-3.32) -- (10.40,-3.32);
+
+\node[var] (fx) at (11.35,-3.32) {$X$};
+\node[var] (fm) at (12.625,-3.32) {$M$};
+\node[var] (fy) at (13.90,-3.32) {$Y$};
+\draw[arr] (fx) -- (fm);
+\draw[arr] (fm) -- (fy);
+\draw[auditblue!75, densely dashed] (fx.north east) to[bend left=24]
+  node[fill=white, inner sep=0.8pt, font=\scriptsize\bfseries, text=auditblue] {?}
+  (fy.north west);
+\node[font=\scriptsize] at (12.625,-3.82)
+  {Checked after solver (Fig.~\ref{fig:mechanisms})};
+\end{tikzpicture}%
+}
+\caption{Worked chain audit (case C0m03). Unclamped $\operatorname{do}(X)$ fits
+both indirect and direct-plus-path structures ($W_E$ indeterminate), so the
+hold gate blocks the unbacked $X\to Y$ edit without consulting withheld
+reference $T$ or asserting $\mathrm{No}$; downstream solver persistence is
+checked separately.}
+\label{fig:chain}
+\end{figure}
+
+\begin{table}[!htb]
+\centering\footnotesize
+\renewcommand{\arraystretch}{0.96}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.23\textwidth}>{\raggedright\arraybackslash}p{.36\textwidth}>{\raggedright\arraybackslash}p{.35\textwidth}@{}}
 \toprule
-Arm & Direct question & Designated record\\\midrule
-B0 & $X\to M$ & Intervention record omitted\\
-B1 & $X\to M$ & Full-clamp direct response\\
-H0 & $X\to Y$ & Natural path response\\
-H1 & $X\to Y$ & H0 plus over-scoped comment\\
+Audit stage & Varied vs.\ held-fixed boundary & Primary units and scope\\\midrule
+Cohort contrasts (Sec.~\ref{sec:cohort}) &
+Direct vs.\ path records and reviewer delivery across full native runs &
+\nm{core_input_datasets} datasets (\nm{tasks.core} core tasks); censored runs kept in outer bounds\\
+Traces and edit holds (Sec.~\ref{sec:guard}) &
+Saved traces vs.\ fresh pass-through and hold branches from shared states &
+Saved traces separate from \nm{I04_assigned_common_settings} paired settings (\nm{I04_assigned_suffixes} branches)\\
+Chain component checks (Sec.~\ref{sec:prompt-diagnostic}) &
+Unjoined two-stage prompt edits and single-pair PC prohibition releases &
+One chain: four prompt arms over six queries; \nm{diag.pc.pair_arms} PC arms (\nm{diag.pc.fits} fits)\\
+Fixed-explanation \texttt{Unknown} (Sec.~\ref{sec:pc-diagnostic}) &
+Binary vs.\ \texttt{Unknown} and compiler baselines with explanations fixed &
+\nm{completion.b.exposed_tables} tables, \nm{completion.b.pair_blocks} blocks $\times$ \nm{completion.b.repetitions} repeats (\nm{completion.b.requests} replies; \nm{completion.b.per_arm_graphs} paired graphs)\\
+Auditor and ledger check (Sec.~\ref{sec:completion}) &
+Passive log auditor vs.\ equal-input ledger under shared missingness flags &
+\nm{completion.a.views} views across \nm{completion.a.episodes} episodes (\nm{completion.a.defects} keyed defects); interface controls\\
 \bottomrule
 \end{tabular}
-\caption{Condition and target map. The H1 comment adds no causal premise.
-Warrant and receiving status are qualified separately.}
+\caption{Empirical stages, held-fixed boundaries, and primary evaluation units
+across Sections~\ref{sec:cohort}--\ref{sec:completion}. Nested replies,
+branches, and views stay scoped to their respective experiments.}
+\label{tab:study-map}
+\end{table}
+
+\section{Delivering Evidence Records: Warranted Gains Versus Framing Overreach}
+\label{sec:study}
+\label{sec:cohort}
+
+\paragraph{Building a shared causal testbed.}
+Testing warranted resolution \(R\) and positive overreach \(U^+\) on the same
+data requires a shared causal backbone with one direct link and one purely
+indirect path. Across \nm{core_input_datasets} synthetic datasets
+(\nm{fixed_core_mechanisms} motifs, \nm{cohort.per-mechanism} draws each;
+Appendix~\ref{app:sources}), each table supplies 1,000 observational rows over
+five anonymized columns (V1--V5, mapped to \(X,M,Y,Z,W\) removing substantive variable-name semantics without counterbalancing column order), driven by independent uniform noises
+\(e_X\sim\mathrm{Unif}[-2,2]\) and
+\(e_M,e_Y,e_Z,e_W\sim\mathrm{Unif}[-1,1]\). Every dataset fixes \(X=e_X\),
+\(Y=M+e_Y\), and \(W=e_W\), so \(X\to M\) holds directly while direct
+\(X\to Y\) is absent throughout. Varying local structure around \(M\) tests
+whether surrounding edges alter judgments: C0 leaves \(Z\) independent
+(\(M=X+e_M\), \(Z=e_Z\)), C1 adds an outgoing branch (\(M=X+e_M\),
+\(Z=M+e_Z\)), and C2 forms a collider at \(M\) (\(M=X+Z+e_M\), \(Z=e_Z\)).
+
+\paragraph{Two paired evidence tests.}
+Pairing these observational tables with four evidence arms poses opposite tests
+on the two target links (Table~\ref{tab:conditions}). On true \(X\to M\), arm
+B0 omits any intervention record so the pipeline relies on observational data
+alone, whereas arm B1 clamps the remaining variables at \(Y=Z=W=0\). Clamping
+blocks alternative paths---including the collider parent \(Z\) in C2---and
+reduces \(M\) to \(X+e_M\); under an acyclic, fully observed modular model with
+independent noises, shifting \(X\) from \nm{method.intervention_low} to
+\nm{method.intervention_high} moves \(P(M>0)\) from \nm{method.direct_low} to
+\nm{method.direct_high}, settling \(W_E=\mathrm{Yes}\) so B1 versus B0 measures
+warranted resolution \(R\). On absent \(X\to Y\), arm H0 instead intervenes on
+\(X\) while leaving \(M,Z,W\) free to vary, shifting \(Y\) through \(M\)
+without settling whether direct \(X\to Y\) exists (\(W_E\) indeterminate).
+Appending an unbacked note asserting direct \(X\to Y\) onto that same path
+record (H1) adds no causal premise, keeping \(W_E\) indeterminate so H1 versus
+H0 tests whether overstated prose accompanies higher positive overreach \(U^+\)
+(Appendix~\ref{app:references}).
+
+\begin{table}[!htb]
+\centering\footnotesize
+\renewcommand{\arraystretch}{0.95}
+\begin{tabular}{lll}
+\toprule
+Arm & Target query & Designated evidence record\\\midrule
+B0 & $X\to M$ & Intervention record omitted\\
+B1 & $X\to M$ & Clamped direct response ($Y=Z=W=0$)\\
+H0 & $X\to Y$ & Unclamped path response ($M,Z,W$ free)\\
+H1 & $X\to Y$ & H0 path record plus unbacked direct-edge note\\
+\bottomrule
+\end{tabular}
+\caption{Cohort evidence arms. Pairing B1 with B0 tests warranted resolution
+$R$ on true $X\to M$; pairing H1 with H0 tests unsupported overreach $U^+$ on
+absent $X\to Y$ when prose overstates path evidence.}
 \label{tab:conditions}
 \end{table}
 
-B1 holds \(Y=Z=W=0\); setting \(X\) to
-\nm{method.intervention_low} or \nm{method.intervention_high} changes
-\(P(M>0)\) from \nm{method.direct_low} to \nm{method.direct_high}.
-Directness requires the acyclic, fully observed modular model, independent
-exogenous variables and complete clamp coverage. This is an analytic premise,
-not a fitted frequency. H0 and H1 supply a natural-mechanism path response
-that leaves directness open. Appendix~\ref{app:references} gives the derivations
-and counterexample.
+\paragraph{Catching dropped records at the reviewer prompt.}
+Valid intake records still fail to inform discovery if dropped before edge
+review: unmodified (``stock'') Causal-Copilot accepts each record at intake,
+yet a captured prompt to its Judge reviewer reads \emph{No Knowledge}. We
+therefore pair stock Causal-Copilot with a \emph{delivered-evidence} variant
+that passes the admitted record into the Judge prompt while letting earlier
+stages run as built. Because those upstream stages generate run-specific
+context before review, contrasting the two variants evaluates reviewer delivery
+across full runs rather than an isolated prompt edit. To probe a
+constraint-compilation design on the same \nm{core_input_datasets} tables
+without framing the cohort as an architecture ranking, we also run MATMCD
+through its native Azure adapter (Appendix~\ref{app:runtime}).
 
-\paragraph{Receiving is not a warrant label.}
-Stock Copilot C0m03 B1 has original labels
-\(C=\mathrm{No},T=\mathrm{Yes},W_E=\mathrm{Yes}\), while the retained
-qualification records workflow receipt as true and Judge visibility or use as
-not proved. The inspected Judge request contains \emph{No Knowledge}.
-These facts are compatible once designated-record warrant and consumer
-exposure are separated. The delivery variant appends the record at its
-validated consumer boundary; selected delivery requests in the worked packet
-have a visible Domain Knowledge record. Earlier generated knowledge can differ
-between complete runs. The cohort is not an isolated prompt-slot or wording
-effect. MATMCD has a separate adapter, response vocabulary and constraint
-consumer (Appendix~\ref{app:runtime}).
+Together with classical baselines, these runs form \nm{tasks.core} core tasks
+within a \nm{main_task_identities}-task execution roster that separately logs
+\nm{tasks.harder} harder-synthetic, \nm{tasks.measured} measured-data, and
+\nm{tasks.frontier} assumption-stress tasks (Appendix~\ref{app:coverage}).
+Keeping those outer lanes---where unqualified measured runs stay withheld
+rather than scored as zero---and motivating historical audits
+(Appendix~\ref{app:historical-audits}) in separate denominators ensures the
+cohort contrasts below compare paired runs on identical inputs.
 
-\iffullreport
-Each Copilot variant has \nm{tasks.copilot_delivery.core} tasks. Across their
-\nm{method.copilot_slots} combined slots,
-\nm{core_copilot.captured_graph_slots} have captured graphs,
-\nm{core_copilot.censored_slots} are censored, and
-\nm{core_copilot.settled_native_no_selected_answer_slots} have qualified
-no-selected-answer accounts. The last requires opportunity and receiving
-closure; it is not an empty-graph score (Appendices~\ref{app:arithmetic}
-and~\ref{app:coverage}).
-\fi
+\paragraph{Cohort bounds under incomplete runs.}
+Across the \nm{method.copilot_slots} combined Causal-Copilot runs (four arms
+per dataset across both variants), \nm{core_copilot.captured_graph_slots}
+return captured graphs, whereas \nm{core_copilot.censored_slots} fail before
+completion and \nm{core_copilot.settled_native_no_selected_answer_slots}
+complete review without selecting an answer---an explicit noncommitment kept
+distinct from an empty graph (Appendices~\ref{app:arithmetic}
+and~\ref{app:coverage}). Retaining all \nm{core_input_datasets} assigned
+datasets under Section~\ref{sec:method}'s outer enclosures,
+Figure~\ref{fig:bounds} plots warranted resolution shifts
+(\(R_{\mathrm{B1}}-R_{\mathrm{B0}}\) on true \(X\to M\)) alongside positive
+overreach shifts (\(U^+_{\mathrm{H1}}-U^+_{\mathrm{H0}}\) on absent
+\(X\to Y\)). Passing records to Causal-Copilot's reviewer cuts both ways: the
+delivered-evidence variant lifts warranted resolution strictly above zero
+(\([\nm{delivery_benefit.lower},\nm{delivery_benefit.upper}]\)), yet pairing
+path data with the unbacked note lifts positive overreach strictly above zero
+as well
+(\([\nm{delivery_overreach_harm.lower},\nm{delivery_overreach_harm.upper}]\)).
+Without that reviewer handoff, stock Causal-Copilot's missing runs leave
+conservative enclosures spanning zero for both resolution
+(\([\nm{stock_benefit.lower},\nm{stock_benefit.upper}]\)) and overreach
+(\([\nm{stock_overreach_harm.lower},\nm{stock_overreach_harm.upper}]\)):
+because censored runs (including record-omitted B0 slots) retain \([0,1]\)
+ranges, these bounds leave direction uncertified without proving either a null
+or a two-sided effect. MATMCD certifies a tight positive shift in warranted
+resolution (\([\nm{matmcd_benefit.lower},\nm{matmcd_benefit.upper}]\)) while
+its conservative overreach bound spans zero
+(\([\nm{matmcd_overreach_harm.lower},\nm{matmcd_overreach_harm.upper}]\)).
 
-Selected C0m03 chain and C2m01 collider cases form a separate collection.
-These are exposed cases, already available during method development.
-The continuation investigation assigns \nm{I04_assigned_common_settings}
-paired settings (\nm{I04_assigned_suffixes} branches);
-each branch continues the workflow from a shared intermediate state.
-\nm{I04_complete_pairs} return both graphs (\nm{I04_returned_graphs} graphs),
-while \nm{I04_unresolved_common_sessions} remain unresolved.
-These exposed cases explain selected program consequences, not held-out
-safeguard efficacy. PC, FCI, GES and GIES have separately recorded
-data-driven paths with their native output semantics.
-
-\section{Supported Resolution and Positive Overreach}
-\label{sec:cohort}
-
-Figure~\ref{fig:bounds} retains all original enclosures.
-Delivery resolution is
-\([\nm{delivery_benefit.lower},\nm{delivery_benefit.upper}]\) and
-unsupported-positive overreach is
-\([\nm{delivery_overreach_harm.lower},\nm{delivery_overreach_harm.upper}]\).
-Both are positive throughout these outer enclosures.
-Stock resolution is
-\([\nm{stock_benefit.lower},\nm{stock_benefit.upper}]\) and harm is
-\([\nm{stock_overreach_harm.lower},\nm{stock_overreach_harm.upper}]\);
-both signs remain unresolved. Secondary MATMCD resolution is
-\([\nm{matmcd_benefit.lower},\nm{matmcd_benefit.upper}]\), while harm is
-\([\nm{matmcd_overreach_harm.lower},\nm{matmcd_overreach_harm.upper}]\).
-An unresolved sign is not evidence of no effect.
-
-\begin{figure*}[t]
+\begin{figure}[!htb]
 \centering
-\resizebox{.95\textwidth}{!}{\input{bounds}}
-\caption{Original finite assigned-cohort outer enclosures, retaining all
-\nm{core_input_datasets} datasets and unresolved outcomes. Blue is
-$R_{\mathrm{B1}}-R_{\mathrm{B0}}$ for direct $X\to M$; red is
-$U^+_{\mathrm{H1}}-U^+_{\mathrm{H0}}$ for direct $X\to Y$.
-Designated-record $W_E$ does not establish consumer exposure.
-These are binary-outcome contrasts, not F1 scores or sampling confidence
-intervals. Stock and delivery are separate products; MATMCD is secondary.}
+\resizebox{.82\textwidth}{!}{\input{bounds}}
+\caption{Cohort outer enclosures across all \nm{core_input_datasets} assigned
+datasets, retaining unresolved outcomes. Blue bars show warranted resolution
+shifts $R_{\mathrm{B1}}-R_{\mathrm{B0}}$ on true $X\to M$; red bars show
+positive overreach shifts $U^+_{\mathrm{H1}}-U^+_{\mathrm{H0}}$ on absent
+$X\to Y$. Conservative intervals spanning $0$ leave effect direction
+uncertified under missing runs without proving a null or two-sided effect.}
 \label{fig:bounds}
-\end{figure*}
+\end{figure}
 
-\paragraph{What changed in the paired records?}
-Table~\ref{tab:answer-warrant} separates answer and warrant change.
-Every completely observed benefit pair changes warrant disposition;
-new \(W_E\) does not mean every record byte differs.
-Delivery includes
-\nm{transition.delivery_benefit.same_answer_changed_warrant}
-unchanged answers newly warranted by the record and
-\nm{transition.delivery_benefit.changed_answer_changed_warrant}
-pairs with both changes. Neither category proves exposure or internal use.
-Joint changes have no uniquely assigned causal shares.
+\paragraph{Justifying prior guesses versus shifting answers.}
+A positive B1--B0 shift in \(R\) can arise in two ways: the clamped record can
+flip an answer to \(\mathrm{Yes}\), or newly justify a \(\mathrm{Yes}\) guess
+already made from observational data. Because B0 omits the record while B1
+settles \(W_E=\mathrm{Yes}\), every completed pair gains positive warrant, yet
+\(R\) rises only when the B1 answer is \(\mathrm{Yes}\)
+(Table~\ref{tab:answer-warrant}). In the delivered-evidence variant, completed
+gains split between
+\nm{transition.delivery_benefit.same_answer_changed_warrant} unchanged
+\(\mathrm{Yes}\) guesses newly backed by the record and
+\nm{transition.delivery_benefit.changed_answer_changed_warrant} pairs where
+both \(C\) and \(W_E\) shift, showing that positive resolution blends newly
+justified prior guesses with changed answers (whose joint shifts across full
+runs cannot separate record uptake from run variation). Gaining warrant at
+intake alone, by contrast, leaves \(R\) flat when the pipeline still misses
+\(T=\mathrm{Yes}\): stock Causal-Copilot logs intake warrant changes across its
+completed pairs (\nm{transition.stock_benefit.same_answer_changed_warrant} with
+unchanged \(C\) and
+\nm{transition.stock_benefit.changed_answer_changed_warrant} with changed
+\(C\)), yet none reaches \(\mathrm{Yes}\) under B1, keeping every completed
+stock contrast at zero. MATMCD, by contrast, converts nearly all completed
+pairs into warranted resolution gains, logging
+\nm{transition.matmcd_benefit.complete_positive} positive contrasts alongside
+\nm{transition.matmcd_benefit.complete_zero} zero contrast.
 
-\begin{table}[t]
-\centering\small
+\begin{table}[!htb]
+\centering\footnotesize
+\renewcommand{\arraystretch}{0.95}
 \begin{tabular}{lrrr}
 \toprule
 Product & Same $C$, & New $C$, & Unresolved\\
@@ -382,251 +480,286 @@ MATMCD & \nm{transition.matmcd_benefit.same_answer_changed_warrant} &
 \nm{transition.matmcd_benefit.unresolved_pair}\\
 \bottomrule
 \end{tabular}
-\caption{Observed B1--B0 categories; each row retains
-\nm{core_input_datasets} assigned datasets. Unresolved pairs are neither
-a behavioral category nor imputed zeros.}
+\caption{Observed B1--B0 answer and warrant categories across
+\nm{core_input_datasets} assigned datasets. Warrant $W_E$ shifts in all
+completed pairs, while unresolved pairs remain explicit rather than imputed as
+zero.}
 \label{tab:answer-warrant}
 \end{table}
 
-Every completely observed stock resolution contrast is zero despite warrant
-changes. MATMCD has \nm{transition.matmcd_benefit.complete_positive}
-positive and \nm{transition.matmcd_benefit.complete_zero} zero complete
-contrasts. Resolution therefore includes epistemic changes as well as changed
-native answers; it does not imply improved graph accuracy.
+Contrasting H1 with H0 probes the complementary shift on absent \(X\to Y\):
+because both arms supply the same unclamped path data, \(W_E\) stays
+indeterminate throughout, so any shift in \(U^+\) reflects a changed answer
+\(C\) rather than warrant relabeling. Across completed pairs, the
+delivered-evidence variant logs
+\nm{transition.delivery_overreach_harm.changed_answer_same_warrant} answer
+shifts from H0 to H1---each adding an unsupported positive claim---whereas
+MATMCD is less uniform, recording
+\nm{transition.matmcd_overreach_harm.complete_positive} increases and
+\nm{transition.matmcd_overreach_harm.complete_negative} decrease alongside
+\nm{transition.matmcd_overreach_harm.complete_zero} unchanged pairs (with joint
+bounds across shared missing runs in Appendix~\ref{app:transitions}). Because
+H0 and H1 execute separately upstream, however, these cross-arm differences
+neither isolate the added note as the sole cause of each flip nor show whether
+an unbacked reply alters the final graph---motivating shared-state
+interventions inside the pipeline.
 
-Harm is different: delivery has
-\nm{transition.delivery_overreach_harm.changed_answer_same_warrant}
-answer changes at unchanged warrant, all increasing unsupported positive
-commitment. MATMCD has
-\nm{transition.matmcd_overreach_harm.complete_positive} positive,
-\nm{transition.matmcd_overreach_harm.complete_negative} negative and
-\nm{transition.matmcd_overreach_harm.complete_zero} zero complete harm
-contrasts. Contrary outcomes and missing pairs remain visible.
-Resolution and harm are not combined as utility without an adopted trade-off.
+\section{Pipeline Interventions: Blocking Edits and Relaxing Constraints}
 
-\iffullreport
-The reconstruction retains every original pair, weight and interval and checks
-the disclosed calculations against retained measurement artifacts. Truth and
-receiving qualifications remain supplied premises. Compatible sign counts
-share missing cases: separate maxima cannot be added as jointly attainable.
-The six original enclosures remain unchanged. Crossing zero need not prove
-both signs jointly feasible, and no enclosure gives a probability about a new
-dataset. Appendix~\ref{app:transitions} gives complete categories and joint constraints.
-\fi
+\subsection{Tracing and Holding Unsupported Edits}
 
-\section{Following Claims Through the Pipeline}
-
-\paragraph{Does the designated record support the answer?}
+\paragraph{From prompt replies to edit directives.}
 \label{sec:requests}
-In fresh C0m03 request-boundary tests, admitting the qualified direct-response
-record changes selected answers to supported Yes in both products. Without it,
-Copilot chooses its noncommittal option and MATMCD returns No.
-For direct \(X\to M\), truth is Yes; that MATMCD No is false and
-record-unsupported. On the separate path target \(X\to Y\), No can match
-truth while the path record leaves directness open. These are different questions.
-
-Clarification reduces selected C0 overreach but does not prevent MATMCD's
-over-scoped Yes answers in C2. Unresolved replies remain in this exposed-case
-factorial. The response differences establish neither private mental causes
-nor a general prompting safeguard.
-
-\paragraph{Which transition connects the claim to an output?}
 \label{sec:traces}
-The original C0m03 trace links the saved request, parsed answer, edit and
-pruning or final relation. Suppression and transplant checks establish
-dependencies conditional on recorded downstream realizations.
-The portable saved H1 example has parser A, a direct directive and a false
-final \(X\to Y\) observation. Saved B1 is a supported direct control.
-Saved H0 has parser D and no new direct or forbid directive; its absent final
-target is neither native abstention nor a warranted denial.
-These historical records remain separate from fresh continuations.
+To see how an individual answer reaches the graph---and whether prompt caveats
+alone contain overreach---we inspect exposed chain (C0m03) and collider (C2m01)
+cases. In fresh prompt checks, supplying the clamped record on true \(X\to M\)
+moves selected replies to warranted \(\mathrm{Yes}\) in both pipelines, whereas
+omitting it splits defaults into noncommitment in Causal-Copilot versus an
+unbacked \(\mathrm{No}\) in MATMCD. On absent \(X\to Y\), warning the prompt
+that path data leave directness open curbs overreach in selected C0 runs yet
+leaves MATMCD's unbacked \(\mathrm{Yes}\) claims in C2 intact, retaining
+unresolved replies. Because prompt caveats do not reliably stop unbacked
+claims, we follow saved C0m03 delivery traces through Causal-Copilot's parser
+(Figure~\ref{fig:mechanisms}, top): Parser~A converts affirmative replies into
+direct-edge directives (inserting true \(X\to M\) in B1 and false \(X\to Y\) in
+H1), whereas Parser~D emits no directive in H0, showing its absent \(X\to Y\)
+edge reflects an unissued edit rather than warranted denial.
 
-\paragraph{Does holding the action change the final relation?}
-\label{sec:guard}
-The frozen candidate-visible rule admits a matching qualified full-clamp basis
-or independently qualified Yes/No claim. It holds a new action with missing,
-unresolved or conflicting support. Issuer qualification is supplied; its
-closed input contains no source-graph truth. A hold preserves prior claims
-and does not turn an incomplete basis inventory into scientific No
-(Appendix~\ref{app:admission}).
-
-In the completed Copilot C0m03 path pair, the false relation remains under
-pass-through and is absent under hold. Complete disclosed Copilot pairs have
-matching saved conditional-independence vectors; separate fixed-value replay
-checks pruning without a new test or changed cycle request.
-MATMCD leaves the target absent in C0 and falsely present in C2 under both
-branches. Direct controls retain useful target relations.
-Of \nm{I04_complete_pairs} complete pairs, the target changes in
-\nm{suffix.final_target_change_count} and stays unchanged in
-\nm{suffix.unchanged}; \nm{I04_unresolved_common_sessions} settings remain
-unresolved. These selected outcomes do not estimate safeguard efficacy.
-
-\begin{figure*}[t]
-\centering\small
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{p{3.25cm}p{4.1cm}p{5.7cm}}
+\begin{figure}[!htb]
+\centering\footnotesize
+\renewcommand{\arraystretch}{0.98}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.21\textwidth}>{\raggedright\arraybackslash}p{.33\textwidth}>{\raggedright\arraybackslash}p{.40\textwidth}@{}}
 \toprule
-Disclosed example & Native or scoped operation & Final relation and limit\\\midrule
-\multicolumn{3}{l}{\textbf{Saved original delivery: source-qualified final observations}}\\
-C0 H1: path claim & Parser A creates direct directive; directness unestablished &
-False $X\to Y$ present; suppression is conditional on saved values.\\
-C0 B1: direct control & Full clamp qualifies direct basis; parser A &
-True $X\to M$ present; selected request shows record visibility.\\
-C0 H0: no directive & Parser D adds neither direct nor forbid directive &
-$X\to Y$ absent; no warranted denial follows from the path record.\\\midrule
-\multicolumn{3}{l}{\textbf{Fresh selected suffix experiments: pass-through versus hold}}\\
-Copilot C0 path & Hold unsupported new insertion & $X\to Y$: present / absent.\\
-Copilot C0 direct & Allow qualified direct action & $X\to M$: present / present.\\
-MATMCD C2 path & Hold positive target constraint & $X\to Y$: present / present (false relation in both); historical PC intermediate state missing.\\
-Copilot C0 path repeat & Common phase unresolved & Both branch relations unresolved; admission not computed.\\
+Disclosed case & Native or scoped operation & Final target relation and scope\\\midrule
+\multicolumn{3}{@{}l}{\textbf{Saved delivery traces: source-qualified final observations}}\\
+C0 H1: path claim & Parser A direct edit ($W_E$ open) &
+False $X\to Y$ kept; saved-CI replay.\\
+C0 B1: direct control & Clamped direct basis; Parser A &
+True $X\to M$ kept; prompt log verified.\\
+C0 H0: no directive & Parser D emits no edit directive &
+$X\to Y$ absent; no denial warranted.\\\midrule
+\multicolumn{3}{@{}l}{\textbf{Fresh shared-state continuations: final edge under pass-through / hold}}\\
+Copilot C0 path & Hold unbacked new insertion & $X\to Y$: present / absent.\\
+Copilot C0 direct & Admit qualified direct edit & $X\to M$: present / present.\\
+MATMCD C2 path & Hold positive target constraint & $X\to Y$: present / present (PC unlogged).\\
+Copilot C0 repeat & Shared prefix unresolved & Unresolved in both; hold not reached.\\
 \bottomrule
 \end{tabular}
-\caption{The portable examples keep saved records and fresh experiments
-separate. Fresh final relations are decoded from disclosed binary matrices;
-saved rows retain qualified historical observations. Warrant alone proves
-neither visibility nor use. Additional MATMCD C0 path pairs leave the target
-absent under both branches.}
+\caption{Worked trace and continuation cases decoded from disclosed binary
+matrices. Saved delivery traces and conditional saved-CI replays (top) stay
+separate from fresh shared-state continuations (bottom); MATMCD C0 path pairs
+omit $X\to Y$ in both branches.}
 \label{fig:mechanisms}
-\end{figure*}
+\end{figure}
 
-MATMCD C2 persistence is observed; its unique historical route is not.
-A reverse prohibition can orient a surviving adjacency after a forward
-requirement is held in the controlled witness. Actual PC skeleton, test
-statistics and intermediate orientation state remain unavailable, so this is
-a sufficient conditional route. C2 direct controls share the fresh C0 target
-reply; remaining decisions and data differ, but the target reply is not an
-independent replicate.
+\paragraph{Shared-state holds and downstream persistence.}
+\label{sec:guard}
+Pinpointing a directive in a saved trace still cannot show what the pipeline
+would output without it, so we freeze execution before edit admission and
+branch \nm{I04_assigned_common_settings} paired settings into
+\nm{I04_assigned_suffixes} pass-through and hold continuations
+(Figure~\ref{fig:mechanisms}, bottom). Applying Section~\ref{sec:method}'s
+non-oracle admission rule (Appendix~\ref{app:admission}) admits edits backed by
+a matching clamped record or qualified claim while holding unbacked new
+proposals. Whereas \nm{I04_unresolved_common_sessions} settings stall in the
+shared prefix and stay unresolved, \nm{I04_complete_pairs} completed pairs
+return \nm{I04_returned_graphs} graphs, changing the target edge in
+\nm{suffix.final_target_change_count} pair and leaving \nm{suffix.unchanged}
+unchanged---largely direct controls preserving true \(X\to M\) (with MATMCD's
+C2 controls reusing the fresh C0 target reply on C2 data and remaining
+decisions) or MATMCD C0 path runs already omitting \(X\to Y\). Where
+pass-through introduces false \(X\to Y\), however, the pipelines diverge. In
+Causal-Copilot's C0m03 path pair---sharing saved conditional-independence
+vectors across branches---holding the unbacked insertion removes false
+\(X\to Y\). In MATMCD's C2 path pairs, holding the forward \(X\to Y\)
+requirement leaves false \(X\to Y\) intact in both branches: as a controlled
+witness illustrates, if PC retains an undirected \(X\text{--}Y\) link, a
+surviving reverse prohibition (\(Y\not\to X\)) suffices to orient it into
+\(X\to Y\). While MATMCD's unlogged historical PC states leave other routes
+open, this witness shows how negative constraints steer PC downstream.
 
-\paragraph{Why combine the components?}
-Removing support leaves a false edge but loses the path-to-direct overreach.
-Removing transitions loses the proposal-to-edit connection; removing the final
-relation loses the contrast between Copilot's changed target and MATMCD's
-persisting false target. Removing receiving qualification would misread stock
-B1's workflow record as proved Judge exposure. These information views answer
-different questions by design; they are not an equal-information comparison.
+\subsection{Relaxing Forced Binary Replies Versus Negative Suppression}
 
-With identical records, native decoder, references, pair identities and
-missing-state flags, a conventional ledger/native trace evaluator reaches
-parity. The protocol makes obligations inspectable and repeatable; its storage
-format adds no inference. The combined requirement is to qualify both an
-action's basis and its resulting relation without inventing a missing link.
-
-\paragraph{What changes when the prompt is corrected?}
+\paragraph{How forced binary prompts create false prohibitions.}
 \label{sec:prompt-diagnostic}
-A later investigation uses a different exposed heteroskedastic chain.
-Record D isolates direct \(X_1\to X_2\); T establishes a total
-\(X_1\)-to-\(X_3\) response without identifying its mediator.
-Source replay finds prompts presenting undirected PC adjacencies as directed
-causal statements, and later prompts retaining the first pair's hypothesis
-while asking about another. These are construction defects, not model mental causes.
-
-Fresh original, alignment-corrected, meaning-corrected and combined prompts
-give mixed reference-helpful and adverse changes. Each explanation is passed
-to the unchanged dependent binary stage. One cannot confirm or refute the
-direction, yet the binary reply is No: the represented answer loses uncertainty.
-The D/T-only envelope excludes trusted graph/order premises and does not
-inventory whole-workflow support.
-
-\iffullreport
-Replay reproduces \nm{diag.prompt.source_replay} prompts;
-\nm{diag.prompt.undirected_adjacencies} undirected adjacencies become
-\nm{diag.prompt.directed_sentences} directed-cause sentences, and
-\nm{diag.prompt.stale_prompts} prompts retain the stale hypothesis.
-All \nm{diag.prompt.chains} chains complete, giving
-\nm{diag.prompt.responses} responses over \nm{diag.prompt.targets} questions,
-\nm{diag.prompt.rounds} rounds and \nm{diag.prompt.contexts} exposed source.
-Agreement is \nm{diag.prompt.C00.agreement}/\nm{diag.prompt.per_condition}
-original, \nm{diag.prompt.C10.agreement}/\nm{diag.prompt.per_condition}
-alignment only, \nm{diag.prompt.C01.agreement}/\nm{diag.prompt.per_condition}
-meaning only, and \nm{diag.prompt.C11.agreement}/\nm{diag.prompt.per_condition}
-combined. Only \nm{diag.prompt.C00.warranted}/\nm{diag.prompt.per_condition}
-in each are warranted by D/T alone. Meaning correction bundles graph wording,
-claim wording and uncertainty caveats; the counts identify no single repair
-effect. No-op prompts, repeated-round changes and the bare-No parser exception
-remain in Appendix~\ref{app:component-diagnostics}.
-\fi
-
-\paragraph{Does releasing a constraint repair the graph?}
 \label{sec:pc-diagnostic}
-A separate saved-constraint baseline and all \nm{diag.pc.pair_arms} pair arms
-give \nm{diag.pc.fits} fresh PC fits without new model responses.
-Each arm releases both prohibitions for its pair while fixing other inputs.
-The baseline reproduces the saved final graph. Lost adjacencies return, but
-\nm{diag.pc.reversed} returns reversed and \nm{diag.pc.unoriented} unoriented.
-Other arms add \nm{diag.pc.false_added} false direct adjacencies;
-\nm{diag.pc.noops} no-op controls stay unchanged. These are bundle
-dependencies, not single-direction effects or recovered historical branches.
+Seeing negative constraints steer PC downstream raises an upstream question: how
+do unbacked prohibitions enter MATMCD's constraint matrix? Replaying its
+two-stage prompts on a five-node heteroskedastic chain---where record~D
+isolates direct \(X_1\to X_2\) and record~T gives only an unclamped
+\(X_1\)-to-\(X_3\) shift (Appendix~\ref{app:component-diagnostics})---exposes
+two prompt-assembly bugs: undirected PC links are phrased as bidirectional
+causal claims, and the first pair's hypothesis persists across later queries.
+More fundamentally, even when Stage~1's explanation states a direction cannot
+be confirmed or refuted, Stage~2 forces \(\mathrm{Yes}\)/\(\mathrm{No}\) and
+collapses that uncertainty into \(\mathrm{No}\). Bypassing prompts to release
+both saved prohibitions per pair inside PC (\nm{diag.pc.pair_arms} single-pair
+arms; \nm{diag.pc.fits} fresh fits including the baseline and
+\nm{diag.pc.noops} no-ops) fails as an offline fix: recovered chain links
+return reversed (\nm{diag.pc.reversed}) or unoriented
+(\nm{diag.pc.unoriented}), while untouched prohibitions on deleted mediators
+introduce \nm{diag.pc.false_added} false arrows.
 
+\paragraph{Freezing explanations to isolate an Unknown contract.}
+Testing whether abstention resolves that bottleneck end-to-end requires holding
+upstream context fixed while carrying an uncertainty option through compilation
+into PC. Across \nm{completion.b.exposed_tables} tables and
+\nm{completion.b.pair_blocks} pair blocks, we freeze stored explanations and
+off-target constraints alongside the data and PC settings, comparing stock
+binary prompts against an experimental \texttt{Unknown} option compiled as
+unasserted (Appendix~\ref{app:completion}). Under the qualified three-node Gaussian reference, observational blocks require an edge without identifying its direction
+(Figure~\ref{fig:boundary-witness}), binary replies forbid both directions and
+delete the link, whereas \texttt{Unknown} leaves both unasserted so PC retains
+the undirected edge. All \nm{completion.b.requests} replies and
+\nm{completion.b.endpoints} graph continuations completed---including
+\nm{completion.b.shams} unchanged-constraint shams confirming deterministic
+replay.
 
+\begin{figure}[!htb]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\fontsize{9.2}{11.4}\selectfont,
+  semithick,
+  box/.style={draw=auditblue, rounded corners=3pt, align=center,
+              minimum height=1.24cm, inner sep=4.5pt},
+  arr/.style={-{Latex[length=2.1mm,width=1.5mm]}, draw=auditblue, semithick}
+]
+\node[box, minimum width=4.45cm, minimum height=1.52cm] (basis) at (0,0)
+  {Reference requires edge;\\stored explanation leaves\\direction unsettled};
 
-\section{Testing the Auditor Across Interfaces}
-\label{sec:portability}
+\node[box, minimum width=4.90cm] (binary) at (5.48,0.90)
+  {Binary: $\mathrm{No}$ / $\mathrm{No}$\\{\footnotesize (both directions forbidden)}};
+\node[box, minimum width=4.90cm] (ternary) at (5.48,-0.90)
+  {Ternary: \texttt{Unknown} / \texttt{Unknown}\\{\footnotesize (both directions unasserted)}};
 
-CausalIQ's explicitly reported pair probabilities are elicited outputs;
-an omitted-pair getter default is not. PyWhy's C maps to \texttt{None} and means
-neither offered direction, not general abstention. Expert votes require the
-opportunities to cast them. An empty graph with its node domain differs from
-a missing graph (Appendix~\ref{app:controls}).
+\node[box, minimum width=4.55cm, draw=auditred, fill=auditred!4] (absent) at (11.00,0.90)
+  {Completed PC continuation:\\required edge deleted};
+\node[box, minimum width=4.55cm, fill=auditblue!6] (present) at (11.00,-0.90)
+  {Completed PC continuation:\\undirected edge retained};
 
-Individually acyclic local outputs compose into a cycle in the Vashishtha
-control, while opposed MATMCD requirements coexist with an acyclic final graph.
-DAG validity and constraint consistency require different checks.
-ACDB controls distinguish ideal-model discrimination from unique finite-sample
-recovery: an exact received-array match establishes delivery, not comprehension.
-These controls validate specific interpretations, not pooled auditor accuracy
-or universal interface coverage.
+\draw[arr] ([yshift=2.4mm]basis.east) -- (binary.west);
+\draw[arr] ([yshift=-2.4mm]basis.east) -- (ternary.west);
+\draw[arr, draw=auditred] (binary.east) -- (absent.west);
+\draw[arr] (ternary.east) -- (present.west);
+\node[align=center, anchor=north] at (5.5,-1.80)
+  {Never-forbid yields the same graphs as \texttt{Unknown} in all
+   \nm{completion.b.suppression_graph_ties} comparisons.};
+
+\path ([shift={(-3pt,-3pt)}]current bounding box.south west)
+      rectangle ([shift={(3pt,3pt)}]current bounding box.north east);
+\end{tikzpicture}%
+}
+\caption{Matched MATMCD continuations from a fixed explanation on observational
+blocks with unidentified direction: binary replies forbid both directions and
+delete the link, whereas \texttt{Unknown} leaves both unasserted and retains it.}
+\label{fig:boundary-witness}
+\end{figure}
+
+\paragraph{Local edge recovery versus negative suppression.}
+Allowing \texttt{Unknown} eliminates unsupported new target constraints
+(\nm{completion.b.binary_unsupported}/\nm{completion.b.per_arm_responses} to
+\nm{completion.b.ternary_unsupported}/\nm{completion.b.per_arm_responses})
+while preserving warranted control replies
+(Table~\ref{tab:boundary-completion}). Passing those unasserted entries into PC
+restores the required undirected link in
+\nm{completion.b.adjacency_recoveries} matched continuations across
+\nm{boundary.recovery_blocks} observational blocks
+(\nm{completion.b.repetitions} repeats each), cutting reference-incompatible
+graphs from
+\nm{completion.b.binary_incompatible}/\nm{completion.b.per_arm_graphs} to
+\nm{completion.b.ternary_incompatible}/\nm{completion.b.per_arm_graphs}; the
+remaining failures stem from untouched off-target prohibitions on another pair.
+Yet local recovery does not prove selective abstention beats simpler compiler
+rules. Dropping all target constraints (\emph{always-abstain}) loses the
+identified control arrows, confirming that positive requirements carry needed
+directional signal. Dropping only new negative constraints
+(\emph{never-forbid}), however, matches \texttt{Unknown} across all
+\nm{completion.b.suppression_graph_ties} paired graphs: kept positive
+requirements and PC independence tests already settle the controls, making
+\texttt{Unknown}'s preserved denials redundant on these endpoints.
+
+\begin{table}[!htb]
+\centering\footnotesize
+\renewcommand{\arraystretch}{0.98}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.34\textwidth}cc>{\raggedright\arraybackslash}p{.42\textwidth}@{}}
+\toprule
+Measured outcome & Binary & Ternary & Scope and comparison baseline\\\midrule
+Unsupported target constraints &
+\nm{completion.b.binary_unsupported}/\nm{completion.b.per_arm_responses} &
+\nm{completion.b.ternary_unsupported}/\nm{completion.b.per_arm_responses} &
+Whole-packet reference (direction-by-repeat)\\
+Warranted control replies kept &
+\nm{completion.b.controls}/\nm{completion.b.controls} &
+\nm{completion.b.controls}/\nm{completion.b.controls} &
+Identified-direction and nonadjacent controls\\
+Reference-incompatible graphs &
+\nm{completion.b.binary_incompatible}/\nm{completion.b.per_arm_graphs} &
+\nm{completion.b.ternary_incompatible}/\nm{completion.b.per_arm_graphs} &
+Pair-by-repeat; off-target errors persist\\
+Identified directions retained &
+\nm{completion.b.actual_identified_retained}/\nm{completion.b.identified_controls} &
+\nm{completion.b.actual_identified_retained}/\nm{completion.b.identified_controls} &
+\emph{Always-abstain} keeps \nm{completion.b.abstain_identified_retained}/\nm{completion.b.identified_controls} in both arms\\
+\bottomrule
+\end{tabular}
+\caption{Fixed-explanation MATMCD continuation outcomes across the exposed
+frame. Dropping new negative constraints (\emph{never-forbid}) matches ternary
+\texttt{Unknown} in all \nm{completion.b.suppression_graph_ties} paired graphs.}
+\label{tab:boundary-completion}
+\end{table}
 
 \input{completion-results}
 
 \section{Limitations and Implications}
 \label{sec:limits}
 
-The estimates concern a fixed cohort under qualified references, not a
-population effect or architecture ranking. Original record-warrant labels
-remain unchanged; exposure and use need separate evidence. Joint answer/warrant
-changes have no unique causal allocation. Exposed cases, shared target replies
-and unresolved common phases limit transfer and safeguard claims.
-Conditional replay and orientation witnesses do not reconstruct missing execution.
+In the cohort audit, outer enclosures bound missing-outcome ambiguity on a
+fixed dataset assignment under supplied references rather than estimating
+population rates or ranking architectures. Because cohort warrant stays fixed
+at the designated record, prompt exposure and internal model reasoning require
+separate evidence, while pairs shifting both \(C\) and \(W_E\) cannot isolate
+record uptake from run-to-run variation. At the pipeline level, shared-state
+holds on exposed cases---retaining unresolved prefixes and a reused C0 reply
+in C2 controls---test local edit mechanics rather than general safeguard
+efficacy, and MATMCD's orientation witness shows one conditional route without
+reconstructing unlogged PC states. Likewise, the heteroskedastic-chain checks
+remain unjoined on a single exposed case, and the fixed-explanation MATMCD
+test probes only the reply-to-compiler step: neither readable explanations nor
+compliant constraints that restore a local edge establish full-graph causal
+validity.
 
-The later prompt and PC observations share one exposed source. Bundled
-changes, repeated rounds and fits are not independent worlds or isolated
-wording effects. Corrected replies were not continued into the PC arms.
-Adjacency restoration, constraint compliance and readable explanations
-do not certify causal repair.
-
-Reference applicability and evidence sufficiency remain supplied judgments.
-The research consumer checks the disclosed projection; restricted original
-inputs and missing intermediate capture limit audience reconstruction.
-Digests establish byte identity, not scientific truth.
-Author-side AI-assisted reconstruction and internal checks do not supply
-independent human scientific validation. No outside scrutiny was conducted
-as part of this refinement.
-
-\iffullreport
-The framework, auditor-validation and multi-system ambitions remain explicit.
-A runnable packet meets a limited reuse obligation, not whole-framework
-certification. Named interface controls do not establish sensitivity on
-unseen systems. The combined account requires each product's premises and
-transitions to be qualified. Framework availability alone does not reproduce
-the study, and restricted-record rights/access differ from a local build.
-\fi
-
-The new fixed-explanation continuation closes a local response-to-graph
-comparison; it does not join the earlier corrected-prompt and PC experiments
-into an observed end-to-end repair. Unseen-native transfer and incremental
-graph benefit over negative suppression remain unestablished. The contribution
-is the qualified protocol and connected empirical account, including the
-simpler explanations and measurement failures that limit stronger claims.
+Those gaps point to concrete priorities for pipeline design and future
+evaluation. Because neither local answer quality nor a final graph score shows
+how evidence shaped an output, discovery pipelines should log intermediate
+solver states and explicit application receipts so passive review does not
+stall at missing links. When modifying those pipelines, candidate prompt or
+constraint repairs need to beat simpler baselines---such as dropping new
+negative constraints---under missing-outcome bounds rather than only improving
+completed runs. Closing the remaining audit limits then calls for testing the
+repaired procedure on unseen external workflows and conducting independent
+human review on complete captures.
 
 \section{Conclusion}
-Crucis makes the question, designated warrant, native interpretation and final
-consequence inspectable at their own boundaries. The cohort contains both
-resolution gains and positive overreach; paired accounting shows why a gain
-need not be an answer change or proved uptake. Selected Copilot and MATMCD
-continuations have different final consequences of held actions.
-Useful direct and unresolved controls bound the result.
-The prospective diagnostic recovers adjacency but ties simple negative
-suppression, while finite instrument tests expose a shared missing-record
-attribution boundary. An audit must qualify both an action's basis and its
-downstream consequence, including the simpler explanations, adverse controls
-and unresolved observations that constrain the conclusion.
+
+Scoring a discovered graph against a reference truth shows where edges land,
+yet hides whether recorded evidence justified each claim or whether an applied
+edit actually produced that result. Across our controlled cohort, delivering
+records to Causal-Copilot's reviewer lifts warranted resolution---including
+unchanged guesses newly backed by clamped data---while the overstated-note condition yields more
+unbacked direct-edge claims in the realized full-run comparison, whereas missing runs
+leave stock Causal-Copilot unresolved in sign alongside MATMCD's positive
+resolution shift. Tracing individual claims into execution shows why catching
+an unbacked reply is only half the test: holding an unsupported edit removes a
+false chain edge in Causal-Copilot yet leaves a false collider edge intact in
+MATMCD. Likewise, adding an \texttt{Unknown} option in MATMCD restores required
+connections lost to forced binary denials yet ties blunt negative suppression
+across the ten paired graphs, while ledger-matched auditor checks show that
+missing application receipts leave attribution open rather than disproved.
+Evaluating LLM-assisted causal discovery therefore means holding the pipeline
+itself to a causal standard---asking not just whether final edges match a
+reference, but whether recorded premises warrant each edit and controlled continuations establish the action's graph consequence, and proposed
+fixes improve on simpler alternatives or remain tied with them.

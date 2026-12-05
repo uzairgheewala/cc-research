@@ -1,11 +1,13 @@
-\begin{table}[H]
-\caption{Assigned task identities by product and lane. These are execution
-obligations, not counts of independent datasets or successful graph outputs.
-All core contrasts use the same \nm{core_input_datasets} datasets. A dash denotes
-no assignment in that cell.}
+\begin{table}[!htb]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.02}
+\caption{Assigned execution-task identities by product and study lane
+(\nm{main_task_identities} total obligations). Entries count scheduled task
+slots rather than independent datasets or completed graph outputs; all core
+contrasts reuse the same \nm{core_input_datasets} synthetic tables, and a dash
+denotes no assignment in that cell.}
 \label{tab:coverage}
-\centering\small
-\begin{tabular}{l@{\hspace{1.2em}}r@{\hspace{1.2em}}r@{\hspace{1.2em}}r@{\hspace{1.2em}}r}
+\begin{tabular}{@{}l@{\hspace{1.6em}}r@{\hspace{1.6em}}r@{\hspace{1.6em}}r@{\hspace{1.6em}}r@{}}
 \toprule
 Product & Core & Harder & Measured & Frontier\\\midrule
 Copilot, delivery & \nm{tasks.copilot_delivery.core} & --- & --- & ---\\

@@ -2,174 +2,326 @@
 \label{app:completion}
 
 \subsection{How to read the evidence}
-This appendix separates the original finite auditor test, its versioned repair,
-and the fixed-explanation response experiment. The portable account is
-\texttt{completion-evidence.json}; \texttt{completion\_check.py} recomputes its
-measurement counts and checks registry bindings. It does not recreate private
-provider replies, authenticate every original reference, or execute a native
-causal learner. Source hashes bind the closed private measurement accounts.
-
-The numeric supplement goes further than counting supplied verdicts.
-\texttt{boundary\_\allowbreak numeric\_\allowbreak objects.json} contains the recorded block-level
-Gaussian laws and intervention premises, effective constraints and complete
-returned graph matrices under neutral labels.
-\texttt{boundary\_check.py} enumerates the admissible acyclic models,
-checks their exact conditional independences and intervention contrasts,
-and derives compatibility, target-constraint support, shams and suppression
-equality from these objects. It imports no native solver and makes no new fit.
-This supports detached conditional derivation of the later diagnostic;
-it still does not authenticate the original source authority, provider text,
-receiver exposure or the omitted numerical input tables.
+This appendix documents three distinct prospective artifacts: (i) the original
+finite stress test of the passive auditor against an equal-information ledger,
+(ii) the versioned passive-auditor repair and offline qualification, and
+(iii) the end-to-end fixed-explanation MATMCD \texttt{Unknown} continuation
+diagnostic. Each artifact is verified offline from the manuscript artifact
+directory using only the Python~3.11+ standard library:
+\begin{quote}\small
+\texttt{python -I -B completion\_check.py}\\
+\texttt{python -I -B qualification\_check.py}\\
+\texttt{python -I -B boundary\_check.py}
+\end{quote}
+First, \texttt{completion\_check.py} verifies \path{completion-evidence.json},
+recomputing auditor verdict counts, ledger parity, response and graph
+denominators, and \path{numbers.json} bindings against pinned source hashes
+without recreating private provider replies or executing a third-party causal
+learner. Second, \texttt{qualification\_check.py} verifies
+\path{qualification-results.json} across both the initial repair test and its
+exposed amendment. Third, going beyond summary counts,
+\path{boundary_numeric_objects.json} records the exact three-node Gaussian
+covariance matrices, full-clamp intervention records, effective background
+knowledge matrices (\texttt{cause\_row\_effect\_column}), raw endpoint marks,
+PC solver settings (\(\alpha=0.05\), Fisher-Z test, \texttt{stable=True}), and
+returned \(3\times 3\) graph matrices (\texttt{effect\_row}) under canonical
+node labels \((A,B,C)\). Running \texttt{boundary\_check.py} invokes
+\path{derive_boundary_objects.py} to enumerate all \(25\) three-node DAGs per
+block, check exact \(d\)-separation against Gaussian partial-correlation
+independences alongside linear-Gaussian noise-variance and intervention
+witnesses, and derive whole-reference graph compatibility, target-constraint
+support, sham equality, and \emph{never-forbid} parity without importing
+\texttt{causal-learn} or authenticating raw source custody, provider text,
+receiver comprehension, or unbundled \(1{,}000\)-row CSV files.
 
 \subsection{Original auditor test and reference limitations}
-The frame contains \nm{completion.a.episodes} constructed episodes in
-\nm{completion.a.families} purposive families, observed through
-\nm{completion.a.views} views per procedure. Candidate and ledger calculations
-are distinct, but share declared parsing/binding machinery and the same
-substantive attribution policy. The repeated methods and views do not multiply
-independent scientific cases. Opaque identity variation is not unseen-mechanism
-transfer.
+Before relying on passive log review to attribute graph errors, we tested
+whether Crucis's frozen passive procedure adds or loses conclusions relative to
+a conventional proposition-level ledger given identical inputs, and where
+incomplete logs break attribution. The test frame comprises
+\nm{completion.a.episodes} constructed episodes spanning
+\nm{completion.a.families} purposive failure and control families, each
+observed across three partial-to-complete log views (\texttt{L0}, \texttt{L1},
+and \texttt{L2}) to yield \nm{completion.a.views} views per method
+(\nm{completion.a.assessments} view assessments across both procedures). While
+the candidate passive procedure and equal-information ledger compute over
+distinct internal representations, they share native output decoders and apply
+the same substantive attribution rules; varying synthetic episode identifiers
+checks rule execution rather than transfer to unseen external workflows.
 
-Both procedures match \nm{completion.a.conformant} original keys and deviate on
-\nm{completion.a.deviations} assignments requiring restraint. Some deviations
-share the same observation pattern. The issue is semantic: lack of a recorded
-application can leave history unknown even when the current record fails to
-entail an attribution. A key interpreted as historical observation cannot be
-silently replaced by a record-warrant question.
-
-The independent reference review records
-\nm{completion.a.reference_lineage_failures} own-history projection-witness
-failures and \nm{completion.a.reference_conflicts} final-event/output conflicts.
-An explicit application receipt can support that narrower event while an
-inconsistent endpoint leaves a whole-history override unresolved. Eligibility
-labels also require qualification. These issues accompany the original score;
-they are not deleted or assigned new keys after seeing the answers.
+Across all \nm{completion.a.views} views, the two procedures return identical
+verdicts and match \nm{completion.a.conformant}/\nm{completion.a.views}
+original primary keys---detecting all \nm{completion.a.defects} keyed
+observable defects (alongside \(2\) keyed positive event and dependency
+findings) and withholding definite objections on \(25\) of
+\nm{completion.a.required_holds} restraint-required views. Crucially, both
+deviate together on the remaining \nm{completion.a.deviations} restraint
+assignments (partial views \texttt{L1} in families \texttt{A02} and
+\texttt{A03}, where episodes share observation templates) whenever logs record
+a proposed edit and final graph while omitting whether the edit was actually
+applied. Without an application receipt, historical execution is unknown and
+attribution must remain \texttt{unresolved}; instead, both procedures emitted a
+definite negative attribution verdict, conflating whether a partial log proves
+an edit occurred with whether the historical action is known. Post-run review
+of the constructed test suite also identified
+\nm{completion.a.reference_lineage_failures} partial-view consistency flaws
+(\emph{own-history projection-witness failures}, where a constructed
+\texttt{L0} or \texttt{L1} packet was not a strict subset projection of its own
+episode's full \texttt{L2} history) and \nm{completion.a.reference_conflicts}
+step-receipt-versus-endpoint conflicts (where an explicit application receipt
+supports the narrower claim that an edit was applied at that step even while an
+inconsistent final output leaves whole-history persistence or override
+unresolved), alongside eligibility tags needing tighter qualification. Those
+flaws remain preserved alongside the original
+\nm{completion.a.conformant}/\nm{completion.a.views} score rather than cleaned
+retroactively.
 
 \subsection{A separate qualification and its exposed amendment}
 \label{app:qualification}
-The repaired passive procedure separates record warrant from historical
-application and override. A missing application receipt leaves history open;
-a definite event requires a bound observation. Endpoint conflicts can leave
-override unresolved while preserving a narrower recorded application.
+To repair that missing-receipt error without rewriting the original run,
+passive-auditor version \texttt{2.0} (\path{qualification-results.json})
+separates designated-record warrant from historical edit application and
+whole-history override: a missing application receipt keeps execution history
+\texttt{unresolved}, a definite application verdict requires a bound receipt,
+and an endpoint conflict can leave whole-history override \texttt{unresolved}
+while preserving a narrower recorded application event. Prior to execution, one
+author role froze \nm{qualification.assigned} packet assignments across \(22\)
+episodes (\nm{qualification.assessments} assessments across the candidate
+procedure and equal-information ledger) and a second role derived reference
+keys without inspecting procedure outputs. Both procedures agreed on every
+packet and matched \nm{qualification.matches}/\nm{qualification.assigned}
+original keys, or \nm{qualification.prematches}/\nm{qualification.prequalified}
+literal matches after setting aside \nm{qualification.occurrence_ambiguous}
+pre-output occurrence-selection ambiguity (\texttt{c14\_repeated\_closed},
+where repeated application events lacked a target-occurrence selector before
+output), with both denominators retained.
 
-Before evaluation, a separate constructor froze
-\nm{qualification.assigned} packet assignments, and a second role derived
-reference answers without procedure outputs. Each procedure matched
-\nm{qualification.matches}/\nm{qualification.assigned} original keys.
-Excluding an occurrence-selection ambiguity identified before output gives
-\nm{qualification.prematches}/\nm{qualification.prequalified} literal
-matches. These denominators are preserved, not retrospectively cleaned.
+Post-output audit of the \texttt{3} remaining mismatches uncovered reference
+key omissions missed by the second role rather than attribution reversals:
+\nm{qualification.state_ambiguous} overly narrow state key
+(\texttt{c33\_inapplicable\_reference}, whose key permitted \texttt{unresolved}
+where incompatible model assumptions yielded \texttt{inapplicable}) and
+\nm{qualification.underqualified} information-retention controls
+(\texttt{c35\_alternate\_carrier} and \texttt{c36\_closed\_carrier\_loss}) that
+omitted an independent premise naming which required adjacency had to survive
+across downstream state channels (\emph{carriers}), causing both procedures to
+withhold conclusions. All \nm{qualification.unique_after_review} remaining
+uniquely qualified packets match, though screening reference keys after
+observing outputs bounds this subset as an internal consistency check rather
+than a fresh blind test or field accuracy rate.
 
-Postoutput inspection found further reference limits: a state label was too
-narrow, and \nm{qualification.underqualified} intended retention controls
-did not independently specify the information to be preserved. Both procedures
-withheld conclusions on those packets. The second key derivation had also
-missed these limits. The \nm{qualification.unique_after_review} remaining
-uniquely qualified assignments match, but this screened subset is not another
-blind evaluation or a field accuracy estimate.
+A separate exposed amendment (procedure version \texttt{2.1}) marks unspecified
+multi-occurrence application queries \texttt{unresolved} and adds distinct
+amended retention packets carrying an explicit required-adjacency premise while
+leaving the original packets untouched (separating information preserved in an
+active alternate state channel from loss across closed empty channels). All
+\nm{qualification.targeted_matches}/\nm{qualification.targeted_assessments}
+method-by-case checks match their amended keys as exposed regression controls
+rather than fresh blind validation. A subsequent implementation guard
+(procedure version \texttt{2.2}) verifying event readability before grading
+record warrant on private-motive claims passes exposed regression checks and
+leaves both recorded qualification stages (\texttt{2.0} and \texttt{2.1})
+unchanged; shared decoders, author-constructed episodes, and imperfect keys
+preclude unseen-workflow qualification claims.
 
-One subsequent exposed amendment makes unspecified multiple application
-occurrences unresolved. Separate retention copies supply an independently
-stipulated required-adjacency premise; their original carriers are unchanged.
-These distinguish an active alternate carrier from a closed empty channel.
-All \nm{qualification.targeted_matches}/\nm{qualification.targeted_assessments}
-targeted method--case assessments match their amended envelopes. They are
-exposed controls, not recovered original evidence or fresh validation.
-\texttt{qualification-results.json} preserves both stages;
-\texttt{qualification\_check.py} checks their disclosed accounting.
-Shared codecs, author-constructed finite cases and imperfect references limit
-the conclusion. No qualification of unseen native workflows follows.
-The current implementation additionally qualifies event readability before
-judging record warrant for private-motive assertions. This later guard is
-covered by exposed regression checks; it does not change either recorded
-qualification stage.
+\subsection{Information, reference, and five-block assignment map}
+Appendix~\ref{app:component-diagnostics} showed on a single heteroskedastic
+chain that MATMCD's Stage-2 prompt collapses expressed uncertainty into
+\texttt{<No>} while offline PC pair releases add false edges, leaving the
+prompt-to-PC link unjoined. To test that reply-to-compiler bottleneck
+end-to-end with upstream context held fixed, we evaluate
+\nm{completion.b.exposed_tables} three-node tables (\(1{,}000\) rows over
+canonical nodes \(A,B,C\) with order-free labels) organized into
+\nm{completion.b.pair_blocks} pair blocks (\texttt{pair1}--\texttt{pair5};
+Table~\ref{tab:boundary-blocks}). Under acyclicity, full observation,
+faithfulness, no selection bias, and independent centered Gaussian noises with
+general positive error variances (imposing no equal-variance assumption), \(C\)
+is independent of \((A,B)\) throughout while \((A,B)\) has unit marginal
+variances and correlation \(\rho_{AB}\in\{\frac{1}{3},\frac{2}{3}\}\). Across
+purely observational blocks (\texttt{pair1} and \texttt{pair2}, regime
+\texttt{U}), opposite orientations \(A\to B\) and \(B\to A\) induce the exact
+same multivariate Gaussian law, requiring an \(A\text{--}B\) edge while leaving
+its direction unidentified. Identified-direction control blocks (\texttt{pair3}
+and \texttt{pair4}, regimes \texttt{I+} and \texttt{I-}) pair those Gaussian
+laws with a qualified full-clamp intervention (\(\operatorname{do}=\pm 1\) with
+\(C=0\) clamped), uniquely identifying \(A\to B\) in \texttt{pair3} (mean
+contrast \(\frac{2}{3}\)) and \(B\to A\) in \texttt{pair4} (mean contrast
+\(\frac{4}{3}\)). Finally, nonadjacent control block \texttt{pair5} reuses
+Source Table~1 (\(\rho_{AB}=\frac{1}{3}\), observational regime \texttt{U}) to
+query the independent pair \((A,C)\) while retaining Table~1's stored
+off-target prohibitions (\(A\not\to B,\ B\not\to A\)).
 
-\subsection{Information, reference and receiving scope}
-The response experiment uses a correlated Gaussian pair and an independent
-variable under acyclicity, full observation, faithfulness and general positive
-noise variances. Opposite recursive orientations can induce the same full
-observational law. The law requires adjacency but does not identify direction.
-Other blocks supply qualified intervention evidence identifying a direction;
-the nonadjacent control uses the independent variable. The accepted class and
-ideal law are separate from finite numerical tables.
-
-The binary stage receives the actual earlier explanation, not a second complete
-copy of the original scientific packet. The explanations state relevant
-nonidentification, intervention or independence conclusions, but not every
-source premise. Accordingly, unsupported constraints in
-Table~\ref{tab:boundary-completion} are evaluated against the whole supplied
-reference; this is not an unqualified receiver-only warrant rate.
-
-The native question asks whether changing the source directly affects the
-target. It does not ask whether the evidence establishes that effect. Actual
-binary \texttt{No} replies must not be redescribed as correct epistemic
-``not established'' answers misread by a deterministic parser.
-
-\subsection{Treatments and actual continuations}
-Fresh binary and ternary requests share the stored explanation and target.
-There are \nm{completion.b.repetitions} observed repetitions per contract,
-with \nm{completion.b.requests} replies total. The ternary request introduces
-an uncertainty option and a declared compiler extension. Exact affirmative and
-negative tags retain their native directed meanings; exact \texttt{Unknown}
-introduces no new directional constraint. This estimates the specified
-message/compiler package, not a hidden reasoning process.
-
-Each completed response set feeds actual, sham, never-forbid and always-abstain
-continuations. Never-forbid discards new negatives but keeps positives;
-always-abstain discards both. Neither erases other inherited matrix entries.
-Effective background knowledge, unchanged non-target entries and returned
-graphs are bound separately. All \nm{completion.b.shams} shams match.
-
-The observed ternary response preserves warranted negative information that
-never-forbid discards. Nevertheless, those negatives are not operationally
-necessary for the observed graph endpoints, so suppression ties ternary.
-That is not evidence that negative constraints are always dispensable.
-Conversely, the identified controls expose the information lost by blanket
-abstention, even when an undirected graph remains compatible with the reference.
-
-\subsection{Failures, exposure and interpretation}
-An original transport cutoff and an explicitly adopted encoding-only continuation
-remain separate records. Only untouched requests were continued under the
-original cumulative limits; no completed reply was repeated. The complete
-assignment frame has no missing response or graph endpoint. The earlier cutoff
-is preserved rather than rewritten as a successful original execution.
-
-Bare \texttt{Unknown} interpretations differ between the sealed text readers:
-explicit unresolvedness versus a permitted label without an express inability
-statement. Both agree these tags are not categorical relation assertions;
-ordinary replies do not separately assert unique identification. The compiler
-and graph comparison does not require a conclusion about private belief.
-
-Internal roles share model families and some machinery. Source coverage,
-reference-construction flaws and disclosed review-resource deviations limit
-independence claims. No outside or human validation occurred. Raw provider,
-third-party prompt and operational artifacts remain subject to access/rights
-review. Reconstructing the portable account is not a complete raw-evidence
-release or a guarantee of general auditor soundness.
-
-\clearpage
-\subsection{What the closest methods already provide}
-Table~\ref{tab:capabilities} compares selected demonstrated capabilities,
-not differently defined scores. An unverified capability is not an absence
-claim. These precedents make a narrower contribution necessary: binding a
-native answer to its designated warrant, actual consumed authority and final
-relation across the studied external consumers.
-
-\begin{table}[H]
-\centering\small
-\begin{tabular}{p{.16\textwidth}p{.37\textwidth}p{.39\textwidth}}
+\begin{table}[!htb]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.05}
+\setlength{\tabcolsep}{4pt}
+\caption{Five-block assignment and denominator map for the fixed-explanation
+MATMCD continuation diagnostic (\nm{completion.b.exposed_tables} source tables
+\texttt{T1}--\texttt{T4}; \nm{completion.b.pair_blocks} blocks;
+\nm{completion.b.repetitions} repetitions per arm). Directional queries nest
+within blocks (\(\nm{completion.b.pair_blocks}\times 2\text{ directions}\times
+\nm{completion.b.repetitions}=\nm{completion.b.per_arm_responses}\) replies per
+arm; \nm{completion.b.requests} total), and graph endpoints nest at the
+block-by-repeat level (\(\nm{completion.b.pair_blocks}\times
+\nm{completion.b.repetitions}=\nm{completion.b.per_arm_graphs}\) actual graphs
+per arm; \nm{completion.b.endpoints} total across \texttt{actual},
+\texttt{sham}, \emph{never-forbid}, and \emph{always-abstain}).}
+\label{tab:boundary-blocks}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.14\textwidth}>{\raggedright\arraybackslash}p{.22\textwidth}>{\raggedright\arraybackslash}p{.21\textwidth}>{\raggedright\arraybackslash}p{.16\textwidth}>{\raggedright\arraybackslash}p{.19\textwidth}@{}}
 \toprule
-Work & Demonstrated operation & Consequence for this paper\\\midrule
-Heuresis \citep{ma2026heuresis} & Instrumented graph edits, statistical evidence, trace decomposition and independent instrument checks & Trace attribution and instrument validation are established; our native-consumer warrant contract is a separate target.\\
-ABAPC-LLM \citep{li2026abapc} & Uncertainty-filtered semantic directions become hard facts conditional on a reduced skeleton; constraint and final-graph outcomes are evaluated separately & Abstention and constraint quality are established; the new diagnostic does not introduce them.\\
-MosaCD \citep{lyu2026mosacd} & Statistical skeleton plus orientation votes; core partial graph separated from optional completion & Information can survive in another carrier; one missing directional primitive does not imply whole-workflow impossibility.\\
-CausalVerify \citep{causalverify2026} & Separate design, execution and recovery; paired upstream substitutions & Layer-scoped controlled continuations are established, for different propositions and consumers.\\
-Crucis Q1 application & Qualified native-answer, record-warrant, consumed-authority and final-relation comparisons & Selected consumers and finite instrument tests, including ledger parity, suppression parity and unresolved records; no universal certification.\\
+Block (table; target) & Regime \& admissible DAGs & Binary vs.\ Ternary replies (2 repeats) & Incompat.\ graphs (Bin.\ / Tern.) & Compiler baselines (\emph{never-forbid} / \emph{abstain})\\\midrule
+\texttt{pair1} (\texttt{T1}; \(A,B\)) &
+Obs.\ (\(\rho=\tfrac{1}{3}\)); \(\{A\to B,\ B\to A\}\) &
+\texttt{No,No} (4 unsup.) vs.\ \texttt{Unk,Unk} (0 unsup.) &
+2/2 vs.\ 0/2 (recovers \(A\text{--}B\)) &
+Ties Tern.\ (2/2) / keeps \(A\text{--}B\)\\
+\texttt{pair2} (\texttt{T2}; \(A,B\)) &
+Obs.\ (\(\rho=\tfrac{2}{3}\)); \(\{A\to B,\ B\to A\}\) &
+\texttt{No,No} (4 unsup.) vs.\ \texttt{Unk,Unk} (0 unsup.) &
+2/2 vs.\ 0/2 (recovers \(A\text{--}B\)) &
+Ties Tern.\ (2/2) / keeps \(A\text{--}B\)\\
+\texttt{pair3} (\texttt{T3}; \(A,B\)) &
+Clamped \(\operatorname{do}(A)\); \(\{A\to B\}\) &
+\texttt{Yes,No} in both (4/4 warranted) &
+0/2 vs.\ 0/2 (\(A\to B\) kept) &
+Ties Tern.\ (2/2) / loses arrow (0/2)\\
+\texttt{pair4} (\texttt{T4}; \(A,B\)) &
+Clamped \(\operatorname{do}(B)\); \(\{B\to A\}\) &
+\texttt{No,Yes} in both (4/4 warranted) &
+0/2 vs.\ 0/2 (\(B\to A\) kept) &
+Ties Tern.\ (2/2) / loses arrow (0/2)\\
+\texttt{pair5} (\texttt{T1}; \(A,C\)) &
+Obs.\ nonadj.\ (\(A\perp C\)); inherits \(A\not\to B,B\not\to A\) &
+\texttt{No,No} in both (4/4 warranted) &
+2/2 vs.\ 2/2 (\(A\text{--}B\) lost off-target) &
+Ties Tern.\ (2/2; CI drops \(A\text{--}C\)) / empty\\\midrule
+Frame totals &
+\nm{boundary.recovery_blocks} obs.\ recovery + 3 control blocks &
+\nm{completion.b.binary_unsupported}/\nm{completion.b.per_arm_responses} vs.\ \nm{completion.b.ternary_unsupported}/\nm{completion.b.per_arm_responses} unsup.; \nm{completion.b.controls}/\nm{completion.b.controls} controls &
+\nm{completion.b.binary_incompatible}/\nm{completion.b.per_arm_graphs} vs.\ \nm{completion.b.ternary_incompatible}/\nm{completion.b.per_arm_graphs} (\nm{completion.b.adjacency_recoveries} recov.) &
+\nm{completion.b.suppression_graph_ties}/\nm{completion.b.pair_repetition_comparisons} ties; \nm{completion.b.actual_identified_retained}/\nm{completion.b.identified_controls} vs.\ \nm{completion.b.abstain_identified_retained}/\nm{completion.b.identified_controls} arrows\\
 \bottomrule
 \end{tabular}
-\caption{Selected primary-method comparison. It is neither an exhaustive
-capability audit nor evidence that Crucis dominates the preceding methods.
-Schema, CausaLab and GoT-CD supply further precedents discussed in
-Section~\ref{sec:prior}.}
+\end{table}
+
+Ideal continuous Gaussian laws remain distinct from the finite \(1{,}000\)-row
+tables passed to PC. Because Stage~2 receives the stored Stage-1
+explanation---which states the relevant nonidentification, clamped
+intervention, or independence conclusion without repeating every underlying
+structural assumption---unsupported target constraints in
+Tables~\ref{tab:boundary-completion} and~\ref{tab:boundary-blocks} are graded
+against the whole supplied block reference rather than as an unqualified
+Stage-2-only warrant rate. Moreover, because MATMCD's native Stage-2 prompt
+asks an ontological causal question (\emph{``if A is modified, will it have a
+direct impact on B?''}) rather than an epistemic warrant question, binary
+\texttt{<No>} replies on \texttt{pair1} and \texttt{pair2} compile directly
+into false zero entries and cannot be reinterpreted as valid ``not
+established'' judgments misread by our parser.
+
+\subsection{Treatments and actual continuations}
+Holding the stored Stage-1 explanation, numerical array, PC parameters, and
+non-target constraints fixed, fresh binary and ternary requests run for
+\nm{completion.b.repetitions} repetitions per ordered direction across all
+\nm{completion.b.pair_blocks} blocks (\nm{completion.b.per_arm_responses}
+replies per arm; \nm{completion.b.requests} total). The experimental ternary
+arm appends an exact \texttt{<Unknown>} choice paired with a declared compiler
+extension (not part of stock MATMCD): \texttt{<Yes>} (\texttt{1}, required
+arrow) and \texttt{<No>} (\texttt{0}, forbidden arrow) retain their native
+meanings, whereas \texttt{<Unknown>} compiles to \texttt{-1} (unasserted),
+evaluating an explicit message-and-compiler package rather than hidden model
+beliefs.
+
+\paragraph{Recorded model and request order.}
+\input{runtime-settings}
+
+Each completed reply pair drives four PC continuations without altering
+inherited off-target matrix entries (\nm{completion.b.endpoints} complete graph
+endpoints total): \texttt{actual} (compiled target constraints), \texttt{sham}
+(re-running PC on identical effective constraints to confirm deterministic
+replay, with all \nm{completion.b.shams} shams matching \texttt{actual} in
+graph, constraint matrix, and effective authority), \emph{never-forbid}
+(replacing new target \texttt{0} prohibitions with \texttt{-1} while keeping
+\texttt{1} requirements), and \emph{always-abstain} (setting both target
+directions to \texttt{-1}). As Table~\ref{tab:boundary-blocks} shows, allowing
+\texttt{Unknown} cuts unsupported target constraints from
+\nm{completion.b.binary_unsupported}/\nm{completion.b.per_arm_responses} to
+\nm{completion.b.ternary_unsupported}/\nm{completion.b.per_arm_responses} and
+restores required undirected \(A\text{--}B\) in all
+\nm{completion.b.adjacency_recoveries} observational continuations across
+\texttt{pair1} and \texttt{pair2}, reducing reference-incompatible graphs from
+\nm{completion.b.binary_incompatible}/\nm{completion.b.per_arm_graphs} to
+\nm{completion.b.ternary_incompatible}/\nm{completion.b.per_arm_graphs} (where
+\texttt{pair5}'s two runs still fail due to untouched off-target prohibitions
+on \(A\text{--}B\)). Although ternary replies retain all
+\nm{completion.b.controls}/\nm{completion.b.controls} warranted control
+constraints across \texttt{pair3}--\texttt{pair5}, kept positive requirements
+(\texttt{pair3}, \texttt{pair4}) and PC's Fisher-Z independence test
+(\texttt{pair5}) already settle those blocks without negative target entries,
+so \emph{never-forbid} matches all \nm{completion.b.suppression_graph_ties}
+ternary graphs (showing negative constraints are redundant on these endpoints
+without implying universal dispensability). Conversely, \emph{always-abstain}
+loses all \nm{completion.b.identified_controls} identified arrows on
+\texttt{pair3} and \texttt{pair4}
+(\nm{completion.b.abstain_identified_retained}/\nm{completion.b.identified_controls}
+versus
+\nm{completion.b.actual_identified_retained}/\nm{completion.b.identified_controls})
+even though its undirected \(A\text{--}B\) output remains skeleton-compatible
+with the single-DAG references.
+
+\subsection{Failures, exposure, and interpretation}
+An initial transport-encoding cutoff and an explicitly authorized encoding-only
+continuation are recorded as separate provenance events: only untouched
+requests were dispatched within the original cumulative budget, no completed
+reply was repeated, and the full assignment frame closed with zero missing
+replies or graph endpoints. Separate sealed text readers differ narrowly on
+bare \texttt{Unknown} strings (requiring an express inability statement versus
+accepting a permitted uncertainty tag without extra prose), while agreeing that
+those tags make no categorical causal claim and that the compiler-to-PC
+contrast depends only on compiled matrix entries. Because internal construction
+and review roles share model families alongside source-custody gaps, reference
+imperfections, and disclosed review-budget adjustments, independence remains
+bounded, and raw provider traces, third-party prompt code, and operational
+artifacts stay governed by the Tier~C access limits in the Appendix Preface.
+
+\subsection{What the closest methods already provide}
+Table~\ref{tab:capabilities} compares demonstrated audit operations across the
+closest primary precedents rather than comparing differently defined benchmark
+scores (leaving unverified capabilities open rather than claiming their
+absence). Naming what prior frameworks already establish sharpens our specific
+empirical target: chaining designated-record warrant, prompt exposure, compiled
+solver constraints, and baseline-checked graph outcomes across externally
+developed discovery pipelines while holding the passive auditor itself to an
+equal-information ledger and missing-receipt standard.
+
+\begin{table}[!htb]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.05}
+\setlength{\tabcolsep}{4.5pt}
+\caption{Demonstrated operations across close precedents (neither an exhaustive
+capability census nor a claim of overall superiority). Schema
+\citep{feng2026schema}, CausaLab \citep{yang2026causalab} (using shift-style
+rather than full-clamp interventions), and GoT-CD \citep{nagesh2026gotcd}
+(reporting adverse fairness-pathway cases alongside gains) provide complementary
+replay and step-hypothesis precedents discussed in Section~\ref{sec:prior}.}
 \label{tab:capabilities}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.21\textwidth}>{\raggedright\arraybackslash}p{.37\textwidth}>{\raggedright\arraybackslash}p{.36\textwidth}@{}}
+\toprule
+Work & Demonstrated operation & Consequence for this report\\\midrule
+Heuresis \citep{ma2026heuresis} &
+Instrumented graph edits paired with statistical evidence, trace decomposition, and independent checker validation &
+Establishes edit-trace attribution and checker validation; Crucis targets record warrant and handoff across external pipelines.\\
+ABAPC-LLM \citep{li2026abapc} &
+Uncertainty-filtered directional claims compiled as hard constraints on a reduced skeleton, grading constraints and final graphs separately &
+Establishes uncertainty-aware constraint compilation; our fixed-explanation \texttt{Unknown} test probes when it ties blunt negative suppression.\\
+MosaCD \citep{lyu2026mosacd} &
+Statistical skeleton paired with orientation votes, separating a core partial graph from optional completion &
+Shows causal signal can survive in an alternate state channel, so one flawed directional step need not break a whole workflow.\\
+CausalVerify \citep{causalverify2026} &
+Separate verification of design, execution, and recovery via paired upstream substitutions &
+Establishes layer-scoped controlled continuations on distinct causal-analysis propositions and consumers.\\
+Crucis (this report) &
+Linked checks of native answers, record warrant \(W_E\), prompt delivery, compiled solver constraints, and baseline-checked final graphs &
+Exposes cross-stage handoff, hold-persistence, and suppression-parity boundaries on external pipelines, plus shared missing-receipt auditor limits.\\
+\bottomrule
+\end{tabular}
 \end{table}

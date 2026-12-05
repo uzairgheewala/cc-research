@@ -1,4 +1,17 @@
-# Full Q1 report and ICML candidate
+# Q1 final report: source and calculation index
+
+[Read the released PDF](releases/final-2026-12-04/report.pdf) ·
+[Overleaf ZIP and release account](releases/final-2026-12-04/README.md) ·
+[TA result-by-result guide](../../TA_REVIEW_GUIDE.md).
+
+The course report is the current released edition. The ICML files are a separate
+development candidate; shared source updates do not constitute a fresh ICML build
+or review. Retain that distinction when using older handoffs below.
+
+From the research root, run `python -I -B tools/check_final_ci.py` and
+`python -I -B tools/verify_final_report.py`. In this directory, initialize missing
+generated files with `python -I -B check.py --initialize` before read-only checks.
+
 
 Tickets: DLV-06, DLV-08, DLV-09, DLV-10, DLV-11. Completion revision, 27 November 2026.
 

@@ -1,122 +1,49 @@
-\section{Testing the Measurement and Its Consequences}
+\section{Validating the Audit Chain}
+\label{sec:portability}
 \label{sec:completion}
 
-The earlier cases motivate two further checks. Can the audit procedure
-distinguish a supported finding from an observation it does not have? And can
-a response contract change a final graph when the upstream explanation is fixed?
-These are separate experiments with separate units.
+\paragraph{Preserving native interface semantics.}
+Linking record warrant and prompt exposure to final graph edits across
+Sections~\ref{sec:cohort}--\ref{sec:pc-diagnostic} holds only if each adapter
+reads a pipeline's native outputs as built, without injecting silent defaults
+(Appendix~\ref{app:controls}). On query interfaces, targeted controls verify
+that omitted getter fallbacks in CausalIQ \citep{causaliq_knowledge} are not misread as elicited
+probabilities, and that PyWhy's \texttt{None} choice \citep{pywhy_llm} denotes neither offered
+direction rather than general abstention, restricting vote tallies to recorded
+query opportunities. On structural and session boundaries, controls keep an
+empty graph over a declared node set distinct from a missing output, while
+separating global acyclicity from local DAG fragments \citep{vashishtha2025causal} or
+conflicting input constraints (MATMCD). Likewise, ACDB session checks separate
+ideal-model discrimination and verified array delivery from finite-sample
+recovery or model comprehension. Because adapter fidelity at individual
+boundaries neither demonstrates what combining all four stages buys nor tests
+attribution under partial logs, we next synthesize the cross-stage chain and
+benchmark log-only attribution against an equal-information ledger.
 
-\paragraph{A finite test of the auditor.}
-A frozen passive research procedure and an equal-information ledger each
-assessed \nm{completion.a.views} views of
-\nm{completion.a.episodes} constructed episodes. Both matched
-\nm{completion.a.conformant}/\nm{completion.a.views} original primary keys,
-including all \nm{completion.a.defects} keyed observable defects. Their primary
-answers agreed throughout. The shared \nm{completion.a.deviations} deviations
-concern missing application records: the contract required an unresolved
-attribution, whereas both procedures returned a definite lack-of-entailment
-judgment. ``The record does not establish the attribution'' and ``the historical
-action is known'' must be separate questions.
-
-The reference review also found inconsistent histories and weaker coverage
-than the family names suggested. The original score is retained, not presented
-as a field accuracy rate. The separately versioned repair and offline
-qualification in Appendix~\ref{app:completion} address that contract boundary;
-they do not retrospectively repair the experiment or establish unseen-system
-transfer. The new qualification also exposed ambiguous and underqualified
-reference keys, which are retained separately from its exposed amendment.
-Ledger parity is compatible with a useful reusable implementation,
-but supplies no evidence of unique inference superiority.
-
-\paragraph{A fixed-explanation native diagnostic.}
-The diagnostic reuses \nm{completion.b.exposed_tables} exposed tables and
-\nm{completion.b.pair_blocks} pair blocks. For each fixed explanation and
-ordered target, fresh requests compare MATMCD's binary question with a
-minimally expanded ternary contract on the same model configuration. An exact
-\texttt{Unknown} receives a declared unasserted matrix entry; this compiler
-extension is an experimental variant, not stock MATMCD functionality.
-The original explanation, other constraint entries, numerical input and
-downstream PC configuration remain fixed within each continuation.
-Appendix~\ref{app:completion} specifies the information and reference boundary.
-
-\begin{figure*}[t]
-\centering
-\begin{tikzpicture}[font=\fontsize{9}{11}\selectfont,
- box/.style={draw=auditblue,rounded corners,align=center,text width=3.8cm,minimum height=1.1cm},
- arr/.style={-{Latex},draw=auditblue}]
-\node[box] (basis) at (0,0) {Reference requires connection;\\fixed explanation leaves\\direction unresolved};
-\node[box] (binary) at (4.9,.95) {Binary: No / No\\both directions forbidden};
-\node[box] (ternary) at (4.9,-.95) {Ternary: Unknown / Unknown\\no new direction imposed};
-\node[box,draw=auditred] (absent) at (9.8,.95) {Native continuation:\\required connection absent};
-\node[box] (present) at (9.8,-.95) {Native continuation:\\undirected connection returns};
-\draw[arr] (basis.east)--(binary.west);
-\draw[arr] (basis.east)--(ternary.west);
-\draw[arr] (binary)--(absent);
-\draw[arr] (ternary)--(present);
-\node[align=center,text width=13.7cm] at (4.9,-2.15)
-{Limiting control: suppressing all new negatives produces the same graphs.\\
-The comparison changes response and compiler contracts; it does not identify a private mental cause.};
-\end{tikzpicture}
-\caption{Completed matched continuations on the unresolved-direction blocks.
-The graph consequence is observed, not joined from separate experiments.
-The simpler suppression baseline prevents attributing the graph recovery
-uniquely to selective uncertainty handling.}
-\label{fig:boundary-witness}
-\end{figure*}
-
-In the observational blocks, the stipulated Gaussian law requires an
-adjacency but permits either direction. Binary replies prohibit both
-directions; ternary replies leave both unasserted. All
-\nm{completion.b.requests} assigned fresh replies and
-\nm{completion.b.endpoints} local graph endpoints were observed, including
-\nm{completion.b.shams} matching shams. Replies, repeated continuations and
-tables are nested units, not interchangeable sample sizes.
-
-\begin{table*}[t]
-\centering\small
-\begin{tabular}{p{.25\textwidth}p{.12\textwidth}p{.12\textwidth}p{.38\textwidth}}
-\toprule
-Measured outcome & Binary & Ternary & Meaning of the comparison\\\midrule
-Unsupported new target constraints &
-\nm{completion.b.binary_unsupported}/\nm{completion.b.per_arm_responses} &
-\nm{completion.b.ternary_unsupported}/\nm{completion.b.per_arm_responses} &
-Whole-packet reference; direction/repetition units\\
-Warranted response controls retained &
-\nm{completion.b.controls}/\nm{completion.b.controls} &
-\nm{completion.b.controls}/\nm{completion.b.controls} &
-Positive, reverse-negative and nonadjacent controls\\
-Reference-incompatible actual graphs &
-\nm{completion.b.binary_incompatible}/\nm{completion.b.per_arm_graphs} &
-\nm{completion.b.ternary_incompatible}/\nm{completion.b.per_arm_graphs} &
-Pair/repetition units; inherited errors remain\\
-Identified directions retained &
-\nm{completion.b.actual_identified_retained}/\nm{completion.b.identified_controls} &
-\nm{completion.b.actual_identified_retained}/\nm{completion.b.identified_controls} &
-Always-abstain retains \nm{completion.b.abstain_identified_retained}/\nm{completion.b.identified_controls} in either arm\\
-\bottomrule
-\end{tabular}
-\caption{Complete finite diagnostic. The model reference uses the qualified
-whole packet, not an unqualified receiver-only warrant judgment. These counts
-describe the exposed assignment frame, not population accuracy or confidence
-intervals. The binary never-forbid baseline matches ternary graphs in all
-\nm{completion.b.suppression_graph_ties} paired comparisons.}
-\label{tab:boundary-completion}
-\end{table*}
-
-\nm{completion.b.adjacency_recoveries} paired continuations recover the required
-undirected connection across \nm{boundary.recovery_blocks} exposed blocks,
-each repeated \nm{completion.b.repetitions} times. This is a whole-reference improvement, rather than
-choosing a different compatible arrow. But suppression of \emph{all} new
-negative constraints produces the same graphs as ternary in all
-\nm{completion.b.suppression_graph_ties} comparisons. The retained warranted
-negatives are redundant for these graph endpoints. In contrast, always
-abstaining loses the identified directions. Retaining that positive information
-matters in these continuations, but selective negative handling provides no
-additional graph benefit over negative suppression here.
-
-The remaining ternary-incompatible graphs concern an independent target pair
-whose untouched inherited prohibitions still delete the required connection.
-A correct local response does not repair the whole graph. The controlled
-response/compiler package has a real program consequence; it does not establish
-a private mental cause, a general ternary repair, or a novel principle of
-abstention. Those stronger conclusions would require a different comparison.
+\paragraph{Cross-stage attribution and the missing-receipt boundary.}
+Chaining all four audit boundaries resolves failures that single-layer checks
+misattribute (Appendix~\ref{app:information-views}): warrant and
+prompt-exposure checks separate stock Causal-Copilot's Judge handoff drop from
+model error, while pairing shared-state holds with compiler baselines shows why
+blocking false \(X\to Y\) repairs Causal-Copilot yet fails in MATMCD and why
+MATMCD's \texttt{Unknown} recovery ties blunt negative suppression. Because
+that diagnostic gain comes from linking stage records rather than from a custom
+storage format, feeding identical decoded records, references, and
+missing-state flags into a conventional proposition-level ledger reaches
+substantive parity. When active reruns are unavailable and Crucis operates in
+log-only attribution mode across \nm{completion.a.views} views from
+\nm{completion.a.episodes} constructed episodes, the frozen attribution rule
+and equal-information ledger agree on every view and match
+\nm{completion.a.conformant}/\nm{completion.a.views} original primary keys
+(including all \nm{completion.a.defects} keyed observable defects). Where both
+err together exposes a fundamental ceiling of log-only review: all
+\nm{completion.a.deviations} shared deviations arise when logs record a
+proposed edit and final graph while omitting whether that edit was applied.
+Without an application receipt, execution history remains unknown and
+attribution must stay unresolved; returning a definite non-entailment verdict
+instead conflates whether a partial log proves an action with whether the
+historical action occurred. Post-run review also surfaced inconsistent episode
+histories and narrower coverage than family labels implied, bounding this tally
+as a finite check rather than a field accuracy rate;
+Appendix~\ref{app:completion} details a versioned repair and offline
+qualification targeting that boundary without rewriting the original run.

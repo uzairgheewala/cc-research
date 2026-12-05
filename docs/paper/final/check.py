@@ -166,22 +166,26 @@ def tex_numbers():
     return '\n'.join(rows)+'\n'
 
 def tex_bounds():
-    rows=[r'\begin{tikzpicture}[x=2.5cm,y=.55cm,font=\small]',
-          r'\draw[gray,dashed] (0,.5)--(0,6.7);',r'\draw[gray,->] (-1,0)--(1.08,0);']
+    rows=[r'\begin{tikzpicture}[x=2.65cm,y=.68cm,font=\small]',
+          r'\foreach \y in {1,...,6} {',r'  \draw[gray!20] (-1,\y)--(1,\y);',r'}',
+          r'\draw[gray,dashed] (0,.45)--(0,6.6);',r'\draw[gray,->] (-1,0)--(1.08,0);']
     for x in (-1,0,1):
-        rows.append(fr'\draw ({x},.08)--({x},-.08) node[below] {{$'+str(x)+'$};')
+        rows.append(fr'\draw ({x},.10)--({x},-.10) node[below] {{$'+str(x)+'$};')
     labels=['Delivery: resolution','Delivery: overreach','Stock: resolution','Stock: overreach','MATMCD: resolution','MATMCD: overreach']
     for i,r in enumerate(read('figure-data.json')['rows']):
         y=6-i;lo=float(Fraction(r['lower_fraction']));hi=float(Fraction(r['upper_fraction']))
         color='auditblue' if 'benefit' in r['comparison'] else 'auditred'
-        rows.extend([fr'\node[anchor=east] at (-1.06,{y}) {{{labels[i]}}};',
+        rows.extend([fr'\node[anchor=east] at (-1.08,{y}) {{{labels[i]}}};',
             fr'\draw[{color},line width=1.5pt] ({lo},{y})--({hi},{y});',
-            fr'\draw[{color}] ({lo},{y}-.12)--({lo},{y}+.12);',
-            fr'\draw[{color}] ({hi},{y}-.12)--({hi},{y}+.12);',
-            fr'\node[anchor=west] at (1.1,{y}) {{$[\nm{{{r["comparison"]}.lower}},\nm{{{r["comparison"]}.upper}}]$}};'])
-    rows.append(r'\node[anchor=north] at (0,-.75) {Change in assigned-dataset outcome fraction};')
-    rows.append(r'\end{tikzpicture}')
+            fr'\draw[{color}] ({lo},{y}-.14)--({lo},{y}+.14);',
+            fr'\draw[{color}] ({hi},{y}-.14)--({hi},{y}+.14);',
+            fr'\node[anchor=west] at (1.10,{y}) {{$[\nm{{{r["comparison"]}.lower}},\nm{{{r["comparison"]}.upper}}]$}};'])
+    rows.extend([r'\node[anchor=north] at (0,-.68) {Change in assigned-dataset outcome fraction};',
+                 r'\path ([shift={(-5pt,-4pt)}]current bounding box.south west)',
+                 r'      rectangle ([shift={(5pt,4pt)}]current bounding box.north east);',
+                 r'\end{tikzpicture}'])
     return '\n'.join(rows)+'\n'
+
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)

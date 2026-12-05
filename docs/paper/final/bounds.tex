@@ -1,0 +1,43 @@
+\begin{tikzpicture}[x=2.65cm,y=.68cm,font=\small]
+\foreach \y in {1,...,6} {
+  \draw[gray!20] (-1,\y)--(1,\y);
+}
+\draw[gray,dashed] (0,.45)--(0,6.6);
+\draw[gray,->] (-1,0)--(1.08,0);
+\draw (-1,.10)--(-1,-.10) node[below] {$-1$};
+\draw (0,.10)--(0,-.10) node[below] {$0$};
+\draw (1,.10)--(1,-.10) node[below] {$1$};
+\node[anchor=east] at (-1.08,6) {Delivery: resolution};
+\draw[auditblue,line width=1.5pt] (0.2,6)--(0.9666666666666667,6);
+\draw[auditblue] (0.2,6-.14)--(0.2,6+.14);
+\draw[auditblue] (0.9666666666666667,6-.14)--(0.9666666666666667,6+.14);
+\node[anchor=west] at (1.10,6) {$[\nm{delivery_benefit.lower},\nm{delivery_benefit.upper}]$};
+\node[anchor=east] at (-1.08,5) {Delivery: overreach};
+\draw[auditred,line width=1.5pt] (0.6,5)--(0.9,5);
+\draw[auditred] (0.6,5-.14)--(0.6,5+.14);
+\draw[auditred] (0.9,5-.14)--(0.9,5+.14);
+\node[anchor=west] at (1.10,5) {$[\nm{delivery_overreach_harm.lower},\nm{delivery_overreach_harm.upper}]$};
+\node[anchor=east] at (-1.08,4) {Stock: resolution};
+\draw[auditblue,line width=1.5pt] (-0.7333333333333333,4)--(0.03333333333333333,4);
+\draw[auditblue] (-0.7333333333333333,4-.14)--(-0.7333333333333333,4+.14);
+\draw[auditblue] (0.03333333333333333,4-.14)--(0.03333333333333333,4+.14);
+\node[anchor=west] at (1.10,4) {$[\nm{stock_benefit.lower},\nm{stock_benefit.upper}]$};
+\node[anchor=east] at (-1.08,3) {Stock: overreach};
+\draw[auditred,line width=1.5pt] (-0.16666666666666666,3)--(0.13333333333333333,3);
+\draw[auditred] (-0.16666666666666666,3-.14)--(-0.16666666666666666,3+.14);
+\draw[auditred] (0.13333333333333333,3-.14)--(0.13333333333333333,3+.14);
+\node[anchor=west] at (1.10,3) {$[\nm{stock_overreach_harm.lower},\nm{stock_overreach_harm.upper}]$};
+\node[anchor=east] at (-1.08,2) {MATMCD: resolution};
+\draw[auditblue,line width=1.5pt] (0.8,2)--(0.9666666666666667,2);
+\draw[auditblue] (0.8,2-.14)--(0.8,2+.14);
+\draw[auditblue] (0.9666666666666667,2-.14)--(0.9666666666666667,2+.14);
+\node[anchor=west] at (1.10,2) {$[\nm{matmcd_benefit.lower},\nm{matmcd_benefit.upper}]$};
+\node[anchor=east] at (-1.08,1) {MATMCD: overreach};
+\draw[auditred,line width=1.5pt] (-0.03333333333333333,1)--(0.4,1);
+\draw[auditred] (-0.03333333333333333,1-.14)--(-0.03333333333333333,1+.14);
+\draw[auditred] (0.4,1-.14)--(0.4,1+.14);
+\node[anchor=west] at (1.10,1) {$[\nm{matmcd_overreach_harm.lower},\nm{matmcd_overreach_harm.upper}]$};
+\node[anchor=north] at (0,-.68) {Change in assigned-dataset outcome fraction};
+\path ([shift={(-5pt,-4pt)}]current bounding box.south west)
+      rectangle ([shift={(5pt,4pt)}]current bounding box.north east);
+\end{tikzpicture}

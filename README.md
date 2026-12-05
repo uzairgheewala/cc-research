@@ -1,69 +1,83 @@
-# cc-research: research and evidence for Crucis
+# Crucis: Q1 report, research evidence and reproducible calculations
 
-This repository holds the Crucis paper, historical audit evidence and analysis.
-The reusable framework lives in [crucis-lab/crucis](https://github.com/crucis-lab/crucis).
-The separate [companion reproduction](https://github.com/uzairgheewala/causal-copilot-q1)
-recomputes its retained-graph Causal-Copilot comparison; it does not reproduce the
-whole paper or the stage-specific bootstrap finding.
+This repository owns the paper and scientific evidence. The reusable auditing
+framework and single course submission entry point are
+[crucis-lab/crucis](https://github.com/crucis-lab/crucis).
 
-The [full Q1 report and focused ICML candidate](docs/paper/final/README.md)
-share source-bound calculations and scientific definitions. Their
-[current handoff](docs/paper/final/HANDOFF.md) identifies the locally reviewed
-drafts, reconstruction scope and open release conditions. These later drafts
-are separate from the submitted checkpoint; local preparation is not publication
-or a new submission.
+## Start here: report → reproduce → inspect a result
 
-## Final Q1 code and evidence: start without model calls
-
-The [final-code guide](docs/Q1_CODE_RELEASE.md) lists supported calculations,
-inputs, environments and access limits. From a fresh checkout, run:
+1. **Read the final Q1 report:** [PDF](docs/paper/final/releases/final-2026-12-04/report.pdf)
+   · [editable Overleaf ZIP](docs/paper/final/releases/final-2026-12-04/overleaf-source.zip)
+   · [release manifest and exact supplied originals](docs/paper/final/releases/final-2026-12-04/README.md).
+2. **Recompute the disclosed science without model calls:** use the two commands
+   below. Python 3.11+ and the standard library are sufficient.
+3. **Follow any finding:** the [TA review guide](docs/TA_REVIEW_GUIDE.md) maps paper
+   sections to input files, focused commands, expected outcomes and access limits.
+   The [result/checker map](docs/Q1_CODE_RELEASE.md) is the shorter reference.
 
 ```sh
+# Run from this repository root. No pip installation or API key is needed.
 python -I -B tools/check_final_ci.py
+python -I -B tools/verify_final_report.py
 ```
 
-This uses Python 3.11+ and the standard library. It checks an explicit detached
-input set, initializes only missing generated TeX, and verifies the disclosed
-calculations without a model call, private checkout or native learner fit.
-Original-source qualification and restricted native records are separate limits.
-The author is revising the final report in Overleaf: its final source/PDF binding
-is **pending**, and older locally built drafts are historical.
+The first checks a detached, explicit input set and prints `"status": "passed"`,
+`"assigned_datasets": 30` and `"scientific_inputs_unchanged": true`.
+The second verifies the released report/source hashes, all declared ZIP members,
+canonical source correspondence and metadata display bindings. It prints the
+exact PDF/source identities. Neither command launches a native agent or model.
 
-## Checkpoint: start without model calls
+These routes reconstruct reported calculations and retained numeric consequences.
+They do not authenticate unavailable raw provider archives or establish general
+causal validity. The guide names those gaps explicitly instead of silently
+substituting missing data, new runs or empty graphs.
 
-The [checkpoint archive](docs/paper/q1/releases/checkpoint-2026-11-06/README.md)
-contains the exact source ZIP, inspected PDF and verification manifest. The author
-confirmed submitting the archived report and combined code ZIP. The
-[submission record](docs/paper/q1/verify/submission-status-2026-11-06.json)
-separates those confirmations from release and deployment history.
+## Where everything lives
 
-With the dependencies in `requirements-ci.txt` installed, run from this repository
-root (preserve the directory name `cc-research`):
+| Need | Start here |
+|---|---|
+| Current Q1 PDF, editable source, build and review receipt | [Final release](docs/paper/final/releases/final-2026-12-04/README.md) |
+| Exact evidence and calculation files | [docs/paper/final](docs/paper/final/README.md) |
+| Per-result reproduction and interpretation limits | [TA guide](docs/TA_REVIEW_GUIDE.md) |
+| Framework install, S1-S7 support and software tests | [Crucis](https://github.com/crucis-lab/crucis) |
+| Historical original/refinement graph comparison | [Companion](https://github.com/uzairgheewala/causal-copilot-q1) |
+| Human/AI work and important prompt families | [AI_USE.md](AI_USE.md) |
+| Submitted November checkpoint and original locks | [Checkpoint archive](docs/paper/q1/releases/checkpoint-2026-11-06/README.md) |
+| Historical interactive research views | [Research site](https://uzairgheewala.github.io/cc-research/) |
 
-```sh
-python -B tools/check_checkpoint_ci.py
-python -B docs/paper/q1/build_numbers.py --check
-python -B docs/paper/q1/verify/verify_checkpoint_release.py
-```
+The companion requires NumPy and reproduces its retained-graph comparison, not
+the whole report or bootstrap-stage attribution. The private research workbench
+is excluded from this repository and is not a dependency.
 
-The CI check materializes only the two pinned CausalBench metadata summaries
-from their tracked copies when absent. It does not download raw data, launch a
-model or rewrite the evidence contract. These commands verify frozen sources,
-number readback, citation-key checks and the archived artifacts; they do not
-reproduce all historical experiments. The ongoing
-[post-submission audit](docs/paper/q1/POST_SUBMISSION_AUDIT.md) records that distinction.
-The [reproduction guide](docs/paper/q1/audit/2026-11-06/FOLLOWUP.md) lists
-the commands, inputs and coverage by result, including the stage and endpoint
-replay on locally retained records. The
-[code submission guide](docs/paper/q1/CODE_SUBMISSION.md) describes what the
-combined ZIP contains.
+## Edit, rebuild and verify
+
+Use the release ZIP in Overleaf with `report.tex` as main file and **XeLaTeX**.
+For a local build, see [the build instructions](docs/TA_REVIEW_GUIDE.md#rebuild-or-edit-the-report).
+Keep generated numerical files bound to their source records; the initializer
+rejects stale outputs. Current Q1 report artifacts are separate from the inactive
+ICML candidate, which needs its own later editorial/build review.
+
+For the broader research software checks, install `requirements-ci.txt` and use
+the declared repository gates. The [checkpoint route](docs/TA_REVIEW_GUIDE.md#historical-checkpoint-and-companion)
+preserves the 78-entry historical contract and its separate prerequisites.
 
 **Human and AI contributions.** Uzair Gheewala directed the research, approved
-designs and plans, made scientific and editorial decisions, revised the manuscript
-and submitted the report. AI assistance was extensive in planning, implementation,
-debugging, literature/evidence checks, drafting and simulated review. See
-[`AI_USE.md`](AI_USE.md) for important prompt summaries, available exact excerpts,
-validation and historical coverage limits.
+designs and plans, made scientific/editorial decisions and revised the manuscript.
+The report author block lists Uzair Gheewala and Biwei Huang as explicitly
+authorized by the author. AI assistance was extensive in design, implementation,
+debugging, literature/evidence checks, drafting and simulated review. The
+[AI-use account](AI_USE.md) records important prompt summaries, available excerpts,
+testing and limits. Internal AI reviews are not outside human validation.
+
+Publication and local verification do not establish submission to Gradescope or
+a conference. The November checkpoint submission remains separately recorded.
+
+<details>
+<summary>Historical live harness: separate from the default report reproduction</summary>
+
+The material below documents earlier native execution. Some commands contact paid
+providers and require separately qualified code/data/configuration. They are not
+needed for TA offline verification and are not executed by the quickstart.
 
 ## Historical Causal-Copilot harness
 
@@ -180,3 +194,5 @@ A run that fails is recorded with its reason and the plan continues. If the plan
     powershell -ExecutionPolicy Bypass -File .\cc.ps1 fetch                       (independent, no cost)
 
 Run long plans from a plain PowerShell window, not the VS Code terminal.
+
+</details>

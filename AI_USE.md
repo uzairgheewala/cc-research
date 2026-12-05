@@ -418,3 +418,7 @@ Internal review and exact-commit gates qualify their own scope, not original
 provider records or causal truth. The revised Overleaf source/PDF is pending and
 must be bound separately. No new paid/native scientific run or submission is
 part of this code-release work.
+
+## Final Q1 release closeout
+
+AI assistance integrated the author-supplied final source, bound recorded runtime metadata, repaired presentation/build mismatches without changing outcome records, drafted the TA reproduction route, and verified the PDF/source archive. Both report authors were explicitly authorized; this does not infer code contributions or additional human validation. Checks include portable calculations, release corruption/source-drift tests, a scratch XeLaTeX build and assistant inspection of all rendered pages. The important instruction was: “We need the README to make it super easy for my tA checker to really review and reproduce anything and everything they could ever want to and guide them easily through everything”. No new scientific campaign or paid model requests occurred during closeout.

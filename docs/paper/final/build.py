@@ -12,7 +12,7 @@ import tempfile
 import zipfile
 
 HERE=Path(__file__).resolve().parent
-PROJECTIONS={'numbers.json','sources.json','cohort.json','coverage.json',
+PROJECTIONS={'numbers.json','sources.json','runtime-metadata.json','cohort.json','coverage.json',
     'claims.json','suffixes.json','figure-data.json','methods.json',
     'historical-bridge.json','historical-lock-snapshot.json','historical-endpoints.json',
     'templates.json','literature.json','diagnostics.json','transitions.json','audit-examples.json',
@@ -20,7 +20,7 @@ PROJECTIONS={'numbers.json','sources.json','cohort.json','coverage.json',
     'boundary_numeric_objects.json','boundary-derivation.json'}
 TEX_INPUTS={'report.tex','icml.tex','macros.tex','abstract.tex','manuscript.tex',
     'appendices.tex','method-appendix.tex','historical-appendix.tex','coverage-table.tex',
-    'disclosures.tex','numbers.tex','bounds.tex','diagnostic-appendix.tex','diagnostic-responses.tex',
+    'disclosures.tex','numbers.tex','bounds.tex','runtime-settings.tex','diagnostic-appendix.tex','diagnostic-responses.tex',
     'abstract-report.tex','abstract-icml.tex','refinement-appendix.tex','completion-appendix.tex','completion-results.tex'}
 BUILD_INPUTS=PROJECTIONS|TEX_INPUTS|{'references.bib','check.py','diagnostic_check.py',
     'transition_check.py','audit_example_check.py','completion_check.py','qualification_check.py','boundary_check.py','derive_boundary_objects.py','build.py','README.md','RECONSTRUCTION.md','VENUE.md'}
@@ -45,7 +45,7 @@ def main():
     a=p.parse_args()
     out=a.output_dir.resolve();out.mkdir(parents=True,exist_ok=True)
     root=Path(tempfile.mkdtemp(prefix='candidate-',dir=out))
-    checks=run([sys.executable,'-B',str(HERE/'check.py'),'--generate'],HERE,root/'source-check.json')
+    checks=run([sys.executable,'-B',str(HERE/'check.py'),'--initialize'],HERE,root/'source-check.json')
     template=json.loads((HERE/'templates.json').read_text(encoding='utf8'))
     editions=('report','icml') if a.edition=='both' else (a.edition,)
     receipt={'schema':'q1.final.build/v1','utc':datetime.now(timezone.utc).isoformat(),
@@ -85,7 +85,7 @@ def main():
             engine='pdflatex'
         binary=shutil.which(engine);bibtex=shutil.which('bibtex')
         require(binary and bibtex,'Missing local TeX engine or BibTeX')
-        tex=[binary,'-interaction=nonstopmode','-halt-on-error',edition+'.tex']
+        tex=[binary,'-no-shell-escape','-interaction=nonstopmode','-halt-on-error',edition+'.tex']
         for i,cmd in enumerate((tex,[bibtex,edition],tex,tex),1):
             run(cmd,work,work/f'step-{i}.txt')
         log=(work/(edition+'.log')).read_text(encoding='utf8',errors='replace')

@@ -1,0 +1,266 @@
+{
+  "schema": "q1.report.runtime_metadata/v1",
+  "tickets": [
+    "DLV-06",
+    "DLV-08",
+    "DLV-09",
+    "DLV-10",
+    "DLV-11"
+  ],
+  "scope": "Recorded final B Stage-2 request/response metadata; no independent served-weight verification, raw text or credentials.",
+  "source_inputs": {
+    "B_INPUTS_V2.json": {
+      "sha256": "470d78b10931c82f79e8bc499ead100a253d3890bea6f41683a9b8295aa5d7de"
+    },
+    "B_LAUNCH_FREEZE.json": {
+      "sha256": "96db3e0e3938f78636dedf07141ecc98c4fe8051ba5118f5f75098cd90f8d567"
+    },
+    "B_CONTINUATION_LAUNCH_FREEZE.json": {
+      "sha256": "e7f5a81276db11329a80f148d340a8d2bf02a3b844b629e24c45353bb6fb6569"
+    },
+    "B_CONTINUATION_ADOPTION.json": {
+      "sha256": "489c967d7a4c03426b46af8c8e3a85caaff3af0fe0f1c3e5e467794bcff1dbc0"
+    }
+  },
+  "actual_request_count": 40,
+  "native_request_model": "gpt-6.1-terra",
+  "transport_deployment_alias": "crucis-q1-u3-terra-20261026",
+  "response_model": "gpt-6.1-terra-2026-10-26",
+  "temperature": "0.8",
+  "reasoning_effort": "none",
+  "max_completion_tokens": 4096,
+  "explicit_sampling_seed": null,
+  "response_system_fingerprint": null,
+  "block_order": [
+    "pair5",
+    "pair3",
+    "pair2",
+    "pair4",
+    "pair1"
+  ],
+  "permutation": [
+    4,
+    2,
+    1,
+    3,
+    0
+  ],
+  "within_block_order": {
+    "repeat1": [
+      "binary.d0",
+      "binary.d1",
+      "ternary.d0",
+      "ternary.d1"
+    ],
+    "repeat2": [
+      "ternary.d0",
+      "ternary.d1",
+      "binary.d0",
+      "binary.d1"
+    ]
+  },
+  "stage1_explanations": "stored earlier exposed-pilot explanations; no new Stage-1 call in this forty-reply comparison",
+  "continuation": "first eight replies precede a transport-encoding stop; remaining 32 untouched requests continued under encoding-only authorization, with no completed request repeated.",
+  "request_reply_bindings": [
+    {
+      "request_file": "paid-B/request-001.json",
+      "response_file": "paid-B/reply-001.json",
+      "response_sha256": "6a150bd445b0be80548d110854b32388afb5e285257efa02b0f882cf18a5c851"
+    },
+    {
+      "request_file": "paid-B/request-002.json",
+      "response_file": "paid-B/reply-002.json",
+      "response_sha256": "6af1666ff58995c49085f6623c4ab3fa996df26fb43f0a6a2488042363412c92"
+    },
+    {
+      "request_file": "paid-B/request-003.json",
+      "response_file": "paid-B/reply-003.json",
+      "response_sha256": "cf98fb6afd3d95aa5bf157cf20323a189c6e14fa2179fd9cbe77c92f9464a396"
+    },
+    {
+      "request_file": "paid-B/request-004.json",
+      "response_file": "paid-B/reply-004.json",
+      "response_sha256": "2eca7c58bab3f711d9d21be84194ab1ae3e61f999b29d0ff8eded9a62110aa14"
+    },
+    {
+      "request_file": "paid-B/request-005.json",
+      "response_file": "paid-B/reply-005.json",
+      "response_sha256": "f50a3348186a36ce233671e1c20f7481725a232a03207c3bec6366ab1687d929"
+    },
+    {
+      "request_file": "paid-B/request-006.json",
+      "response_file": "paid-B/reply-006.json",
+      "response_sha256": "8d35f8925820158bf95617f73c5414d3832356dc6cd053a150aaed931b1fc3fd"
+    },
+    {
+      "request_file": "paid-B/request-007.json",
+      "response_file": "paid-B/reply-007.json",
+      "response_sha256": "e2daf0c8de092f2671fb3ce7831f88ce16eaf399d0dc79dc1ed20f52fcf6d09d"
+    },
+    {
+      "request_file": "paid-B/request-008.json",
+      "response_file": "paid-B/reply-008.json",
+      "response_sha256": "0565981f0fe8f795fb560033933e3e13aab57734fd59b380dd9fac8050b5c02f"
+    },
+    {
+      "request_file": "paid-B-continuation/request-009.json",
+      "response_file": "paid-B-continuation/reply-009.json",
+      "response_sha256": "16099ac2b85568feb15291d8c7688ce9f747914ee58aa742ced2590b3a74bf6c"
+    },
+    {
+      "request_file": "paid-B-continuation/request-010.json",
+      "response_file": "paid-B-continuation/reply-010.json",
+      "response_sha256": "2687eead2d2ad126c3634b048f19755e14adea28dfdeaf8d924e38a65d9eed56"
+    },
+    {
+      "request_file": "paid-B-continuation/request-011.json",
+      "response_file": "paid-B-continuation/reply-011.json",
+      "response_sha256": "4912fac98cc35311cd1629737c8ebfb346558a8eb62cb12fff11d7ea7e4a023c"
+    },
+    {
+      "request_file": "paid-B-continuation/request-012.json",
+      "response_file": "paid-B-continuation/reply-012.json",
+      "response_sha256": "9b30548b8e20ea5ddea0983848d1d163b0b6051708f962dbf7b139b012a40d87"
+    },
+    {
+      "request_file": "paid-B-continuation/request-013.json",
+      "response_file": "paid-B-continuation/reply-013.json",
+      "response_sha256": "c6dbe2b92ce211ce435c268639397762de715760c3ceec90ea95f7f16b084e99"
+    },
+    {
+      "request_file": "paid-B-continuation/request-014.json",
+      "response_file": "paid-B-continuation/reply-014.json",
+      "response_sha256": "a95afedd12677c7702a095d5557f2c5e43388197ef6f4f7cb8813fe009d25fd8"
+    },
+    {
+      "request_file": "paid-B-continuation/request-015.json",
+      "response_file": "paid-B-continuation/reply-015.json",
+      "response_sha256": "66237742ea3ed092144b701322e37e9413bb4291013ce9670f9d477f29d80f45"
+    },
+    {
+      "request_file": "paid-B-continuation/request-016.json",
+      "response_file": "paid-B-continuation/reply-016.json",
+      "response_sha256": "970225540d17436259272619f7edec9eb1bf865b0f1524fa069dd1c8ba92e502"
+    },
+    {
+      "request_file": "paid-B-continuation/request-017.json",
+      "response_file": "paid-B-continuation/reply-017.json",
+      "response_sha256": "5dcc1c515f26413742d251ffbbcf08adb92325aefd83a215ea756aa8cac631a2"
+    },
+    {
+      "request_file": "paid-B-continuation/request-018.json",
+      "response_file": "paid-B-continuation/reply-018.json",
+      "response_sha256": "b1b1d5aeca99d5566cb65443325a071605b243fd3b35aa11d446387d2fb55275"
+    },
+    {
+      "request_file": "paid-B-continuation/request-019.json",
+      "response_file": "paid-B-continuation/reply-019.json",
+      "response_sha256": "ab00870895a349624947bfb6f947f4ea1617d39c3ad72444e515ec6a650acbe7"
+    },
+    {
+      "request_file": "paid-B-continuation/request-020.json",
+      "response_file": "paid-B-continuation/reply-020.json",
+      "response_sha256": "79eb1e8bc3e650df455d34c37222875be28bffa4d775905139c7f51c36ee8e84"
+    },
+    {
+      "request_file": "paid-B-continuation/request-021.json",
+      "response_file": "paid-B-continuation/reply-021.json",
+      "response_sha256": "7692154739c17458ef693961383a1b3315240a7e0433850cf6e0f56609816c73"
+    },
+    {
+      "request_file": "paid-B-continuation/request-022.json",
+      "response_file": "paid-B-continuation/reply-022.json",
+      "response_sha256": "9dd35ab5f0f18a390b8df5e19285f957d1a9f965962e82023166f1614c6a2702"
+    },
+    {
+      "request_file": "paid-B-continuation/request-023.json",
+      "response_file": "paid-B-continuation/reply-023.json",
+      "response_sha256": "bf89c44a3886dde56fa63e12a10c40d2d6b1e17ca78b2cec75f933e48de9fa1a"
+    },
+    {
+      "request_file": "paid-B-continuation/request-024.json",
+      "response_file": "paid-B-continuation/reply-024.json",
+      "response_sha256": "d51148b0c325153004e95bb005706829d59df6d982c8fd880e62b1e3882da756"
+    },
+    {
+      "request_file": "paid-B-continuation/request-025.json",
+      "response_file": "paid-B-continuation/reply-025.json",
+      "response_sha256": "fc9428ea9986448949c95a4173cfb87373a14afbf115c0c95173fff8b519086a"
+    },
+    {
+      "request_file": "paid-B-continuation/request-026.json",
+      "response_file": "paid-B-continuation/reply-026.json",
+      "response_sha256": "b94788b8317a51e27d9faafc16033fd66c4c2678305f3c836230b6f68ed5e36f"
+    },
+    {
+      "request_file": "paid-B-continuation/request-027.json",
+      "response_file": "paid-B-continuation/reply-027.json",
+      "response_sha256": "4eaa265fe85946817516e217be805abe7a825963e6566ef7a3355286db985b06"
+    },
+    {
+      "request_file": "paid-B-continuation/request-028.json",
+      "response_file": "paid-B-continuation/reply-028.json",
+      "response_sha256": "264642c0a6b189512261265cf013a13ec9fedb5c20f55d13da64e00a45493c3d"
+    },
+    {
+      "request_file": "paid-B-continuation/request-029.json",
+      "response_file": "paid-B-continuation/reply-029.json",
+      "response_sha256": "3c343b74fd2167ee5516683f8f91af703b7fb28a31e47a28f75a2161c4106d6f"
+    },
+    {
+      "request_file": "paid-B-continuation/request-030.json",
+      "response_file": "paid-B-continuation/reply-030.json",
+      "response_sha256": "7a7b5be25cd4bb23718cdb8973cd397cbb753071e471ced5b4d97ba396e42f85"
+    },
+    {
+      "request_file": "paid-B-continuation/request-031.json",
+      "response_file": "paid-B-continuation/reply-031.json",
+      "response_sha256": "91b49e982f62891301c232e00f274f39286c0a528384a4b48d31aaea61ff2c2e"
+    },
+    {
+      "request_file": "paid-B-continuation/request-032.json",
+      "response_file": "paid-B-continuation/reply-032.json",
+      "response_sha256": "903b7ead8d445532bd3606b450ab58c9bc54da3e41a43c0835fcb4b90bf98430"
+    },
+    {
+      "request_file": "paid-B-continuation/request-033.json",
+      "response_file": "paid-B-continuation/reply-033.json",
+      "response_sha256": "fb5065f803066e3bb713ba64772d2eb943712ea80ad504caa7808624485d7637"
+    },
+    {
+      "request_file": "paid-B-continuation/request-034.json",
+      "response_file": "paid-B-continuation/reply-034.json",
+      "response_sha256": "fb392136604e66ce004c1d416970706e205e95c5403ac696fd7042dc777583ba"
+    },
+    {
+      "request_file": "paid-B-continuation/request-035.json",
+      "response_file": "paid-B-continuation/reply-035.json",
+      "response_sha256": "65c84ffde4553991b3536ce01a50d98c935730ba45d0df456f05fee829725a48"
+    },
+    {
+      "request_file": "paid-B-continuation/request-036.json",
+      "response_file": "paid-B-continuation/reply-036.json",
+      "response_sha256": "b701c88f9d6d1af5df850882ffe930e1bd55f6ae60fe3034750c555786e6a680"
+    },
+    {
+      "request_file": "paid-B-continuation/request-037.json",
+      "response_file": "paid-B-continuation/reply-037.json",
+      "response_sha256": "5fa20056ec61ba382953ce2ae37f2958f191c0778987b6adca846eb076aa34b4"
+    },
+    {
+      "request_file": "paid-B-continuation/request-038.json",
+      "response_file": "paid-B-continuation/reply-038.json",
+      "response_sha256": "fb9345c3c630ae90b761a6f3a11c70cf121c353448994baf6f77c5013f5cd9de"
+    },
+    {
+      "request_file": "paid-B-continuation/request-039.json",
+      "response_file": "paid-B-continuation/reply-039.json",
+      "response_sha256": "1815f3399336e867be3139233681edbf20ff0b617f462eefbfbb819dc530d7ee"
+    },
+    {
+      "request_file": "paid-B-continuation/request-040.json",
+      "response_file": "paid-B-continuation/reply-040.json",
+      "response_sha256": "dd253faad6c4fb10e56593e7135fd5561a26f0526397e06441322a05764ed890"
+    }
+  ]
+}

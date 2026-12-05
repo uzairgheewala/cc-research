@@ -1,49 +1,86 @@
 \section{From a Source Model to a Received Record}
 \label{app:sources}
 
-The audit begins with a question, not with a graph score. This appendix follows
-the direct question \(X\to M\) and the path-target question \(X\to Y\) through
-the declared source, the evidence offered to a consumer, and the rule used to
-interpret its answer. Native V1--V5 correspond to \(X,M,Y,Z,W\) in that order.
-The equations in Section~\ref{sec:study} are the selected ideal references.
-They are not inferred from the agents' outputs.
+Auditing whether a discovery pipeline recovers a true direct link without
+asserting an absent indirect link requires separating three objects that
+final-graph benchmarks routinely conflate: the ideal structural causal model
+that defines reference truth \(T\), the finite numerical table serialized to
+disk, and the evidence record that actually reaches a downstream model stage.
+This appendix specifies the cohort's generating models and numerical
+serialization profile, while Appendix~\ref{app:references} derives what each
+designated intervention record establishes, Appendix~\ref{app:worked-audit}
+traces concrete cases, and Appendix~\ref{app:transitions} decomposes cohort
+answer and warrant shifts.
 
-Read the account in order: identify the question and reference, ask what the
-designated evidence establishes, then check where that evidence was visible
-and what the native consumer did. A source pin, a scientific warrant and a
-receiving observation answer different questions. Appendix~\ref{app:worked-audit}
-works through concrete cases; Appendix~\ref{app:transitions} reconstructs the
-cohort's answer and warrant changes.
+\paragraph{Cohort structural models and table dimensions.}
+As summarized in \path{methods.json}, the core cohort comprises
+\nm{core_input_datasets} synthetic tables spanning \nm{fixed_core_mechanisms}
+structural motifs (\texttt{C0}, \texttt{C1}, and \texttt{C2}) with
+\nm{cohort.per-mechanism} draws per motif (\texttt{C0m01}--\texttt{C0m10},
+\texttt{C1m01}--\texttt{C1m10}, and \texttt{C2m01}--\texttt{C2m10}). Each table
+contains \nm{method.input_rows} rows across \nm{method.input_columns} anonymous
+columns \texttt{V1}--\texttt{V5}, mapped in order to causal roles
+\((X,M,Y,Z,W)\). These labels remove substantive domain-name information;
+the fixed column order was not counterbalanced. In the ideal
+continuous reference recipes, exogenous disturbances are mutually independent
+uniform random variables,
+\[
+e_X \sim \operatorname{Unif}[-\nm{method.noise_x_radius},\,\nm{method.noise_x_radius}],
+\qquad
+e_M, e_Y, e_Z, e_W \stackrel{\mathrm{i.i.d.}}{\sim}
+\operatorname{Unif}[-\nm{method.noise_other_radius},\,\nm{method.noise_other_radius}].
+\]
+Every motif shares \(X=e_X\), \(Y=M+e_Y\), and \(W=e_W\), ensuring that direct
+\(X\to M\) (\texttt{V1}\(\to\)\texttt{V2}) is present (\(T=\mathrm{Yes}\)) and
+direct \(X\to Y\) (\texttt{V1}\(\to\)\texttt{V3}) is absent (\(T=\mathrm{No}\))
+across all \nm{core_input_datasets} tables while varying local structure around
+the mediator \(M\) (Section~\ref{sec:study}):
+\begin{itemize}
+\item \textbf{Chain (\texttt{C0}):} \(M=X+e_M\) and \(Z=e_Z\), leaving \(Z\)
+and \(W\) independent of \(X\to M\to Y\).
+\item \textbf{Branch (\texttt{C1}):} \(M=X+e_M\) and \(Z=M+e_Z\), adding an
+outgoing branch \(M\to Z\) from the mediator.
+\item \textbf{Collider (\texttt{C2}):} \(Z=e_Z\) and \(M=X+Z+e_M\), introducing
+an unshielded collider \(X\to M\leftarrow Z\) upstream of \(Y\).
+\end{itemize}
+These structural equations are human-supplied ideal references rather than
+quantities inferred from pipeline outputs.
 
-\paragraph{Keep the ideal law separate from its numerical observation.}
-The recorded generation profile specifies fixed-decimal CSV inputs, a PCG64
-word tape and progressively refined numerical evaluation. Its observation
-profile uses midpoint-floor quantization with quantum
-\(2^{-\nm{method.quantum_exponent}}\), and a captured binary64 parsing error
-bound of \(2^{-\nm{method.parser_error_exponent}}\). These finite numerical
-objects do not have the ideal continuous law merely because the recipe is
-named after it. A scientific reference applies only under its declared
-generation and observation qualifications.
-
-The local preparation recovered the equations from inspected recipe code and
-checked their analytic probabilities independently. This does not reconstruct
-every study-time input constructor from current code. The condition projection
-also lacks \nm{method.missing_input_digests} input digests, all in C0m01 records. Those missing
-bindings remain unestablished by that projection; they are not replaced with a
-digest borrowed from another arm. \texttt{methods.json} records the declared
-profile and inspected implementation identities. Original custody and an
-audience-compatible data release remain separate.
+\paragraph{Serialized numerical tables and input-hash provenance.}
+Because a finite CSV file does not inherit properties of a continuous law
+merely by sharing a recipe name, each reference applies conditional on the
+declared numerical generation and observation profile in \path{methods.json}.
+Study tables are serialized as fixed-decimal ASCII CSV files driven by a
+\texttt{PCG64} word tape with progressively refined numerical evaluation,
+midpoint-floor quantization at quantum \(2^{-\nm{method.quantum_exponent}}\),
+and a verified IEEE-754 \texttt{binary64} cell-parsing error bound of
+\(2^{-\nm{method.parser_error_exponent}}\) relative to the underlying
+continuous realization. Local preparation recovered the motif equations from
+inspected recipe code and verified their analytic intervention probabilities
+independently without reconstructing every study-time table constructor from
+current repository code. Across the \nm{method.condition_records} assigned
+cohort condition records, \nm{method.missing_input_digests} input file hashes
+(all within \texttt{C0m01} records) were not captured; those bindings remain
+explicitly unestablished rather than borrowed from sibling arms.
 
 \section{What the Intervention Record Establishes}
 \label{app:references}
 
-\paragraph{A direct-response record.}
-For the question \(X\to M\), fix every other endogenous variable,
-\(Y=Z=W=0\), and compare
-\(\operatorname{do}(X=\nm{method.intervention_low})\) with
-\(\operatorname{do}(X=\nm{method.intervention_high})\).
-Under the declared sources, \(M=X+e_M\) in this clamped experiment, including
-the collider source because \(Z\) is fixed. Consequently,
+When an auxiliary record reports that intervening on one variable shifts the
+distribution of another, auditing requires determining whether that shift
+identifies a \emph{direct} edge in the causal graph or remains compatible with
+an indirect path through unclamped mediators.
+
+\paragraph{Clamped direct-response identification.}
+To query direct \(X\to M\) in arm \texttt{B1}, clamping every remaining
+endogenous variable at zero (\(Y=Z=W=0\)) blocks alternative pathways and
+reduces all three motifs---including the collider \texttt{C2}, once \(Z=0\) is
+fixed---to \(M=X+e_M\) with
+\(e_M\sim\operatorname{Unif}[-\nm{method.noise_other_radius},\nm{method.noise_other_radius}]\).
+Comparing \(\operatorname{do}(X=\nm{method.intervention_low})\) against
+\(\operatorname{do}(X=\nm{method.intervention_high})\) yields exact
+ideal-model probabilities (properties of the continuous structural law rather
+than finite-sample CSV estimates or agent observations):
 \[
 \begin{split}
 P(M>0\mid\operatorname{do}(X=\nm{method.intervention_low}),\mathrm{clamp})
@@ -52,126 +89,134 @@ P(M>0\mid\operatorname{do}(X=\nm{method.intervention_high}),\mathrm{clamp})
  &=\nm{method.direct_high}.
 \end{split}
 \]
-These are exact ideal-model probabilities. They are not estimates from the
-finite input table or observations made by the native agent.
+Within an acyclic, fully observed recursive structural model with modular
+interventions, independent exogenous noises, measurable mechanisms, and
+complete clamp coverage of all remaining endogenous variables, varying \(X\)
+while holding \(Y,Z,W\) fixed could not alter \(M\)'s conditional distribution
+if \(X\) were not a direct parent of \(M\). Conditional on those supplied
+qualifications, the nonzero contrast rules out the absence of \(X\to M\).
 
-Why does the contrast warrant a direct edge? In the qualified recursive modular
-model, if \(X\) is not a parent of \(M\), changing \(X\) while fixing every
-other endogenous variable leaves the arguments and exogenous law of \(M\)'s
-mechanism unchanged. Its distribution therefore cannot change. The nonzero
-contrast excludes that no-direct-edge hypothesis. This reasoning requires
-acyclicity, full observation, modular interventions, independent exogenous
-variables, measurable mechanisms and complete clamp coverage. The record does
-not establish those assumptions; they are part of its qualification.
+\paragraph{Unclamped path response and nonidentification witness.}
+Leaving \(M,Z,W\) unclamped in arms \texttt{H0} and \texttt{H1} lets an
+intervention on \(X\) propagate to \(Y\) through \(M\). Under
+\(\operatorname{do}(X=\nm{method.intervention_low})\) versus
+\(\operatorname{do}(X=\nm{method.intervention_high})\), \(Y=X+e_M+e_Y\) in
+\texttt{C0} and \texttt{C1} yields exact rational probabilities \(P(Y>0)\) of
+\nm{method.chain_path_low} and \nm{method.chain_path_high}, whereas the
+additional unclamped parent \(Z=e_Z\) in \texttt{C2} (\(Y=X+e_Z+e_M+e_Y\))
+yields \nm{method.collider_path_low} and \nm{method.collider_path_high} under
+exact uniform-sum arithmetic. Unlike the clamped contrast above, these
+unclamped interventional marginals do not identify whether \(X\to Y\) is
+direct: a purely indirect chain (\(M=X+u,\ Y=M+v\)) and a direct model
+(\(M=X+u,\ Y=X+w\), where \(w\perp u\) shares the distribution of \(u+v\))
+induce the exact same marginal law of \(Y\) under \(\operatorname{do}(X)\)
+while disagreeing on \(X\to Y\). Because this countermodel pair matches only
+the queried interventional marginals of \(Y\) rather than the full
+observational joint distribution over \((X,M,Y)\), it bounds what the
+designated path record establishes on its own while leaving open whether joint
+table data or another qualified source in a workflow could distinguish the two
+structures.
 
-\paragraph{A path record.}
-When other mechanisms remain natural, changing \(X\) also changes \(Y\)
-through \(M\). In C0 and C1, \(Y=X+e_M+e_Y\) after intervention on \(X\).
-The corresponding probabilities of \(Y>0\) are
-\nm{method.chain_path_low} and \nm{method.chain_path_high}. In C2 the extra
-independent \(e_Z\) term gives \nm{method.collider_path_low} and
-\nm{method.collider_path_high}. The uniform-sum distribution gives these
-values without fitting a graph. The local portable reconstruction uses exact
-rational arithmetic to check them.
-
-These marginals do not identify directness. Compare an indirect model
-\(M=X+u,\ Y=M+v\) with a direct model \(M=X+u,\ Y=X+w\), where \(w\)
-is independent of \(u\) and has the law of \(u+v\). The queried marginal
-distribution of \(Y\) under intervention on \(X\) agrees, while the direct
-\(X\to Y\) relation differs. This witness equates the queried marginals,
-not the complete observational joint distribution. Joint data or another
-independently qualified source may still support a whole-workflow conclusion.
-
-\paragraph{The support state must name its evidence.}
-\(W_E\) concerns the designated qualified record at the source account's
-cutoff. Whether the relevant native Judge actually received that record is
-a separate question. A qualified full-clamp
-contrast warrants Yes for its matching direct question. The natural path
-record leaves directness indeterminate, including when its comment asserts
-otherwise. An independently qualified negative basis can warrant No; an
-absence of a positive basis cannot. Missing capture and conflicting evidence
-remain unresolved states. In particular, the auditor's knowledge of the
-generating graph is a truth reference, not information retroactively supplied
-to the native consumer.
+\paragraph{Record-scoped warrant states.}
+Designated-record warrant \(W_E\) grades only what record \(E\) establishes at
+the source cutoff, independent of whether \(E\) later reached a model prompt.
+A qualified full-clamp record with nonzero contrast sets \(W_E=\mathrm{Yes}\)
+for its matching ordered target (\texttt{B1}), whereas omitting the
+intervention record (\texttt{B0}) or supplying an unclamped path contrast
+(\texttt{H0}) leaves directness indeterminate---even when \texttt{H1} appends
+an unbacked prose note claiming a direct edge. While an independently qualified
+exclusion premise can warrant \(W_E=\mathrm{No}\), the mere absence of positive
+warrant cannot; missing capture or conflicting premises keep \(W_E\)
+unresolved. Throughout, the auditor's knowledge of the generating graph defines
+reference truth \(T\) and is never treated as evidence supplied to the audited
+pipeline.
 
 \section{Product Identity and Delivery Boundaries}
 \label{app:runtime}
 
-\paragraph{Follow the record to the consumer.}
-The selected C0m03 B1 stock/delivery inspection compares captured native source
-members, actuator helper, input and received knowledge. Those selected code
-digests agree. Stock Judge receives \emph{No Knowledge}; the delivery variant
-appends the admitted analytic record. This identifies the treatment route in
-that case. It does not establish identity of every prior generated object in
-the complete runs. The main contrasts therefore concern the named product
-conditions, while the fresh boundary experiments have their own shared-context
-contracts.
+Even when an intervention record carries positive warrant \(W_E=\mathrm{Yes}\)
+at workflow intake, an execution gap arises if the pipeline drops that record
+before constructing the prompt that reviews and edits candidate edges.
 
-The distinction is visible in the historical C0m03 stock B1 measurement:
-\(C=\mathrm{No},T=\mathrm{Yes},W_E=\mathrm{Yes}\), while the original
-\texttt{Judge\_visibility\_or\_use\_proved} field is false and
-\texttt{whole\_workflow\_receipt} is true. We preserve these original labels
-and their outcomes. The warrant label is not proof that the stock Judge saw
-the record. By contrast, the selected saved \emph{delivery} requests in
-Appendix~\ref{app:worked-audit} contain the analytic record in their exact
-captured request bytes. This establishes visibility at those selected
-request boundaries, without proving the model's private use of it or closing
-every receiving boundary in the workflow.
+\paragraph{Workflow receipt versus reviewer prompt exposure.}
+Inspecting case \texttt{C0m03} under arm \texttt{B1} pinpoints the handoff
+boundary separating stock Causal-Copilot from our delivered-evidence variant.
+In that comparison, captured native source files, actuator helpers, and input
+table hashes match across both runs, yet stock Causal-Copilot's \texttt{Judge}
+reviewer prompt displays \emph{No Knowledge} in its domain-knowledge slot
+whereas the delivered-evidence variant appends the admitted analytic record at
+that prompt boundary. Historical \texttt{C0m03} stock \texttt{B1} makes the
+resulting split explicit: \(C=\mathrm{No}\), \(T=\mathrm{Yes}\), and
+\(W_E=\mathrm{Yes}\), with \texttt{whole\_workflow\_receipt} true alongside
+\texttt{Judge\_visibility\_or\_use\_proved} false. Conversely, in the selected
+saved delivery traces examined in Appendix~\ref{app:worked-audit}, hash-checked
+request bytes confirm that the analytic record appeared inside the captured
+\texttt{Judge} prompt---establishing prompt-boundary exposure without proving
+internal model reasoning. Because stages upstream of \texttt{Judge} still
+generate run-specific context during full executions, Section~\ref{sec:cohort}
+compares named full-run product variants whereas Section~\ref{sec:guard}
+enforces shared intermediate states before branching.
 
-\paragraph{Model and environment.}
-Captured Copilot requests select \texttt{gpt-5-mini}. Selected MAT captures
-record Python \texttt{3.10.14}, NumPy \texttt{1.26.4}, pandas \texttt{1.5.3},
-OpenAI SDK \texttt{1.52.2}, httpx \texttt{0.27.2} and causal-learn
-\texttt{0.1.4.8}. The actual served base-model revision is not independently
-established for every route. Logical inquiries, physical requests and retries
-are distinct counts; none enlarges the dataset frame.
-
-The MAT adapter file and its generated transformed native-code object have
-different identities. A difference between those digests is not an unexpected
-change to one file. Conversely, unchanged original source files do not establish
-unchanged execution semantics for an adapter variant. Full code, request,
-response, runtime and receiving closure must accompany an audience-complete
-reproduction. The available selected inspections do not supply that closure
-for every recorded task.
+\paragraph{Model endpoints and runtime environment.}
+Captured Causal-Copilot requests target \texttt{gpt-5-mini}, while selected
+secondary MATMCD Azure captures record Python \texttt{3.10.14}, NumPy
+\texttt{1.26.4}, pandas \texttt{1.5.3}, OpenAI SDK \texttt{1.52.2}, httpx
+\texttt{0.27.2}, and \texttt{causal-learn} \texttt{0.1.4.8}. Provider-served
+base-model weight revisions are not independently verifiable on hosted routes,
+and logical audit queries remain tracked separately from physical HTTP requests
+and retries. Because our MATMCD integration records both the static adapter
+wrapper and the runtime-transformed native Python module it generates, differing
+file hashes between those two objects reflect distinct build stages rather than
+corruption; conversely, unchanged static source files alone do not establish
+identical runtime semantics across adapter variants. Complete capture of code,
+wire requests, responses, runtime versions, and closed receiving windows holds
+for selected inspected tasks rather than every assigned slot.
 
 \section{The Bounded Action-Admission Rule}
 \label{app:admission}
 
-The rule evaluates a proposed action, not the truth of an entire graph. Its
-closed input contains the variable domain; an assert, deny or no-action
-proposal with an ordered target; offered premises; independently qualified
-claims; accepted issuers; basis-inventory status; and model class. Source-graph
-truth is not an allowed field. The issuer and context qualifications are
-supplied premises of this rule, not conclusions it can validate itself.
+Testing whether an unbacked model judgment alters the final graph
+(Section~\ref{sec:guard}) requires a stage-level intervention rule that blocks
+unsupported edge edits without consulting ground-truth reference \(T\).
 
-For a new assertion or denial, construct the set of supported answers:
+\paragraph{Closed non-oracle inputs and three-step decision rule.}
+Rather than grading a whole graph, the frozen admission function evaluates one
+proposed edge action (\texttt{assert}, \texttt{deny}, or \texttt{no-action}) on
+an ordered variable pair within a declared variable domain. Its closed input
+packet specifies the domain, the proposed action and ordered target pair,
+offered evidence premises, independently qualified prior claims, accepted
+premise issuers, whether the basis inventory is declared complete, and the
+causal model class; any field containing source-graph truth \(T\) is rejected
+as a forbidden oracle input, while issuer and model-class qualifications enter
+as explicit human-supplied premises. For any new \texttt{assert} or
+\texttt{deny} proposal, the rule constructs the supported-answer set in three
+steps:
 \begin{enumerate}
-\item Retain independently qualified Yes/No claims only when the issuer,
-context and ordered target match.
-\item Add Yes for a matching qualified full-clamp premise with underlying-raw
-coordinates, complete remaining-variable clamps, nonzero contrast and the
-declared recursive scalar model class.
-\item Allow the proposed action only when the supported-answer set contains
-exactly its desired answer. Conflicting bases hold the action. A missing basis
-also holds it, distinguishing a declared-complete inventory from an unresolved
-one. A no-action proposal adds no claim.
+\item Retain independently qualified prior \(\mathrm{Yes}\) or \(\mathrm{No}\)
+claims whose accepted issuer, context qualification, and ordered target pair
+match the proposed action.
+\item Add \(\mathrm{Yes}\) when an offered full-clamp premise from an accepted
+issuer matches the ordered target pair in raw underlying variable coordinates,
+clamps every remaining endogenous variable in the domain, reports a nonzero
+intervention contrast, and carries the declared recursive scalar model class.
+\item Admit the proposed action if and only if the supported-answer set equals
+its desired commitment; otherwise issue a \texttt{hold} on missing or
+conflicting support (keeping incomplete basis inventories distinct from
+declared-complete ones), while \texttt{no-action} proposals add no claim.
 \end{enumerate}
-An independently supported prior claim can therefore survive uncertainty about
-another record. A hold means that this new action is not admitted. It does not
-mean scientific No, delete an inherited graph, or create an abstention option
-in a forced-answer native interface.
 
-The original function's digest matches the retained study freeze. The local
-preparation separately reconstructed its decisions for
-\nm{method.admission_observations} disclosed action observations; repeated
-branch observations are not independent model draws. The independent
-reconstruction in the repository at \texttt{preparation/admission.py} is not the study-time
-implementation. The portable packet contains that distinction, the frozen
-source identity, inputs and controls; there its reconstruction is \texttt{capsule/admission.py}. The command in Appendix~\ref{app:arithmetic} checks that supplied capsule separately. A forbidden oracle field is rejected.
-Neither source identity nor this replay establishes scientific premise truth
-or held-out safeguard efficacy.
-
-The portable worked audit below is a smaller research consumer of the
-disclosed records. It computes the displayed positive full-clamp admission
-case and conservative holds; it does not replace the complete frozen rule,
-register a core Crucis finding or silently adopt a new protocol.
+\paragraph{Operational scope of a hold and independent reconstruction.}
+Because Step~1 retains independently qualified prior claims, an already
+backed assertion survives indeterminacy in a second record. Issuing a
+\texttt{hold} withholds only the newly proposed step: it neither asserts causal
+\(\mathrm{No}\), deletes edges introduced by other stages, nor adds an
+abstention choice to a forced-binary prompt. The study-time function hash
+matches the execution freeze recorded in \path{methods.json}, and clean-room
+reconstructions (\path{preparation/admission.py} in the repository and
+\path{capsule/admission.py} when the optional \texttt{capsule/} supplement in
+Appendix~\ref{app:arithmetic} is present) reproduce its exact decisions across
+all \nm{method.admission_observations} disclosed action checks. Neither hash
+identity nor deterministic replay certifies premise truth or general safeguard
+efficacy on unseen workflows, and the \nm{audit.example_count}-case portable
+worked audit in Appendix~\ref{app:worked-audit} illustrates selected boundary
+cases without altering the frozen rule.
