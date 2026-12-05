@@ -1,12 +1,119 @@
 \noindent\textbf{Reader's guide.}
-For the scientific premises, start with Appendix~\ref{app:references};
-for the assigned-cohort calculations, use Appendices~\ref{app:arithmetic}
-and~\ref{app:transitions}. Appendix~\ref{app:coverage} explains what was
-observed and what remains missing. The earlier prompt and graph interventions
-are separate in Appendix~\ref{app:component-diagnostics}; the later completed
-response-to-graph diagnostic and finite auditor tests are together in
-Appendix~\ref{app:completion}. Each route names what its reconstruction can
-establish and which original premises still require qualification.
+Appendices~\ref{app:sources}--\ref{app:admission} establish the cohort's
+data-generating premises, interventional identification rules, reviewer
+delivery boundaries, and non-oracle edit-holding rule.
+Appendices~\ref{app:arithmetic}--\ref{app:coverage} reconstruct the
+assigned-cohort outer bounds, walk through portable worked examples, separate
+behavioral answer shifts from newly gained warrant, compare partial versus
+combined audit views, and account for the full \nm{main_task_identities}-task
+execution roster. Appendices~\ref{app:mechanisms}--\ref{app:component-diagnostics}
+detail the shared-state continuation mechanics, native interface controls,
+diagnostic shortlist checks, and unjoined heteroskedastic-chain investigations,
+followed by the motivating historical benchmark audits
+(Appendix~\ref{app:historical-audits}) and the prospective auditor stress test,
+versioned qualification, and fixed-explanation MATMCD \texttt{Unknown}
+diagnostic (Appendix~\ref{app:completion}). Table~\ref{tab:appendix-map} links
+each empirical stage to its disclosed JSON summary files and verification
+command.
+
+\begin{table}[!htb]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.04}
+\setlength{\tabcolsep}{4.5pt}
+\caption{Appendix verification and artifact map. Each checker script uses only
+the Python~3.11+ standard library to recompute disclosed JSON summary files
+offline without importing third-party discovery packages or contacting model
+providers.}
+\label{tab:appendix-map}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.24\textwidth}>{\raggedright\arraybackslash}p{.12\textwidth}>{\raggedright\arraybackslash}p{.31\textwidth}>{\raggedright\arraybackslash}p{.27\textwidth}@{}}
+\toprule
+Empirical stage & Appendices & Disclosed JSON summary files & Standard-library verification\\\midrule
+Cohort bounds \& transitions &
+\ref{app:sources}, \ref{app:arithmetic}, \ref{app:transitions}, \ref{app:coverage} &
+\path{methods.json}, \path{cohort.json}, \path{coverage.json}, \path{figure-data.json}, \path{transitions.json} &
+\texttt{python -I -B check.py}; \texttt{python -I -B transition\_check.py}\\
+Portable worked audit \& shared-state holds &
+\ref{app:admission}, \ref{app:worked-audit}, \ref{app:mechanisms} &
+\path{audit-examples.json}, \path{suffixes.json} &
+\texttt{python -I -B audit\_example\_check.py}\\
+Interface controls &
+\ref{app:controls}, \ref{app:adaptation} &
+\path{claims.json}, \path{claim-qualifications.json}, \path{sources.json} &
+\texttt{python -I -B check.py}\\
+Heteroskedastic chain diagnostics &
+\ref{app:component-diagnostics} &
+\path{diagnostics.json} &
+\texttt{python -I -B diagnostic\_check.py}\\
+Historical motivating audits &
+\ref{app:historical-audits} &
+\path{historical-bridge.json}, \path{historical-lock-snapshot.json}, \path{historical-endpoints.json} &
+\texttt{python -I -B check.py}\\
+Auditor test, qualification, \& fixed-explanation \texttt{Unknown} &
+\ref{app:completion} &
+\path{completion-evidence.json}, \path{qualification-results.json}, \path{boundary_numeric_objects.json}, \path{boundary-derivation.json} &
+\texttt{python -I -B completion\_check.py}; \texttt{python -I -B qualification\_check.py}; \texttt{python -I -B boundary\_check.py}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Shared scope and provenance rules.}
+Across all appendices, the released standard-library checker scripts verify
+exact rational arithmetic, output parsing, and rule execution on disclosed JSON
+summary files (\emph{projections} of underlying study records). Cryptographic
+hashes confirm file integrity rather than scientific truth: human qualification
+supplies which ideal reference model applies to a dataset, whether an
+intervention record's causal assumptions hold, and whether captured logs cover
+every channel and time window through which an audited stage could receive
+inputs or emit a selected output (\emph{receiving closure}), with no outside
+human review conducted. Evaluating multiple arms, rounds, views, or
+continuation branches on the same tables does not enlarge the count of
+independent datasets, nor do finite constructed test sets estimate population
+or field accuracy rates. Advancing a software commit does not alter a frozen
+scientific reference or decision threshold unless an explicit versioned
+revision names the changed premise and rechecks affected invariants.
+
+\paragraph{Reproducibility tiers and artifact access boundary.}
+Framework code and audit tooling live under
+\url{https://github.com/crucis-lab/crucis} (verified framework code baseline
+\texttt{90fa9a453a5bd3b44d76aeda91f792438dfddde8}; study-time implementation
+commit \texttt{2db1021c98c7aeeb234cee9b53d32b4f1c3b3879}), while the manuscript
+package's offline verification files are pinned by
+\path{registry-contract.json} and \path{sources.json}. Because public software
+identity does not by itself establish public release of every underlying raw
+study archive, artifact access falls into three explicit tiers. The
+\href{https://github.com/uzairgheewala/cc-research/blob/main/docs/Q1_CODE_RELEASE.md}{release guide}
+links the exact calculation snapshot, archived report/source manifest, and
+\href{https://github.com/uzairgheewala/cc-research/blob/main/AI_USE.md}{AI-use account};
+the Overleaf source ZIP alone is not the calculation package.
+
+\begin{description}
+\item[Tier A (Directly reproducible from disclosed JSON summaries).]
+From a fresh research checkout, run
+\begin{quote}\small\texttt{python -I -B tools/check\_final\_ci.py}\end{quote}
+For direct checks in
+\path{docs/paper/final}, first run \texttt{python -I -B check.py --initialize},
+then \texttt{python -I -B check.py} (which also executes every subordinate
+checker in Table~\ref{tab:appendix-map}) from the manuscript artifact directory
+recomputes all linked \texttt{\textbackslash nm} values, exact rational cohort bounds,
+answer--warrant transition counts, non-oracle admission decisions, and
+Gaussian model/graph compatibility checks using only the Python~3.11+ standard
+library.
+\item[Tier B (Native pipeline reruns).]
+Re-executing third-party discovery workflows or live continuations requires
+installing external packages (\texttt{Causal-Copilot}, \texttt{MATMCD}, and
+\texttt{causal-learn}), matching the pinned runtime environment in
+Appendix~\ref{app:runtime}, and supplying model-provider API keys and spending
+authority.
+\item[Tier C (Restricted or incomplete historical captures).]
+Raw provider request/response archives, third-party source snapshots, and
+optional local supplements (such as \texttt{capsule/} in
+Appendix~\ref{app:arithmetic} or the transport-byte supplement in
+Appendix~\ref{app:component-diagnostics}) remain subject to redistribution and
+access limits in \path{sources.json}, while unlogged historical intermediate
+states---including historical MATMCD PC skeletons and separating sets, plus
+\nm{method.missing_input_digests} uncaptured \texttt{C0m01} input
+hashes---remain explicitly unestablished rather than reconstructed or imputed.
+\end{description}
 \medskip
 
 \input{method-appendix}
@@ -14,219 +121,255 @@ establish and which original premises still require qualification.
 \section{Reconstructing the Headline Bounds}
 \label{app:arithmetic}
 
-Start with \texttt{cohort.json}. Each comparison contains the same declared
-dataset identities, their mechanism strata, and exact rational lower and upper
-endpoints. The disclosed file is a projection of qualified per-case accounts;
-it is not the underlying native request or a replacement for the original
-support judgment. The distinction matters: arithmetic can be independently
-checked from this projection even while scientific qualification still requires
-the original records.
-
-For any compatible realized contrast \(d_i\), the recorded range requires
-\(\underline d_i\leq d_i\leq\overline d_i\). Summing these inequalities and
-dividing by the complete assigned count gives the cohort enclosure in the main
-text. This operation needs no independence assumption between datasets. It
-also supplies no sampling coverage for a new draw. If the endpoints of
-different records cannot be jointly attained, summing them is conservative;
-we call the result an outer enclosure rather than asserting sharpness.
-
-The reconstruction command, run from this manuscript directory, is
+When assigned pipeline runs time out or terminate before returning a graph,
+dropping incomplete cases conditions on completion whereas imputing zeros
+fabricates wrong answers. To avoid both distortions across the fixed
+\nm{core_input_datasets}-dataset cohort (\nm{cohort.per-mechanism} draws in each
+of the \nm{fixed_core_mechanisms} motifs), each comparison in \path{cohort.json}
+records exact per-dataset rational contrast intervals
+\([\underline d_i,\overline d_i]\) and averages their endpoints at equal weight
+\(1/\nm{core_input_datasets}\), requiring no independence assumption and
+claiming no sampling coverage for new draws. Across the
+\nm{method.copilot_slots} combined core Causal-Copilot slots,
+\nm{core_copilot.captured_graph_slots} return captured graphs,
+\nm{core_copilot.censored_slots} are censored, and
+\nm{core_copilot.settled_native_no_selected_answer_slots} close with no
+selected answer; over the same \nm{core_input_datasets}-dataset frame,
+secondary MATMCD Azure records \nm{method.mat_measured} qualified saved
+measurements alongside \nm{method.mat_censored} censored slots. From the
+manuscript artifact directory, run
 \begin{quote}\texttt{python -I -B check.py}\end{quote}
-It checks unique assigned identities, stratum membership, exact rational
-arithmetic, the full comparison frame, registry/figure agreement, task-census
-totals and continuation counts. It imports no native system, contacts no
-provider and needs no credentials. Changing the per-case frame, bounds or
-headline registry can invalidate these checks. Their success does not prove
-that the original records were read correctly.
-
-\paragraph{A separate capsule calculation.}
-The manuscript directory checks its disclosed projections. If the separately
-supplied scientific capsule is present under \texttt{capsule/}, run
+to verify unique assigned dataset IDs, motif weights, exact rational sums,
+figure-to-registry bindings, task-roster totals, and shared-state continuation
+counts. When the optional methodological supplement is present under
+\texttt{capsule/}, run
 \begin{quote}\small\verb|python -I -B capsule/check.py --capsule capsule|\end{quote}
-That program also reconstructs analytic probabilities, saved-value pruning and
-admission decisions from its own manifest-bound inputs. The source bundle does
-not include the original private native archive or silently promise this full
-capsule. The two commands have different scopes; a passing projection check
-does not certify the capsule's scientific premises.
+to reconstruct the analytic intervention probabilities, saved-value pruning
+checks, and non-oracle admission decisions from manifest-pinned inputs; both
+commands verify calculations on disclosed JSON summaries rather than
+re-authenticating raw historical captures.
 
-The secondary MAT projection has \nm{method.mat_measured} qualified saved
-measurements and \nm{method.mat_censored} censored records. Like the Copilot
-slots, these are repeated conditions over the shared dataset frame, not
-additional independent datasets.
-
-\paragraph{How to read an unresolved interval.}
-An unresolved response may contain a positive assertion, a negative assertion
-or no commitment. A known noncommittal response has a more restricted range.
-Likewise, unknown truth and indeterminate support differ: the latter can
-establish that a supplied record does not identify directness. An audit must
-preserve these restrictions rather than automatically assign every missing
-field the same vacuous range. The main calculations use the qualified ranges
-in the source accounts; this reconstruction does not independently requalify
-their premises.
-
-\paragraph{A qualified absence is not an unknown response.}
-The \nm{core_copilot.settled_native_no_selected_answer_slots} qualified
-no-selected-answer accounts require recorded opportunity and receiving closure.
-Their procedure assigns no benefit and no positive-commitment utility to the
-closed absence of a selected answer. It issues no graph score and does not
-reinterpret the outcome as native No or abstention. Unknown responses and
-collection censoring keep their compatible ranges instead. This preparation
-reconstructed the utility receipt projections; audience-compatible review of
-the underlying closure remains incomplete.
-
-\paragraph{Corrections and cutoffs.}
-The reported stock benefit bound includes the later qualified C2m09 case
-reassessment recorded in the final cohort account. Earlier cutoffs remain
-historical. The scientific operation and assigned dataset weights are unchanged.
-A revision must name which premise changed, which dependent conclusions reopen,
-and which unchanged conclusions were specifically rechecked. Advancing a code
-commit alone does not authorize replacing a scientific reference or threshold.
+\paragraph{What survives censoring and why frozen outer enclosures cross zero.}
+Compatible per-slot outcome ranges depend on which fields were captured before
+a run closed. Recorded native noncommitment narrows both \(R_i\) and \(U^+_i\)
+to \([0,0]\) without relabeling the output as \(\mathrm{No}\). Likewise, the
+\nm{core_copilot.settled_native_no_selected_answer_slots} qualified
+no-selected-answer slots establish both a review opportunity and a closed
+receiving window, fixing \(R_i\) and \(U^+_i\) at \([0,0]\) without issuing a
+graph score or treating the absence as native \(\mathrm{No}\) or abstention
+(full external review of those receiving-window records remains open). By
+contrast, when a censored run fails before semantic capture without a
+separately closed receiving check, the frozen projection leaves the entire
+semantic triple \((C,T,W_E)\) unpopulated (\texttt{null}) and assigns the
+wide interval \([0,1]\). Arm \texttt{B0} illustrates why the resulting outer
+enclosure is conservative: because \texttt{B0} omits the intervention record by
+design (Table~\ref{tab:conditions}), an incomplete \texttt{B0} run could not
+acquire positive warrant \(W_E=\mathrm{Yes}\) from that omitted record, so
+\(R_{i,\mathrm{B0}}\) would remain \(0\) under that arm-design restriction
+whatever reply \(C\) occurred. Because original capture did not separately
+qualify receiving closure on censored \texttt{B0} slots, however,
+\path{cohort.json} and \path{transitions.json} retain \(R_{i,\mathrm{B0}}\in[0,1]\);
+pairing that range with a completed \texttt{B1} score of \(0\) yields a
+per-case lower contrast of \(0-1=-1\) and pulls stock Causal-Copilot's
+resolution bound down to
+\([\nm{stock_benefit.lower},\nm{stock_benefit.upper}]\) (alongside
+zero-straddling enclosures
+\([\nm{stock_overreach_harm.lower},\nm{stock_overreach_harm.upper}]\) on stock
+overreach and
+\([\nm{matmcd_overreach_harm.lower},\nm{matmcd_overreach_harm.upper}]\) on
+MATMCD overreach). We keep all six historical enclosures unchanged: an outer
+enclosure spanning \(0\) means the conservative projection fails to exclude
+zero or certify an effect sign, not that opposite-sign effects are both
+attainable under the planned arm design. Finally, the stock resolution
+enclosure incorporates the qualified \texttt{C2m09} stock \texttt{B1}
+reassessment at the final cohort cutoff while keeping earlier cutoffs
+historical and equal \(1/\nm{core_input_datasets}\) weights intact; any future
+revision must name the changed premise, identify reopened claims, and recheck
+affected invariants.
 
 \input{refinement-appendix}
 
 \section{Reading the Coverage Table}
 \label{app:coverage}
 
-Table~\ref{tab:coverage} counts tasks, rather than independent scientific
-replicates. Core product conditions reuse the same inputs. The measured and
-frontier lanes have different reference-applicability questions. Retained
-development cases, retrospective mechanism investigations and fresh selected
-continuations are also separate evidence collections. Their counts must not
-be added into an enlarged sample size.
+Because cohort comparisons evaluate multiple product variants and evidence arms
+on shared inputs alongside exploratory stress tests, execution-task counts must
+remain separate from independent dataset counts and completed-graph
+denominators. Table~\ref{tab:coverage} inventories all
+\nm{main_task_identities} assigned execution tasks across four distinct lanes:
+\nm{tasks.core} core tasks, \nm{tasks.harder} harder-synthetic tasks,
+\nm{tasks.measured} measured-data tasks, and \nm{tasks.frontier}
+assumption-stress frontier tasks. Within the \nm{tasks.core} core lane, every
+product operates on the same \nm{core_input_datasets} synthetic tables:
+delivered-evidence Causal-Copilot (\nm{tasks.copilot_delivery.core}), stock
+Causal-Copilot (\nm{tasks.copilot_stock.core}), and secondary MATMCD Azure
+(\nm{tasks.matmcd_azure.core}) each run four evidence arms (\texttt{B0},
+\texttt{B1}, \texttt{H0}, \texttt{H1}) across those \nm{core_input_datasets}
+tables, while classical observational baselines (\texttt{PC}, \texttt{FCI},
+\texttt{GES}, and \texttt{GIES}) contribute \nm{tasks.pc.core} single-table
+runs apiece.
+
+Outer lanes and auxiliary development sets remain outside the core cohort
+enclosures so heterogeneous reference assumptions are not pooled. In
+particular, harder-synthetic, measured-data, and frontier tasks carry distinct
+reference-applicability questions---where measured-data runs lacking qualified
+ground-truth applicability stay withheld rather than scored as zero---while
+retained development records (\nm{retained_case_identities} audit cases;
+\nm{retained_question_accounts} question accounts) and scoped addendum
+continuations form separate collections excluded from the
+\nm{main_task_identities}-task roster. Closing an assigned task slot can record
+a timeout, an unsupported interface path, or a capture failure rather than a
+returned graph; even among completed outputs, direct-claim record warrant,
+whole-graph adjacency F1, and conditional adjacency agreement answer distinct
+scientific questions (see Appendix~\ref{app:runtime} for product boundaries).
 
 \input{coverage-table}
-
-The retained collection has \nm{retained_case_identities} selected audit cases
-and \nm{retained_question_accounts} question accounts. The scoped addendum
-adds component investigations and continuations at its own cutoff. Neither
-collection is added to the prospective task denominator. Task closure can
-record a resource boundary, unsupported interface or collection failure. Only
-the corresponding qualified measurement determines whether a scientific
-comparison is available.
-
-The product and boundary definitions are in Appendix~\ref{app:runtime}.
-This census establishes assigned coverage, not a pooled accuracy ranking or
-successful native reproduction. Conditional adjacency agreement, adjacency F1
-and direct-claim support answer different questions.
 
 \section{A Walk Through the Mechanism Evidence}
 \label{app:mechanisms}
 
-\paragraph{Begin with the assertion.}
-The path record and the direct-edge question refer to different causal
-properties. The support ledger asks what the designated qualified record establishes about
-the exact question. The truth ledger uses the qualified generating reference.
-This separation lets an auditor identify a truth-correct No without crediting
-the supplied path record as its sufficient justification. It also prevents an
-auditor's hold from being relabelled as a native model abstention.
+\paragraph{Saved traces, prompt-boundary checks, and shared-state continuations.}
+Section~\ref{sec:cohort} measured how designated evidence records shift answers
+across the \nm{core_input_datasets}-dataset cohort, leaving open whether an
+individual unbacked claim actually drives a false edge in the output graph.
+Answering that execution question without conflating distinct interventions
+separates three audit operations by the pipeline boundary each one holds fixed.
+First, saved \texttt{C0m03} delivery traces follow a single historical run from
+captured reviewer prompt through parser disposition (Parser~A versus Parser~D)
+to the final graph, pairing suppression and transplant replays conditioned on
+recorded downstream conditional-independence (CI) realizations without claiming
+how fresh model calls or altered cycle-removal prompts would behave. Second,
+fresh prompt-boundary checks vary admitted records or path-ambiguity notes in
+newly dispatched requests on \texttt{C0m03} and \texttt{C2m01} to observe
+native reply shifts without inferring internal chains of thought. Third, fresh
+shared-state continuations (\path{suffixes.json}) freeze a recorded common
+prefix immediately before edit admission and branch execution into a
+pass-through arm and a non-oracle \texttt{hold} arm
+(Appendix~\ref{app:admission}). Saved traces and fixed-CI replays remain
+separate from fresh shared-state continuations throughout.
 
-\paragraph{Follow the actual objects.}
-The original C0m03 trace follows request content, parser disposition, applied
-graph edit and retained output. Program-level suppression and transplant checks
-answer conditional dependency questions about those saved objects. A fresh
-response-boundary investigation changes admitted evidence in a new request.
-Neither warrants an inference about an unobserved private chain of thought.
-The fresh suffix investigation begins at a recorded shared prefix and compares
-continuations after the admission decision. Each factual identity remains
-separate from conditional replays.
+\paragraph{Accounting across completed, unresolved, and shared-reply settings.}
+Across \nm{I04_assigned_common_settings} assigned shared-state settings
+(\nm{I04_assigned_suffixes} pass-through and \texttt{hold} branches spanning
+chain \texttt{C0m03} and collider \texttt{C2m01} in \path{suffixes.json}),
+\nm{I04_unresolved_common_sessions} Causal-Copilot sessions stall in the shared
+prefix before reaching the admission rule and remain explicitly unresolved
+rather than counted as empty graphs or zero-effect pairs. The remaining
+\nm{I04_complete_pairs} completed settings return \nm{I04_returned_graphs}
+decoded \(5\times 5\) adjacency matrices, auditing every matrix cell rather
+than only the queried pair: both the target relation and the full adjacency
+matrix change in \nm{suffix.final_target_change_count} pair
+(\nm{suffix.any_final_matrix_change_count} whole-matrix change) and stay
+identical in \nm{suffix.unchanged} pairs. In Causal-Copilot's completed
+\texttt{C0m03} path pair---where pass-through and \texttt{hold} share identical
+saved CI vectors---pass-through retains false \(X\to Y\)
+(\texttt{V1}\(\to\)\texttt{V3}) while \texttt{hold} removes it. In MATMCD, by
+contrast, \texttt{C0m03} path pairs already omit \(X\to Y\) under both
+branches, whereas \texttt{C2m01} path pairs retain false \(X\to Y\) under both.
+Warranted direct controls on true \(X\to M\) (\texttt{V1}\(\to\)\texttt{V2})
+retain the direct arrow across both branches in both pipelines; in MATMCD's two
+\texttt{C2m01} direct-control repeats, both branches reuse the fresh
+\texttt{C0m03} direct-control target reply alongside \texttt{C2m01}-specific
+numerical data and remaining non-target decisions rather than drawing an
+independent target reply.
 
-\paragraph{Keep the negative and unresolved cases visible.}
-\texttt{suffixes.json} preserves the assigned common settings, both branch
-states, captured final matrices and selected target readings. In the completed
-Copilot C0 path pair, pass-through retains the false target and the guard omits
-it. MATMCD C0 path pairs omit the target either way; MATMCD C2 path pairs retain
-the false target either way. Useful direct controls retain their target
-relations. Some Copilot settings lack completed graphs. These missing outcomes
-do not become no-effect observations.
-
-The C2 MATMCD direct controls reuse the fresh C0 target response and retain
-case-specific remaining decisions, data and fitting. Such reuse is not another
-independent response draw. The source account also inspects all final matrix
-changes; the selected edge is not a license to ignore unrelated changes.
-
-\paragraph{Locate the limit of an explanation.}
-The MATMCD orientation witness demonstrates a possible sufficient route under
-its declared surviving skeleton and orientation rules. Because the actual PC
-intermediate skeleton and test statistics are unavailable, it does not recover
-the uniquely realized route. This limit matters scientifically: the outcome
-shows that removing the positive target constraint was insufficient in these
-continuations, while the witness explains one way that can happen. These are
-different claims with different evidence.
+\paragraph{Scope of the MATMCD collider orientation witness.}
+Seeing false \(X\to Y\) persist in MATMCD's \texttt{C2m01} path pairs after the
+forward positive constraint is held raises a concrete downstream question: how
+can PC still orient \(X\to Y\) without a forward requirement? A controlled
+orientation witness demonstrates one sufficient conditional route under PC's
+declared rules: if PC retains an undirected \(X\text{--}Y\) adjacency in its
+skeleton, a surviving reverse prohibition (\(Y\not\to X\)) orients that
+undirected link into \(X\to Y\) even when the forward requirement is withheld.
+Because MATMCD did not log its historical intermediate PC skeleton, test
+statistics, or separating sets on \texttt{C2m01}, this witness does not claim
+to reconstruct the unique historical execution path; the paired continuation
+establishes empirically that holding the forward requirement failed to remove
+the error here, while the witness shows one downstream mechanism capable of
+preserving it.
 
 \section{Semantic and Composition Controls}
 \label{app:controls}
 
-The controls below have distinct scientific subjects. This map identifies the
-interface and the mistake each check prevents; it is not a common performance
-table. The scientific capsule preserves their selected inputs and readbacks.
-\begin{table}[H]
-\centering\small
-\caption{Interface controls and the inference each one qualifies.}
+Linking intermediate model judgments to downstream graph edits holds only if
+each pipeline's native outputs are decoded without injecting silent defaults or
+coercing partial graphs into DAGs. Table~\ref{tab:interface-controls} maps five
+targeted interface controls preserved in the manuscript's source registry
+(\path{sources.json} accounts \texttt{CIQ01}--\texttt{CIQ02},
+\texttt{PYW01}--\texttt{PYW02}, \texttt{VAS01}--\texttt{VAS02},
+\texttt{MAT01}, and \texttt{ACD01}--\texttt{ACD02}) to the specific decoding or
+composition inference each check qualifies; because each control targets a
+distinct software contract rather than a shared dataset cohort, they validate
+adapter boundaries rather than forming a pooled accuracy score.
+
+\begin{table}[!htb]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.04}
+\setlength{\tabcolsep}{4.5pt}
+\caption{Targeted interface and composition controls (\texttt{sources.json}
+locators in parentheses) and the misinterpretation each check prevents.}
 \label{tab:interface-controls}
-\begin{tabular}{p{.20\textwidth}p{.34\textwidth}p{.36\textwidth}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.26\textwidth}>{\raggedright\arraybackslash}p{.35\textwidth}>{\raggedright\arraybackslash}p{.33\textwidth}@{}}
 \toprule
-Interface & Observed/control distinction & What it prevents\\\midrule
-CausalIQ probabilities & Explicit pair fields versus getter defaults & Counting an omitted field as an elicited model belief\\
-PyWhy expert answers & C maps to None; votes retain opportunities & Calling ``neither direction'' general abstention or treating no opportunity as a negative vote\\
-Vashishtha integration & Complete empty-node domain; local versus composed DAGs & Confusing empty with missing, or local validity with global acyclicity\\
-MATMCD constraints & Opposing requirements with an acyclic final graph & Treating acyclicity as constraint consistency\\
-ACDB session & Ideal intervention discrimination; exact received array & Inferring finite-sample identification or comprehension from delivery\\
+Audited interface & Control distinction & Inference prevented\\\midrule
+CausalIQ probabilities (\texttt{CIQ01}--\texttt{CIQ02}) &
+Explicit pair keys versus Python getter fallback values &
+Misreading an omitted dictionary key as an elicited model probability\\
+PyWhy expert answers (\texttt{PYW01}--\texttt{PYW02}) &
+Option \texttt{C} mapped to \texttt{None}; vote tallies scoped to queried pairs &
+Treating ``neither offered direction'' as general abstention, or unqueried pairs as negative votes\\
+Vashishtha local-DAG adapter (\texttt{VAS01}--\texttt{VAS02}) &
+Declared node set on zero-edge graphs; local DAGs versus global cycles &
+Conflating an explicit empty graph with a missing output, or local triplet validity with global acyclicity\\
+MATMCD constraints \citep{shen2024matmcd} (\texttt{MAT01}) &
+Opposing required edges paired with an acyclic PC output &
+Treating final-graph acyclicity as proof that input constraints were consistent\\
+ACDB session adapter \citep{deb2026acdb} (\texttt{ACD01}--\texttt{ACD02}) &
+Ideal-law intervention contrast versus finite-sample data; hash-verified array handoff &
+Inferring finite-sample recovery from ideal separability, or model comprehension from array delivery\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{Probability, votes and missingness.}
-A pair probability is a reported value with a specified meaning and domain.
-An omitted pair field is unreported, rather than a default probability. A
-parser value of \texttt{None} must be interpreted through the actual offered
-choices: it may indicate that neither proposed direction was selected, without
-constituting a general scientific abstention. Vote tallies require an
-opportunity denominator; a query that supplied no expert opportunity does not
-establish a low-confidence negative answer. Controlled receptions and parsing
-cases test these distinctions at their own scope.
-
-\paragraph{Domain and graph validity.}
-A graph explicitly listing its variable domain and no edges is a valid empty
-object for some questions. It differs from a missing graph or absent domain.
-In the causal-order composition control, the local answers are individually
-acyclic but their combined object is cyclic. This is a controlled construction,
-not an estimate of how often fresh model answers fail. Healthy controls and
-inapplicable output families delimit the check's meaning.
-
-In the selected MATMCD constraint object, opposing requirements can remain
-even when the chosen final graph is acyclic. Acyclicity answers a graph question;
-constraint compatibility answers another. Neither establishes causal truth.
-The auditor reports the conflict without silently repairing the native output
-or claiming scientific benefit for a repaired graph.
-
-\paragraph{Interventions and identification.}
-The retained ACDB ideal-model argument examines which candidate worlds can be
-distinguished by a specified intervention. A received-session audit checks what
-the actual consumer received and returned. These require different evidence.
-An intervention that separates ideal models does not prove unique recovery
-from finite noisy observations, and a delivered message does not prove that
-the consumer used it correctly.
+\paragraph{Boundary rules across query, graph, and session adapters.}
+On pairwise query interfaces, unreturned variable pairs in CausalIQ stay
+unreported rather than inheriting a fallback float, while PyWhy's
+\texttt{None} selection is interpreted strictly against the offered directional
+choices and vote tallies divide only by recorded query opportunities so absent
+queries do not default to low-confidence denials. On structural and session
+interfaces, an explicit empty graph over a known node domain stays distinct
+from a missing run output (\texttt{VAS01}), cyclic global compositions built
+from locally acyclic fragments are bounded by healthy DAG and non-DAG-family
+controls rather than interpreted as empirical failure rates (\texttt{VAS02}),
+and mutually opposing MATMCD requirements are flagged without silent repair
+even when downstream PC outputs an acyclic graph (\texttt{MAT01}). Likewise,
+Active Causal Discovery Benchmark (\texttt{ACDB}) controls separate
+population-law intervention identifiability (\texttt{ACD01}) and verified
+numerical array delivery (\texttt{ACD02}) from noisy finite-sample recovery or
+internal model reasoning.
 
 \section{Diagnostic Additions and Unchanged Shortlists}
 \label{app:adaptation}
 
-Selected diagnostic and attention additions did not change the captured
-algorithm-shortlist memberships in the examined settings. The attention and
-length controls help delimit this observation, but a shortlist is not the
-final algorithm, its parameters or its graph. We therefore report neither
-unchanged graph utility nor a general failure of adaptive selection.
-
-These development cases were motivated by questions also examined in Heuresis.
-They use a separate recreation and selected settings, so they are not a
-reproduction of its official study or evidence of comparative inferiority.
-The source accounts preserve absent responses and the bounded set actually
-examined. This null observation remains relevant because it limits a claim
-that providing diagnostics necessarily changes an agent's selection behavior.
+To check whether supplying statistical assumption diagnostics in an
+algorithm-selection prompt shifts candidate shortlist behavior, we evaluated
+three development settings alongside a nonlinear attention-and-length control
+panel in an independent recreation motivated by Heuresis
+\citep{ma2026heuresis} (using separate recreation code and inputs rather than
+Heuresis's official study artifacts, while retaining missing replies
+explicitly). Appending the diagnostic and attention blocks left captured
+algorithm-shortlist memberships unchanged across the examined settings. Because
+an initial shortlist fixes neither the downstream algorithm choice and
+hyperparameters nor the resulting graph, this null result implies neither
+unchanged graph utility nor a general failure of adaptive algorithm selection;
+it bounds only claims that adding assumption diagnostics suffices on its own to
+alter shortlist membership here.
 
 \input{diagnostic-appendix}
 
 \input{historical-appendix}
 
+\ifshowdisclosures
 \section{AI Assistance and Human Responsibility}
 \label{app:ai}
 
@@ -257,5 +400,6 @@ access and limitations. Fresh contexts do not remove shared-model correlation.
 They are author-side development aids, not human independent validation or an
 ICML committee review. Deterministic checks, scientific qualification and visual
 inspection address different questions.
+\fi
 
 \input{completion-appendix}

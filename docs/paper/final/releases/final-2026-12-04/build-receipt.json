@@ -1,0 +1,32 @@
+{
+  "engine": "XeLaTeX (MiKTeX-XeTeX 25.4)",
+  "bibliography": "BibTeX; unmodified course style",
+  "pages": 41,
+  "main_last_page": 12,
+  "references_begin_page": 12,
+  "appendices_begin_page": 15,
+  "commands": [
+    "xelatex -disable-installer -no-shell-escape -interaction=nonstopmode -halt-on-error report.tex",
+    "bibtex report",
+    "xelatex (same flags), repeated to convergence"
+  ],
+  "status": "compiled, references resolved, all 41 pages visually inspected by assistant",
+  "review_scope": "Integration consistency and page-layout review; not fresh blind scientific or human validation.",
+  "warnings": {
+    "overfull_hboxes_pt": [
+      1.81581,
+      5.97543,
+      6.15976,
+      8.12125,
+      5.72621
+    ],
+    "visual_result": "No clipped or overlapping text observed on rendered pages; small protrusions retained.",
+    "fonts": "Some requested font shapes use TeX defaults; rendered math/text inspected.",
+    "bibtex": "Four preprint entries lack volume/number/pages; no invented publication metadata."
+  },
+  "template_sha256": {
+    "style/dsc180bibstyle.bst": "1c9e8a1567018e60360c9eb7ce1036bf9a9e551931112cdb742471212d8f9953",
+    "style/dsc180reportstyle.sty": "8b6a24551500813f874ca797ffdd16426d1b00725cbed3b87d2667a96e2597f7"
+  },
+  "submitted": false
+}

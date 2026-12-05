@@ -3,16 +3,42 @@
 \documentclass[12pt,letterpaper]{article}
 \usepackage{style/dsc180reportstyle}
 \newif\iffullreport\fullreporttrue
+% Optional report sections: change false to true to enable.
+\newif\ifshowtoc
+\showtocfalse
+\newif\ifshowdisclosures
+\showdisclosuresfalse
 \input{macros}
 \title{Crucis: Auditing What Causal-Discovery Systems\\ Answer, Support, and Change}
-\author{Uzair Gheewala\\\texttt{ugheewala@ucsd.edu}}
-\date{Quarter 1 final report --- draft for review}
+\author{Uzair Gheewala\\\texttt{ugheewala@ucsd.edu}\\\And
+  Biwei Huang \\
+  {\tt bih007@ucsd.edu} \\}
 \begin{document}
 \maketitle
-\begin{center}\small\editionnote\end{center}
-\begin{abstract}\input{abstract}\end{abstract}
+\begin{abstract}\input{abstract-report}\end{abstract}
+
+
+
+
+\begin{center}
+\small
+\textbf{Framework and audit artifacts:} \url{https://github.com/crucis-lab/crucis}
+\end{center}
+
+\clearpage
+
+
+\ifshowtoc
+  \clearpage
+  \maketoc
+  \clearpage
+\fi
+
+
 \input{manuscript}
-\input{disclosures}
+\ifshowdisclosures
+  \input{disclosures}
+\fi
 \begingroup\small\raggedright
 \interlinepenalty=10000
 \bibliographystyle{style/dsc180bibstyle}
@@ -21,3 +47,10 @@
 \clearpage\appendix
 \input{appendices}
 \end{document}
+
+
+
+
+
+
+

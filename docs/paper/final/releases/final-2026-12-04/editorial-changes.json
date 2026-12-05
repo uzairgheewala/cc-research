@@ -1,0 +1,153 @@
+{
+  "tickets": [
+    "DLV-06",
+    "DLV-08",
+    "DLV-11"
+  ],
+  "authorship": "Both report authors explicitly authorized by user; no software authorship inference.",
+  "changes": [
+    {
+      "file": "abstract-report.tex",
+      "old": "datasets, unmodified Causal-Copilot omits evidence records from its reviewer\nprompt and incomplete runs leave worst and best-case bounds spanning zero.",
+      "new": "datasets, inspected stock Causal-Copilot captures omit the records from its reviewer\nprompt, while conservative missing-outcome bounds leave its contrast signs unresolved."
+    },
+    {
+      "file": "abstract-report.tex",
+      "old": "evidence justifies each claim and whether logged execution beats simpler baselines.",
+      "new": "evidence justifies each claim, whether applied actions change the graph, and\nwhether proposed fixes improve on simpler alternatives."
+    },
+    {
+      "file": "manuscript.tex",
+      "old": "upgrading even said unchanged \\emph{Yes} into a justified claim",
+      "new": "making that unchanged \\emph{Yes} justified"
+    },
+    {
+      "file": "manuscript.tex",
+      "old": "so column labels carry no prior hints",
+      "new": "removing substantive variable-name semantics without counterbalancing column order"
+    },
+    {
+      "file": "manuscript.tex",
+      "old": "either dropping incomplete runs or scoring them as zero biases contrasts",
+      "new": "either dropping incomplete runs or scoring them as zero can bias contrasts"
+    },
+    {
+      "file": "manuscript.tex",
+      "old": "On observational Gaussian blocks where correlation requires an edge without",
+      "new": "Under the qualified three-node Gaussian reference, observational blocks require an edge without"
+    },
+    {
+      "file": "manuscript.tex",
+      "old": "yet simultaneously triggers\nunbacked direct-edge claims from overstated\npath notes",
+      "new": "while the overstated-note condition yields more\nunbacked direct-edge claims in the realized full-run comparison"
+    },
+    {
+      "file": "manuscript.tex",
+      "old": "logged execution\nproves its effect over simpler baselines.",
+      "new": "controlled continuations establish the action's graph consequence, and proposed\nfixes improve on simpler alternatives or remain tied with them."
+    },
+    {
+      "file": "method-appendix.tex",
+      "old": "\\((X,M,Y,Z,W)\\) so column headers carry no causal ordering cue.",
+      "new": "\\((X,M,Y,Z,W)\\). These labels remove substantive domain-name information;\nthe fixed column order was not counterbalanced."
+    },
+    {
+      "file": "diagnostic-appendix.tex",
+      "old": "\\texttt{X1}--\\texttt{X5} carry no causal ordering cue.",
+      "new": "\\texttt{X1}--\\texttt{X5} remove substantive domain semantics, but their fixed\nindex and column order were not independently counterbalanced."
+    },
+    {
+      "file": "appendices.tex",
+      "old": "public software snapshot\n\\texttt{441de5c0b52cdf60677b0a3050a32d15d5dfda69}",
+      "new": "verified framework code baseline\n\\texttt{90fa9a453a5bd3b44d76aeda91f792438dfddde8}"
+    },
+    {
+      "file": "appendices.tex",
+      "old": "Running \\texttt{python -I -B check.py} (which also executes every subordinate",
+      "new": "From a fresh \\texttt{cc-research} checkout, run\n\\texttt{python -I -B tools/check\\_final\\_ci.py}. For direct checks in\n\\path{docs/paper/final}, first run \\texttt{python -I -B check.py --initialize},\nthen \\texttt{python -I -B check.py} (which also executes every subordinate"
+    },
+    {
+      "file": "appendices.tex",
+      "old": "study archive, artifact access falls into three explicit tiers:",
+      "new": "study archive, artifact access falls into three explicit tiers. The\n\\href{https://github.com/uzairgheewala/cc-research/blob/main/docs/Q1_CODE_RELEASE.md}{release guide}\nlinks the exact calculation snapshot, archived report/source manifest, and\n\\href{https://github.com/uzairgheewala/cc-research/blob/main/AI_USE.md}{AI-use account};\nthe Overleaf source ZIP alone is not the calculation package.\n"
+    },
+    {
+      "file": "completion-appendix.tex",
+      "old": "beliefs.\n\nEach completed reply pair",
+      "new": "beliefs.\n\n\\paragraph{Recorded model and request order.}\n\\input{runtime-settings}\n\nEach completed reply pair"
+    },
+    {
+      "file": "completion-results.tex",
+      "old": "in CausalIQ are not misread",
+      "new": "in CausalIQ \\citep{causaliq_knowledge} are not misread"
+    },
+    {
+      "file": "completion-results.tex",
+      "old": "PyWhy's \\texttt{None} choice",
+      "new": "PyWhy's \\texttt{None} choice \\citep{pywhy_llm}"
+    },
+    {
+      "file": "completion-results.tex",
+      "old": "local DAG fragments (Vashishtha)",
+      "new": "local DAG fragments \\citep{vashishtha2025causal}"
+    },
+    {
+      "file": "manuscript.tex",
+      "old": "\\draw[arr] (ternary.east) -- (present.west);",
+      "new": "\\draw[arr] (ternary.east) -- (present.west);\n\\node[align=center, anchor=north] at (5.5,-1.80)\n  {Never-forbid yields the same graphs as \\texttt{Unknown} in all\n   \\nm{completion.b.suppression_graph_ties} comparisons.};"
+    },
+    {
+      "file": "runtime-metadata.json/runtime-settings.tex/macros.tex",
+      "kind": "source-bound observation of existing runtime settings; outcome registry unchanged"
+    }
+  ],
+  "additional_repairs": [
+    "Registry-macro teaching example uses texttt rather than a fake numeric key.",
+    "Table caption avoids fragile path macro; long command and runtime settings wrap safely.",
+    "Strict generated bounds layout reconciled with supplied presentation; rational values unchanged."
+  ],
+  "preserved_existing_json": {
+    "audit-examples.json": "a21434087c8bd2d3d032e17b6bdeb5194d051584dd0ccfadf126a7b4ae79d4ca",
+    "boundary-derivation.json": "204d4eb6be462c7e4f0e19ffb615e7581cc459715766f506357480eb9a5bedec",
+    "boundary_numeric_objects.json": "0677dc854ceac79f0f753a3a9e48f36e700bdd206b17720be1d8a4bed2d3c90c",
+    "claim-qualifications.json": "45eab9070e9345ef97b72f95e586cdb169adcaf17ca5d611697fa27a36ef6fb4",
+    "claims.json": "4ce442d0852627b0d90762987563f152f99cbe7bee504b178e5d6d4b9985e5dc",
+    "cohort.json": "31a7ba4079670a8fe4ab6041747787270a2a3b65815bffdd8f045cad01938dc9",
+    "completion-evidence.json": "b8a7c3291690b238e49603a34a88c6e9ea9454644874f962afac5fa7b314a5e0",
+    "coverage.json": "8e8021443605d1f46a6271713050b266f77c11eb7068be1cbb2c2b64eea6e492",
+    "diagnostics.json": "b028fe559998d988a274b4f43642475e7fbf9ecb88de49f46667870c5fcdec8c",
+    "figure-data.json": "e68b617f6e958bc8092d55d609286ac1a752b42b5263791dfb32a89837733956",
+    "FOLLOWUP_EXECUTION.json": "623331a764dfa9ab66afb63fd5624dc789b816c90a627ca51c8f02a6634f74d3",
+    "FOLLOWUP_REVIEW.json": "b7a0410cd332ff157bde152c71d4882f50dfa1b0f05b488de2d8b9f6f299a2bd",
+    "historical-bridge.json": "190a4f4456f9f4e8ddb1c9518961e72b6525aa7693766d0102ea084459df6303",
+    "historical-endpoints.json": "7c3066f14725a31ceda551dbdf0482da7c49c7bdf0c2b2bd018362f4255927b7",
+    "historical-lock-snapshot.json": "7b93a682f57c84e2cd7ec839037b4f76e9eaef83b0e4adb06e4b249d0c734530",
+    "ICML_CHALLENGE_2026-11-26.json": "49a8ae9f8fd61a5fbcaa7827ca948ffbaf61fec259c39f8e80b729e0e8f7a022",
+    "ICML_STUDY_GATES.json": "32143647452d91dda100ca4d5c4f27faaac7fe20559ab2235b3f3d1e5b6c2d46",
+    "literature.json": "ff7279b6fdf22883e93974a88c5a1a1725f1a139366b212a193f4ea72f7e5c98",
+    "methods.json": "d3ae74881ba58f73d20bdf71bea2cac438da14dbe71ab28265fc0a7d078dabe3",
+    "numbers.json": "05c0c45dff86fe1fb299389593026420e9211bf5f4feb686050f80c6105c2768",
+    "original-claims.json": "578f580662f2c3313461aa49d5cc0932096ceebb51798b6b2e3a0870b9519ea6",
+    "PROMPT_DIAGNOSTIC_REVIEW.json": "2a3f0a7a899db8d747f0c340f76785190ace62be1af7f75c64a543786d8012b3",
+    "Q1_ACTION_DAG.json": "d48bc4de2308a4d291dec2515acc1f5d098385abdf8d26a92b1be022aa25bf5a",
+    "qualification-results.json": "aed714f7e8f39c576a1bbca00a955c4b6a0bba0c7064d9102cce68ac099a1b1e",
+    "REFINEMENT_EXECUTION_V4.json": "109d6ac30ced4e45638ad2306ed433006e95dd58dee24cbe02ccf8ab6f728be8",
+    "REFINEMENT_PLAN_V1.json": "7cd52061f5c03cd713e93399f7496a734fe57e4f92c9b49457129ad3d21da549",
+    "registry-contract.json": "a374fa09662ab5904f538ed99eb18fd0b1e1daf67726775e8895c33d434a9d8c",
+    "REVIEW_RESULTS.json": "5f6bde1d1a42e9eef64414d73bcd3ad0e922fbcdc0cf65e8cd03c2bddd6593ca",
+    "sources.json": "e313cd5b2190b9d193f7fe4a93949d5c56b44b1b9a48fd0879f2a7150c34d735",
+    "STUDY_DECISION_V4.json": "df97d87804442c128797fe3df53ebff7c9d315244f14799fd08466d54d5b9593",
+    "suffixes.json": "09eb63714f59da137a4e5032895fdbca7e55399330c845ad4882e424aa218120",
+    "templates.json": "7d4d8c2f81915c96bd01a0991caba2630949bd846ccb75a1ed5bb2f87e312f62",
+    "transitions.json": "6519afc9490f4f4784635a607aacc42891187b95f40870ff268e41ae115142e0",
+    "V3_REVIEW_RESULTS.json": "c4798006576b17c612bf518f6c07f64dc36d8b45d40bae4b3621aef3656685dd",
+    "V3_VALIDATION.json": "f285a1acf1c844a432b2f90b9a3d6145903be5a98206eb82ba04a5814e938577",
+    "V4_REVIEW_RESULTS.json": "54188ab895b698ce47ba155b7917a241c41d7328d05ebbd664dfb8ee58a65822",
+    "V5_REVIEW_RESULTS.json": "beefed64a0bcaa71cb1852da8eb39a24542b0374264c9c5f4834eee8cb257cf1",
+    "VALIDATION.json": "4f9bc61297c7e531baa8443e331a70c1073e2faa0c2419be78a863797cc7091f",
+    "VALIDATION_V4.json": "2d5f56539149123399489a6f3686283aeff60d023908b3cc675fddc8181ba31d"
+  },
+  "allowlist_change": "Two separately bound runtime metadata/display inputs added.",
+  "raw_archives_published": false,
+  "new_scientific_runs": false
+}

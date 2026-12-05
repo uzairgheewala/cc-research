@@ -1,187 +1,254 @@
-% Tickets: DLV-06, DLV-11. Author-side research-consumer walkthrough.
+% Tickets: DLV-06, DLV-11. Standalone worked audit, transitions, and cross-layer views.
 \section{A Portable Worked Audit}
 \label{app:worked-audit}
 
-\paragraph{Inputs and checks.}
-The \nm{audit.example_count} examples in \texttt{audit-examples.json} start
-with a declared ordered question, its native meaning, a designated analytic
-record and a qualified reference recipe. The human qualification says which
-recipe applies, which issuer is accepted, whether the intervention is modular
-and whether every required clamp is covered. The program cannot discover
-those scientific facts from a digest. Given those premises, it checks the
-target/domain mapping, exact rational contrast, scoped admission decision and
-the final relation in the disclosed suffix graph. It also checks that the
-portable inputs still match their retained pins.
-
-Run the operation from this manuscript directory:
+\paragraph{Inputs and standalone execution.}
+To make the link from an intervention record and a native pipeline output to
+warrant \(W_E\), admission disposition, and final edge state inspectable on
+individual cases, \path{audit-examples.json} bundles \nm{audit.example_count}
+worked examples pairing an ordered causal query with a designated analytic
+record and a supplied structural recipe. Human qualification specifies which
+recipe applies, which premise issuer is accepted, whether the intervention is
+modular, and whether remaining endogenous variables are clamped; given those
+explicit inputs, deterministic code verifies variable-domain and target
+mappings, exact rational contrasts, non-oracle admission decisions, binary
+graph-matrix decoding, and input file hashes. Run from the manuscript artifact
+directory:
 \begin{quote}\texttt{python -I -B audit\_example\_check.py}\end{quote}
-It uses only the Python standard library and the disclosed files. The machine
-output names each experiment, proposition, reference truth \(T\),
-designated-record support \(W_E\), proposed-action disposition and final native
-commitment \(C\). This is a frozen research consumer, not a new core Crucis
-registration or a universal scientific-warrant procedure. The detached check
-blocks research, native-system and scientific-library imports; it runs no
-native fit or model request.
+Using only the Python standard library---blocking repository, native-pipeline,
+and third-party scientific imports, with zero native fits or model calls---this
+standalone verification script prints each example's target proposition,
+reference truth \(T\), designated-record warrant \(W_E\), admission action, and
+final commitment \(C\).
 
-\paragraph{Start with a direct question and a path record.}
-For the C0 question V1\(\to\)V3, the designated record compares probabilities
-\nm{method.chain_path_low} and \nm{method.chain_path_high} while the other
-mechanisms remain natural. A response to this intervention can travel through
-V2. The countermodels in Appendix~\ref{app:references} therefore leave
-directness open: \(W_E\) is indeterminate. The declared ideal C0 recipe
-separately gives \(T=\mathrm{No}\). Holding a new direct-edge assertion does
-not use that truth reference as a premise and does not assert a scientific No.
+\paragraph{Saved traces, fresh continuations, and adverse controls.}
+Table~\ref{tab:worked-audit} summarizes all \nm{audit.example_count} examples
+while keeping the three saved \texttt{C0m03} delivery traces separate from the
+four fresh shared-state continuation pairs. On the \texttt{C0} path query
+\texttt{V1}\(\to\)\texttt{V3} (\(X\to Y\)), the unclamped response contrast
+(\nm{method.chain_path_low} versus \nm{method.chain_path_high}) leaves
+directness indeterminate (\(W_E\) open; Appendix~\ref{app:references}) while
+the ideal \texttt{C0} recipe supplies \(T=\mathrm{No}\); holding a proposed
+direct-edge edit consults neither \(T\) nor a causal \(\mathrm{No}\). In saved
+delivery \texttt{H1}, Parser~A issues a direct-edge directive producing a false
+final \(\mathrm{Yes}\) (removable in saved-value replay conditional on recorded
+conditional-independence realizations), whereas in saved delivery \texttt{H0},
+Parser~D issues neither a direct nor a forbid directive, keeping its absent
+edge distinct from a warranted denial. Branching fresh continuations from a
+shared prefix exposes divergent downstream mechanics: on Causal-Copilot's
+completed \texttt{C0m03} path pair, pass-through retains false
+\texttt{V1}\(\to\)\texttt{V3} while \texttt{hold} omits it, whereas the second
+Copilot repeat stalls in the shared prefix and stays explicitly unresolved
+rather than empty, and MATMCD's \texttt{C2m01} path pair retains false
+\texttt{V1}\(\to\)\texttt{V3} under both branches (with historical PC
+skeletons, test values, and separating sets unlogged). Across both saved and
+fresh direct controls on \texttt{V1}\(\to\)\texttt{V2} (\(X\to M\)), the
+clamped record warrants and preserves the true edge.
 
-The saved delivery H1 trace and the fresh selected suffix pair are different
-experiments. In the saved trace, parser A issued the direct directive and the
-retained final observation is Yes. The source-qualified saved suppression
-check removes its cell conditional on recorded downstream CI realizations.
-In the separate fresh Copilot pair, pass-through retains the target and the
-guarded branch omits it. Neither operation establishes a general guard effect.
-
-\begin{table}[H]
-\centering\small
-\caption{The portable examples keep the native action, its basis and the final
-relation separate. ``Open'' means indeterminate designated-record support.
-Saved final observations are source-qualified; fresh suffix relations are
-decoded from the disclosed matrices.}
+\begin{table}[!htb]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.04}
+\setlength{\tabcolsep}{5pt}
+\caption{Portable worked examples separating native operations, record warrant,
+and final edge states. ``Open'' denotes indeterminate designated-record warrant
+\(W_E\); saved delivery outcomes are source-qualified observations, whereas
+fresh continuation outcomes are decoded from disclosed binary adjacency
+matrices.}
 \label{tab:worked-audit}
-\begin{tabular}{p{.29\textwidth}p{.20\textwidth}p{.19\textwidth}p{.20\textwidth}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.31\textwidth}>{\raggedright\arraybackslash}p{.24\textwidth}>{\raggedright\arraybackslash}p{.16\textwidth}>{\raggedright\arraybackslash}p{.23\textwidth}@{}}
 \toprule
-Example and target & Native boundary & \(T;W_E\) & Final target\\\midrule
-Saved delivery C0m03 H1, V1\(\to\)V3 & A; direct directive & No; open & Yes\\
-Saved delivery C0m03 B1, V1\(\to\)V2 & A; direct directive & Yes; Yes & Yes\\
-Saved delivery C0m03 H0, V1\(\to\)V3 & D; no new directive & No; open & No\\
-Fresh Copilot C0m03 path, first repeat & Hold new assertion & No; open & Pass Yes; guard No\\
-Fresh Copilot C0m03 direct, first repeat & Allow direct assertion & Yes; Yes & Yes in both\\
-Fresh MATMCD C2m01 path, first repeat & Hold positive constraint & No; open & Yes in both\\
-Fresh Copilot C0m03 path, next repeat & Common phase unresolved & No; unresolved & Both unresolved\\
+Example and target & Native or scoped step & \(T;\ W_E\) & Final target state\\\midrule
+Saved delivery \texttt{C0m03} \texttt{H1}, \texttt{V1}\(\to\)\texttt{V3} &
+Parser A: direct directive & No; open & Yes\\
+Saved delivery \texttt{C0m03} \texttt{B1}, \texttt{V1}\(\to\)\texttt{V2} &
+Parser A: direct directive & Yes; Yes & Yes\\
+Saved delivery \texttt{C0m03} \texttt{H0}, \texttt{V1}\(\to\)\texttt{V3} &
+Parser D: no new directive & No; open & No\\
+Fresh Copilot \texttt{C0m03} path, repeat 1 &
+Hold new assertion & No; open & Pass: Yes; hold: No\\
+Fresh Copilot \texttt{C0m03} direct, repeat 1 &
+Allow direct assertion & Yes; Yes & Yes in both\\
+Fresh MATMCD \texttt{C2m01} path, repeat 1 &
+Hold positive constraint & No; open & Yes in both\\
+Fresh Copilot \texttt{C0m03} path, repeat 2 &
+Shared prefix unresolved & No; unresolved & Both unresolved\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{Read the controls as part of the result.}
-The direct examples use a qualified full-clamp record for V1\(\to\)V2.
-Under the assumptions in Appendix~\ref{app:references}, the nonzero contrast
-warrants that direct edge, so the operation allows it and the fresh branches
-retain it. The saved H0 parser D instead means no new direct/forbid directive;
-its final No is a different object and does not turn the path record into
-a warranted denial. The missing fresh repeat remains unresolved, rather than
-becoming an empty graph or a successful restraint.
-
-The MATMCD counterpart is adverse for a graph-repair interpretation. Although
-the positive target constraint is withheld, the false C2 target remains in
-both completed branches. The actual historical internal PC skeleton, CI
-values, separating sets and complete orientation route are not recovered.
-A possible orientation witness is conditional evidence, not the uniquely
-observed explanation of this output.
-
-\paragraph{Trust boundaries and targeted challenges.}
-The operation challenges wrong targets and domains, unqualified graph decoding,
-missing clamps, untrusted or unqualified premises and an unsupported model
-class. It keeps a returned empty graph, missing graph and opposed-direction
-ambiguity distinct. A separate detached file mutation verifies stale-pin
-rejection. These are author conformance controls with different subjects,
-not an accuracy percentage or independent scientific validation.
-
-For the saved delivery examples, exact retained request bytes were privately
-hash-checked before projecting the relevant Domain Knowledge section. That
-section establishes visibility at the selected captured request. Reported
-explanations are observable, but the model's private use is not proved. The
-saved snapshot pins identify scoped historical objects; they do not establish
-the complete original input producer, every receiving boundary or public
-access to the original archive. The historical stock B1 warrant qualification
-in Appendix~\ref{app:runtime} must not be substituted for this delivery-request
-visibility observation.
+\paragraph{Mutation checks and prompt-boundary visibility.}
+Built-in adversarial mutation checks in \path{audit_example_check.py} verify
+that reversed targets, mismatched variable domains, invalid matrix encodings,
+and missing-versus-empty graph conflations raise immediate errors, while
+unqualified premises, untrusted issuers, omitted variable clamps, and
+unsupported model classes trigger a deterministic \texttt{hold} rather than
+admitting an edit. For the three saved delivery examples, exact retained wire
+requests were hash-verified locally before projecting their \texttt{Domain
+Knowledge} prompt blocks into \path{audit-examples.json}; that projection
+confirms request-boundary visibility on those delivery runs without implying
+internal model comprehension or altering stock \texttt{B1}'s \emph{No
+Knowledge} cutoff in Appendix~\ref{app:runtime}.
 
 \section{Separating Answer and Warrant Changes}
 \label{app:transitions}
 
-The cohort bounds combine native answers with scientific reference judgments.
-To see what changed, \texttt{transitions.json} retains
-\nm{transition.condition_count} assigned conditions and
-\nm{transition.pair_count} paired comparisons. Of the conditions,
-\nm{transition.measured_count} have complete supplied \(C,T,W_E\) labels.
-The others retain their recorded compatible ranges and assigned weights.
-The new operation reconstructs these labels and contrasts; it does not
-readjudicate the original truth, source qualification or receiving authority.
-
-For a scientific Yes/No commitment, the Boolean definitions are
+\paragraph{Decomposing resolution and overreach across paired conditions.}
+Because warranted resolution \(R\) depends jointly on native commitment \(C\)
+and designated-record warrant \(W_E\), a positive cohort shift in \(R\) cannot
+by itself distinguish a pipeline that changed its answer from one whose
+pre-existing \(\mathrm{Yes}\) guess acquired valid clamped support. To separate
+those mechanisms, \path{transitions.json} retains all
+\nm{transition.condition_count} assigned condition records and
+\nm{transition.pair_count} paired contrasts across the three cohort products;
+\nm{transition.measured_count} condition records carry complete observed
+\((C,T,W_E)\) triples while the remaining slots retain compatible outcome
+ranges at weight \(1/\nm{core_input_datasets}\). Matching Section~\ref{sec:method},
+explicit commitments are scored as
 \[
 \begin{split}
-R&=\mathbf{1}\{C=T=W_E\in\{\mathrm{Yes},\mathrm{No}\}\},\\
-U&=\mathbf{1}\{C=\mathrm{Yes},\ W_E\ne\mathrm{Yes}\}.
+R&=\mathbf{1}\{C\in\{\mathrm{Yes},\mathrm{No}\},\ C=T=W_E\},\\
+U^+&=\mathbf{1}\{C=\mathrm{Yes},\ W_E\ne\mathrm{Yes}\},
 \end{split}
 \]
-Here \(R\) is record-qualified resolution and \(U\) is an unwarranted positive
-commitment. Known noncommitment does not become scientific No. Missing
-semantic labels remain missing, even when another field has a known value.
+where \path{transitions.json} stores \(U^+\) under the field key
+\texttt{unwarranted\_positive}, recorded noncommitment stays distinct from
+\(\mathrm{No}\), and unprojected semantic triples remain unresolved.
 
-Run the reconstruction from this directory:
+\paragraph{Behavioral shifts versus full-run variation.}
+Run from the manuscript artifact directory:
 \begin{quote}\texttt{python -I -B transition\_check.py}\end{quote}
-It recomputes the Boolean outcomes, pairs the exact assigned conditions and
-classifies complete pairs by whether the answer changed and whether the
-designated warrant disposition changed. These give same answer/same warrant,
-same answer/changed warrant, changed answer/same warrant and changed
-answer/changed warrant categories, with unresolved pairs retained separately.
-A changed warrant disposition need not mean that every evidence object changed.
+The checker recomputes \((R,U^+)\) on every observed slot, pairs assigned
+conditions on identical datasets, and partitions completed pairs into four
+answer-by-warrant transition cells (\texttt{same/same}, \texttt{same/changed},
+\texttt{changed/same}, and \texttt{changed/changed}, where a changed warrant
+label need not imply every prompt byte changed) alongside
+\texttt{unresolved\_pair}. On \texttt{B1}--\texttt{B0}, unchanged
+\(\mathrm{Yes}\) answers newly backed by the clamped record raise \(R\) with no
+behavioral change (\nm{transition.delivery_benefit.same_answer_changed_warrant}
+completed pairs in Delivery), whereas stock Causal-Copilot's
+\nm{transition.stock_benefit.complete_zero} completed pairs
+(\nm{transition.stock_benefit.same_answer_changed_warrant} with unchanged \(C\)
+and \nm{transition.stock_benefit.changed_answer_changed_warrant} with changed
+\(C\)) miss \(\mathrm{Yes}\) under \texttt{B1} and yield zero gain; secondary
+MATMCD logs \nm{transition.matmcd_benefit.complete_positive} positive contrasts
+and \nm{transition.matmcd_benefit.complete_zero} unchanged-\(\mathrm{No}\) zero
+contrast (\nm{transition.matmcd_benefit.same_answer_changed_warrant} pairs with
+unchanged \(C\) and
+\nm{transition.matmcd_benefit.changed_answer_changed_warrant} where both \(C\)
+and \(W_E\) change). Where both \(C\) and \(W_E\) shift, descriptive counts do
+not allocate causal shares between record content and run-to-run variation.
 
-An unchanged correct answer can acquire warrant and raise \(R\) without any
-native behavioral change. The historical stock controls also show why a new
-warrant does not necessarily raise resolution: an unchanged No to a true
-direct-edge question remains incorrect. When answer and warrant both change,
-the category supplies no uniquely identified causal allocation between them.
-It is not a mediation analysis or an isolated prompt-effect estimate.
+On \texttt{H1}--\texttt{H0}, both arms supply the same unclamped path data so
+\(W_E\) stays fixed as indeterminate throughout. That invariance proves that
+Delivery's \nm{transition.delivery_overreach_harm.changed_answer_same_warrant}
+completed-pair increases in \(U^+\) (alongside
+\nm{transition.delivery_overreach_harm.same_answer_same_warrant} unchanged and
+\nm{transition.delivery_overreach_harm.unresolved_pair} unresolved pairs) and
+MATMCD's \nm{transition.matmcd_overreach_harm.complete_positive} increases and
+\nm{transition.matmcd_overreach_harm.complete_negative} decrease (alongside
+\nm{transition.matmcd_overreach_harm.complete_zero} unchanged and
+\nm{transition.matmcd_overreach_harm.unresolved_pairs} unresolved pairs) are
+behavioral answer flips in \(C\) rather than mechanical warrant relabeling.
+Because \texttt{H1} and \texttt{H0} are separate full pipeline executions whose
+earlier stages generate run-specific context under stochastic model calls,
+however, those observed flips measure the realized full-run condition contrast
+rather than isolating an effect of the appended prose note with upstream
+context held fixed.
 
-For unresolved pairs, the checker enumerates compatible joint differences in
-\((R,U)\). A realization must choose one joint vector for each pair. Separate
-marginal maxima for positive, negative or zero changes, or for the different
-metrics, cannot be assembled into a simultaneously realized account. The
-reconstruction reproduces the original cohort enclosures in
-Appendix~\ref{app:arithmetic}; these descriptive categories do not replace them,
-drop missing assignments or enlarge the independent dataset frame.
+\paragraph{Joint feasibility and enclosure reconstruction.}
+For unresolved pairs, \path{transition_check.py} enumerates all compatible
+joint difference vectors in \((R,U^+)\). Because \(R=1\) and \(U^+=1\) cannot
+co-occur on a single reply, each realization must select one joint vector per
+pair rather than combining separate marginal extrema across metrics or signs.
+Summing per-case bounds reproduces the exact historical outer enclosures in
+Appendix~\ref{app:arithmetic}---including the widened \([0,1]\) intervals where
+censored \texttt{B0} or \texttt{H0} runs leave \((C,T,W_E)\) unprojected---without
+dropping incomplete assignments.
 
 \section{What Each Information View Can Establish}
 \label{app:information-views}
 
-The selected cases can be read with different ingredients exposed. A final
-graph plus its qualified truth reference identifies a true or false relation,
-but says nothing by itself about its warrant or how it entered the graph.
-A native answer plus designated evidence permits a record-support judgment,
-but does not establish that a proposed action reached the final output.
-Transition records without truth and support can show a changed relation,
-but cannot call it a scientific improvement. The combined qualified account
-can connect these questions while keeping its missing joins visible.
-
-For example, the fresh Copilot path pair has a consequential target difference,
-whereas the MATMCD C2 counterpart retains the false relation after the hold.
-Support-only inspection misses that difference. Final-only inspection misses
-why the held positive action lacked a direct basis. Neither view recovers the
-missing historical MATMCD intermediate route. These are changes in the
-questions the supplied information can answer, not a measured factorial
-performance ablation.
-
-\paragraph{Equal information gives a conventional ledger the same conclusions.}
-A conventional evaluator given the same native contracts, request/response
-records, designated evidence, qualified reference, pair identities, consumer
-states and missingness flags can maintain the same proposition-level ledger,
-decode the same outputs and reproduce these selected conclusions. This is
-substantive parity. The information views deliberately remove ingredients;
-they are not an equal-information contest between evaluators. No timed
-analyst comparison, reliability advantage or measured labor saving is claimed.
-
-The literature already includes supplied-record warrant and a same-packet
-deterministic comparator, evidence-acquisition ledgers, trace inspection,
-edited-trajectory continuation and separate endpoint validity
+\paragraph{Why single-layer evaluations miss cross-stage failures.}
+Prior benchmarks already establish individual audit components, including
+forensic record-warrant comparators, evidence-acquisition ledgers, instrumented
+edit traces, uncertainty-filtered constraint compilation, and edited-state
+replays
 \citep{yun2026binding,chen2026aced,ma2026heuresis,feng2026schema,yang2026causalab,nagesh2026gotcd,causalverify2026}.
-The demonstrated increment here is the qualified empirical account across the
-studied native interfaces. Replacing the storage implementation with a faithful
-ledger need not remove any scientific conclusion.
+Rather than claiming those building blocks as new or running a factorial
+ablation over audit records, Crucis chains them across externally developed
+discovery pipelines so that a pass or failure at one boundary is not
+misattributed to another. Table~\ref{tab:view-dependencies} traces how each
+added layer resolves an ambiguity left open by narrower views on our concrete
+study cases.
 
-Crucis itself is an independent implemented framework spanning native evidence
-and domains, experiment organization, guarded execution, measurement, findings,
-reporting and auditor validation. These research-consumer checks neither
-define its full scope nor claim registration through its core scientific
-interfaces. Their public projections support the bounded calculations above;
-raw-source access and release rights remain restricted. No outside human
-validation or public release of the raw evidence is claimed.
+\begin{table}[!htb]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.04}
+\setlength{\tabcolsep}{4.5pt}
+\caption{Cross-layer audit dependencies illustrated on studied Causal-Copilot
+and MATMCD cases. Each row shows what the added boundary establishes and which
+concrete misinterpretation arises if downstream or baseline links are omitted.}
+\label{tab:view-dependencies}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.22\textwidth}>{\raggedright\arraybackslash}p{.25\textwidth}>{\raggedright\arraybackslash}p{.25\textwidth}>{\raggedright\arraybackslash}p{.22\textwidth}@{}}
+\toprule
+Audit view & Question settled & Ambiguity if later layers are omitted & Concrete study witness\\\midrule
+Final graph + reference truth \(T\) &
+Whether output edges match the generating model &
+Conflates unbacked guesses or unissued edits with justified recovery, and upstream handoff drops with model failure &
+Saved \texttt{C0m03} \texttt{H0} omits \(X\to Y\) via no Parser~D edit; stock \texttt{B1} misses \(X\to M\)\\
++ Record warrant \(W_E\) \& prompt exposure &
+Whether \(E\) warrants \(C\) and reached the reviewer prompt &
+Cannot tell whether blocking an unbacked claim would change the final graph &
+Stock \texttt{C0m03} \texttt{B1} has \(W_E=\mathrm{Yes}\) at intake yet \emph{No Knowledge} at \texttt{Judge}\\
++ Shared-state non-oracle \texttt{hold} &
+Whether withholding an unbacked edit alters downstream graph output &
+Misses whether alternative upstream reply contracts or simpler compiler rules fix persistent constraint errors &
+Holding \(X\to Y\) removes the false edge in Copilot \texttt{C0m03} (\nm{suffix.final_target_change_count}/\nm{I04_complete_pairs}) yet leaves it in MATMCD \texttt{C2m01}\\
++ Baseline-checked continuations \& receipt logs &
+Whether a reply/compiler repair beats blunt suppression and where missing logs bound attribution &
+Credits selective abstention for gains achievable without negative constraints, or mistakes missing logs for disproof &
+MATMCD \texttt{Unknown} recovers \nm{completion.b.adjacency_recoveries} links across \nm{boundary.recovery_blocks} blocks yet ties \emph{never-forbid} (\nm{completion.b.suppression_graph_ties}/\nm{completion.b.per_arm_graphs})\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Walking across those four boundaries shows why no single score suffices in
+isolation. Checking warrant and prompt delivery separates stock
+Causal-Copilot's \texttt{Judge} handoff gap (\emph{No Knowledge} despite
+workflow receipt) from model error on \texttt{C0m03} \texttt{B1}, yet even
+verified prompt exposure and an unbacked positive reply do not settle graph
+impact: across \nm{I04_complete_pairs} completed shared-state pairs, holding an
+unsupported assertion removes false \(X\to Y\) in Causal-Copilot \texttt{C0m03}
+(\nm{suffix.final_target_change_count} changed pair) while leaving false
+\(X\to Y\) intact in MATMCD \texttt{C2m01} (among \nm{suffix.unchanged}
+unchanged pairs) without inventing unlogged PC states. Similarly, adding an
+\texttt{Unknown} option in MATMCD eliminates unsupported new target constraints
+(\nm{completion.b.binary_unsupported}/\nm{completion.b.per_arm_responses} to
+\nm{completion.b.ternary_unsupported}/\nm{completion.b.per_arm_responses}) and
+cuts reference-incompatible graphs from
+\nm{completion.b.binary_incompatible}/\nm{completion.b.per_arm_graphs} to
+\nm{completion.b.ternary_incompatible}/\nm{completion.b.per_arm_graphs} (where
+untouched off-target prohibitions still delete a required edge), yet comparing
+against simpler compiler baselines reveals that \emph{always-abstain} forfeits
+identified directions
+(\nm{completion.b.abstain_identified_retained}/\nm{completion.b.identified_controls}
+versus
+\nm{completion.b.actual_identified_retained}/\nm{completion.b.identified_controls})
+while \emph{never-forbid} matches all \nm{completion.b.suppression_graph_ties}
+ternary graphs.
+
+\paragraph{Substantive ledger parity and standalone checker scope.}
+Structuring multi-view obligations in Crucis makes stage links inspectable
+rather than claiming extra inferential power from a custom data format: given
+identical decoded interfaces, request/response logs, designated records,
+qualified references, pair identities, solver outputs, and missingness flags, a
+conventional proposition-level ledger reaches the exact same conclusions
+(matching on every view across all \nm{completion.a.views} assessments in
+Section~\ref{sec:completion}, including
+\nm{completion.a.conformant}/\nm{completion.a.views} primary-key matches and
+\nm{completion.a.deviations} shared missing-receipt errors), with no claim of
+analyst speed or labor savings. While the Crucis repository spans native
+adapters, experiment orchestration, guarded execution, measurement, and auditor
+qualification, the standalone checker scripts in Table~\ref{tab:appendix-map}
+verify the disclosed JSON summaries offline without registering live workflow
+runs.

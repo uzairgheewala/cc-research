@@ -8,12 +8,19 @@ The [companion](https://github.com/uzairgheewala/causal-copilot-q1) independentl
 packages one historical retained-graph comparison. It does not reproduce the
 whole report. The private research-assistance workbench is not a dependency.
 
+## Read the final report and choose a reproduction route
+
+[Final Q1 PDF](paper/final/releases/final-2026-12-04/report.pdf) ·
+[Overleaf source and release receipt](paper/final/releases/final-2026-12-04/README.md) ·
+[Full TA walkthrough](TA_REVIEW_GUIDE.md).
+
 ## Verify the final calculations without a model call
 
 From a checkout named `cc-research`, with Python 3.11 or newer:
 
 ```sh
 python -I -B tools/check_final_ci.py
+python -I -B tools/verify_final_report.py
 ```
 
 This standard-library command copies the explicit
@@ -50,9 +57,9 @@ remains an explicit author operation, not the verification quickstart.
 | Historical checkpoint findings | [Checkpoint guide](paper/q1/audit/2026-11-06/FOLLOWUP.md) | Frozen readback and separately scoped retained-evidence replays; excluded original files are not silently supplied. |
 | Companion original/refinement comparison | Companion `python run.py reproduce` and `python run.py test` | Retained reduced numeric graphs and references; not the entire paper or bootstrap-stage attribution. |
 
-Scientific interpretation remains distinct from calculation success. The paper's
-cohort sign/attribution wording is under author revision; this release does not
-silently tighten the adopted intervals or change the study reference contract.
+Scientific interpretation remains distinct from calculation success. The final report retains the
+cohort sign/attribution qualifications; this release does not tighten the adopted
+intervals or change the study reference contract.
 Known noncommitment, missing replies, empty graphs and unqualified references
 remain different states. Repeated branches/views do not enlarge the table count.
 
@@ -80,11 +87,13 @@ evidence redistribution requires its own decision.
 
 ## Final report state
 
-The author is revising the final report in Overleaf. **Final PDF/source binding
-is pending.** Older local v5 builds and the submitted checkpoint remain historical.
-Do not treat those PDF hashes as the revised report or replace current Overleaf
-source with them. The final manifest will bind the revised source, inspected PDF,
-evidence versions and successful code checks without altering the checkpoint.
+The [release](paper/final/releases/final-2026-12-04/README.md) binds the exact
+supplied originals, integrated editable source, rebuilt PDF and build/visual
+review records. `tools/verify_final_report.py` checks those byte bindings and
+their correspondence to canonical source without TeX. The immutable code
+snapshot containing `docs/Q1_REPORT_RELEASE.json` establishes the release version.
+Earlier v5 builds and the submitted checkpoint remain historical. ICML is a
+separate candidate and is not certified by this report release.
 
 Human/AI contributions and important prompt families are in [AI_USE.md](../AI_USE.md).
-Internal agent reviews are not outside human scrutiny or proof of acceptance.
+Internal reviews are not outside human scrutiny or proof of acceptance.

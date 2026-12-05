@@ -1,22 +1,24 @@
-Causal-discovery systems can give a correct answer that the audited record
-does not justify, or return a graph that differs from what their explanation warrants.
-We apply Crucis, a reusable auditing framework, to separate native answers,
-qualified evidence and actual program consequences in externally developed
-systems. Across \nm{core_input_datasets} assigned datasets, a delivered-evidence
-Copilot variant has positive contrasts in record-warranted correct answers and
-unsupported positive assertions; stock contrast signs remain unresolved. The delivery contrasts are
-$[\nm{delivery_benefit.lower},\nm{delivery_benefit.upper}]$ for resolution and
-$[\nm{delivery_overreach_harm.lower},\nm{delivery_overreach_harm.upper}]$ for
-overreach: finite-cohort outer enclosures that retain missing outcomes.
-Paired accounting shows that a gain in warranted answers can occur without an
-answer change. Selected native continuations show that withholding an unsupported
-proposal can remove a false final relation in Copilot while a false MATMCD
-relation persists. A prospective fixed-explanation diagnostic then recovers a
-required adjacency in \nm{completion.b.adjacency_recoveries} paired continuations
-across \nm{boundary.recovery_blocks} exposed blocks
-under an uncertainty-capable response contract. Yet simple negative suppression
-matches all \nm{completion.b.suppression_graph_ties} resulting graphs.
-Finite auditor tests retain shared missing-record attribution failures rather
-than claiming universal correctness. Together, the results show why a causal
-audit must check the evidence behind an answer, the authority actually consumed
-and the information retained by the final output.
+Causal-discovery systems such as Causal-Copilot and MATMCD use language models
+to review candidate edges and translate judgments into structural constraints
+\citep{wang2025causalcopilot,shen2024matmcd}. Yet scoring only the final graph leaves two questions open: what recorded evidence
+warrants a claim, and how do applied edits alter the resulting graph? To
+address both, we introduce Crucis: an auditing framework pairing controlled
+comparisons with stage-level reruns to separate what a system answers, what its
+evidence supports, and how the resulting graph changes.
+
+Across \nm{core_input_datasets}
+datasets, inspected stock Causal-Copilot captures omit the records from its reviewer
+prompt, while conservative missing-outcome bounds leave its contrast signs unresolved.
+Directly delivering those records raises justified correct answers, whereas completed runs given an overstated note on indirect data make
+more unjustified direct-edge claims. In saved-state reruns, blocking an
+unjustified edit removes a false edge in Causal-Copilot yet leaves one intact
+in MATMCD. When MATMCD's forced Yes/No stage instead deletes a required link of
+unsettled direction, holding explanations fixed and adding an \emph{Unknown}
+option restores it, yet dropping new negative constraints
+yields identical graphs in all \nm{completion.b.suppression_graph_ties}
+comparisons. Comparing our auditor against an equal-input ledger across
+\nm{completion.a.views} views likewise exposes \nm{completion.a.deviations}
+shared attribution errors where logs omit whether an edit was applied. Credible
+evaluation therefore requires testing not just final edges, but whether
+evidence justifies each claim, whether applied actions change the graph, and
+whether proposed fixes improve on simpler alternatives.

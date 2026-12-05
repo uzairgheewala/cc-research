@@ -1,51 +1,164 @@
-% Tickets: DLV-06, DLV-11. Author-side integration candidate; same scientific text for both editions.
-% Load only after the final-only hist.* registry bridge has passed root review.
-\section{Historical audits and their limits}
+% Tickets: DLV-06, DLV-11. Historical motivating benchmark audits; shared across editions.
+\section{Historical Audits and Their Limits}
 \label{app:historical-audits}\label{app:historical}
-These audits motivated the present study; they are a separate historical collection and add no observations to its fixed cohort. They examine evaluation rules, input names, available pipeline stages, and intervention-based metrics under different measurement contracts. Their results cannot be pooled into a common-condition system ranking.
+
+Before designing the controlled \nm{core_input_datasets}-dataset cohort in
+Section~\ref{sec:cohort}, six exploratory benchmark audits exposed concrete
+ways that conventional end-to-end graph evaluations conflate scoring artifacts,
+stage attrition, or weak baselines with causal discovery performance. We
+preserve these motivating investigations as a separate historical
+collection---verified offline via \texttt{python -I -B check.py} against
+\path{historical-bridge.json} and \path{historical-lock-snapshot.json}
+(alongside \path{historical-endpoints.json} in Section~\ref{app:historical-audits}.4)---that
+adds zero observations to the prospective cohort. Because each audit operates
+under the eligibility rules, intermediate stages, and scoring contracts of its
+original benchmark, their figures motivate individual rules in
+Section~\ref{sec:method}'s Crucis protocol rather than forming a matched
+cross-system ranking.
 
 \subsection{Scoring the same retained graph}
-On the evaluated semantic subset of CausalArena \citep{li2026causalarena}, the column-order rule scores retained FCI graphs at \nm{hist.ab01.fci.authors} directed F1, compared with \nm{hist.ab01.fci.expect} under seeded random orientation of uncertain pairs on those same graphs, a gain of \nm{hist.ab01.fci.gain}. For intuition, an unresolved pair $X\mathbin{\circ\!{-}\!\circ}Y$ receives a direction from column order under the former rule; the latter resolves it using the recorded per-file random seed. A direction credited to the first rule need not be information recovered by FCI. The eligible outputs exclude failures in the original analysis. The retained-edge recheck and available generating-reference identities support this scoring contrast; neither is a fresh FCI fit.
+When a discovery algorithm returns a partial ancestral graph (PAG) containing
+uncertain circle endpoints (\(X\mathbin{\circ\!{-}\!\circ}Y\)), forcing those
+marks into directed edges during evaluation can credit arbitrary tie-breaking
+rules as structural recovery. On the evaluated semantic subset of CausalArena
+\citep{li2026causalarena}, scoring the exact same retained FCI outputs by
+table column order yields \nm{hist.ab01.fci.authors} directed F1, whereas
+orienting unresolved pairs via a per-file seeded random draw yields
+\nm{hist.ab01.fci.expect}---a \nm{hist.ab01.fci.gain}-point swing produced
+solely by the scorer with no new FCI fit. Following the original analysis,
+eligible outputs exclude failed runs, and both numbers come from retained-edge
+rechecks against available generating references rather than fresh algorithm
+executions. Seeing column order inflate directed F1 on unchanged PAGs directly
+motivated Crucis's rule of evaluating native output families as returned rather
+than coercing partial orientations into DAGs (Section~\ref{sec:method};
+Appendix~\ref{app:controls}).
 
 \subsection{Changing names under heterogeneous contracts}
-Holding numerical values fixed while swapping names lowers directed F1 by at least \nm{hist.ab06.p9.threshold} in \nm{hist.ab06.p9.losing} of \nm{hist.ab06.p9.entered} eligible historical entries. Eligibility and effect measurement belong to each entry's contract. The Causal-Copilot comparison \citep{wang2025causalcopilot} was already known when the later cross-system rule was written and remains exploratory. It measures committed marks in the graph handed to cycle removal. The other entries use final outputs and seeded random orientation of uncertain pairs on a semantic cohort with no shared scenarios with that earlier comparison. Thus the tally describes sensitivity under heterogeneous cohorts, stages and scorers, rather than matched performance across systems.
+Perturbing variable names while holding numerical data constant tests whether
+LLM-assisted pipelines lean on semantic priors over statistical dependence, yet
+comparing drops across studies requires compatible evaluation contracts. Across
+\nm{hist.ab06.p9.entered} eligible historical entries, swapping variable names
+on fixed numerical tables lowers directed F1 by at least
+\nm{hist.ab06.p9.threshold} in \nm{hist.ab06.p9.losing} entries. Those entries,
+however, reflect distinct cohorts and pipeline boundaries: the Causal-Copilot
+comparison \citep{wang2025causalcopilot} was already observed before the
+cross-system threshold was written, remains exploratory, and grades committed
+edge marks prior to cycle removal, whereas the remaining entries grade final
+graphs under seeded random orientation on a semantic cohort sharing no
+scenarios with it. Rather than pooling incompatible label-swap tallies into a
+comparative leaderboard, Crucis strips variable-name cues upfront via anonymous
+\texttt{V1}--\texttt{V5} columns and pairs product variants on identical
+assigned tables (Section~\ref{sec:cohort}).
 
 \subsection{Locating change while retaining a failure lane}
-Among the \nm{hist.cc.completed} completed main-control Causal-Copilot runs, the largest observed paired adjacency-F1 loss occurs during bootstrap refinement, before language-model review. Each transition compares the same completed runs; this is a completion-conditioned paired estimand. The initial mean of \nm{hist.cc.s0-adj} over all \nm{hist.cc.arms} initial tables and final mean of \nm{hist.cc.final-adj} over completions describe different populations and must not be subtracted as that paired effect. A real-arm-only contrast is also a different estimand. Separately, all \nm{hist.cc.cyc.entered} main-control runs entering cycle removal failed there, with key errors recorded for \nm{hist.cc.cyc.keyerr} entrants. Those failures do not establish an effect of successful cycle removal.
+Comparing an average graph score at workflow intake against an average over
+completed final outputs mixes true stage-level graph edits with run attrition
+and hides deterministic crash paths. Tracking paired transitions within the
+\nm{hist.cc.completed} completed main-control Causal-Copilot runs locates the
+steepest observed adjacency-F1 drop during statistical bootstrap refinement,
+before LLM review is invoked. Because that paired transition conditions on run
+completion, the initial adjacency-F1 mean of \nm{hist.cc.s0-adj} across all
+\nm{hist.cc.arms} starting tables and the final mean of
+\nm{hist.cc.final-adj} across the \nm{hist.cc.completed} completions describe
+different populations and cannot be subtracted as a paired stage effect (just
+as a real-name-only subset defines a separate estimand). Meanwhile, all
+\nm{hist.cc.cyc.entered} main-control runs that reached cycle removal crashed
+at that stage (\nm{hist.cc.cyc.keyerr} with Python key errors), leaving the
+effect of completed cycle removal unobserved. That split motivated Crucis's
+equal-weight cohort censoring bounds and stage-by-stage trace separation
+(Sections~\ref{sec:method}--\ref{sec:guard}).
 
 \subsection{Label following and the endpoint discrepancy}
-The BND-08 diagnostic selects distinct scenario--directed-edge pairs in completed swapped-name outputs whose pair state changes from the bootstrap graph, agrees between post-review and final output, and is adjacent in exactly one of the data-reference or label-reference readings. Among \nm{hist.bnd08.m3.n} such informative pairs, \nm{hist.bnd08.m3.labels} are label-only and \nm{hist.bnd08.m3.data} data-only. This classification concerns adjacency, not agreement of edge direction. BND-08's own pre-run specification supplies its rule; a later finding threshold does not replace it. Preserved bytes establish specification identity without establishing when it became public. The specification names a pre-cycle endpoint, whereas the historical calculation uses completed final outputs. The retained replay separates all reached pre-cycle outputs from the completed subset: the declared endpoint is inconclusive under its own point rule, while the completed subset clears that rule. Failed swapped runs and within-scenario edge dependence prevent interpreting the completed-output counts as confirmation of the specified endpoint.
+Evaluating a pre-specified decision rule on surviving final outputs rather than
+its declared intermediate stage can flip an audit verdict through downstream
+attrition. The \texttt{BND-08} diagnostic measures label-following in
+swapped-name runs by selecting distinct scenario-by-directed-edge pairs whose
+adjacency changed from the bootstrap graph while agreeing between post-review
+and final output, retaining pairs adjacent in either the data-reference
+skeleton or the label-reference skeleton (but not both, grading adjacency
+rather than edge direction). Preserved file bytes bind \texttt{BND-08}'s
+pre-run rule specification (confirming exact file identity without establishing
+public preregistration timing): supporting label-following requires at least
+\nm{endpoint.minimum_n} informative pairs paired with both a label-only share
+of at least \nm{endpoint.supported_share} and a data-only count at most the
+\nm{endpoint.percentile_percent}th percentile of
+\(\operatorname{Binomial}(n,\nm{endpoint.null_probability})\), whereas a
+label-only share at most \nm{endpoint.refuted_share} at the same
+\nm{endpoint.minimum_n}-pair minimum triggers refutation and intermediate
+outcomes remain inconclusive.
 
-The original point rule requires at least \nm{endpoint.minimum_n} informative
-pairs, a label-following share of at least \nm{endpoint.supported_share}, and a
-data-only count no greater than the \nm{endpoint.percentile_percent}th
-percentile of \(\operatorname{Binomial}(n,\nm{endpoint.null_probability})\).
-With the same minimum count, a share at most \nm{endpoint.refuted_share} meets its refutation branch;
-otherwise the diagnostic is inconclusive. This is the preserved diagnostic
-rule, not a new independence or population-confidence claim.
-\begin{table}[H]
-\centering\small
-\caption{The endpoint changes which historical units enter the diagnostic.
-Completed pre-cycle and final counts agree in this retained collection.}
+Crucially, \texttt{BND-08}'s specification named the pre-cycle stage across all
+reached runs, whereas the historical summary tallied only completed final
+outputs (\nm{hist.bnd08.m3.n} informative pairs: \nm{hist.bnd08.m3.labels}
+label-only versus \nm{hist.bnd08.m3.data} data-only).
+
+\begin{table}[!htb]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.04}
+\setlength{\tabcolsep}{5.2pt}
+\caption{Endpoint selection governs the \texttt{BND-08} classification. Within
+this retained collection, pre-cycle and final counts coincide on the completed
+subset but diverge once runs failing after pre-cycle review are retained.}
 \label{tab:historical-endpoint}
-\begin{tabular}{@{}p{.27\textwidth}rrrrp{.18\textwidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.26\textwidth}rrrr>{\raggedright\arraybackslash}p{.16\textwidth}@{}}
 \toprule
-Endpoint & \shortstack{Label-\\only} & \shortstack{Data-\\only} & \shortstack{Informative\\pairs} & \shortstack{Binomial\\cutoff} & Point rule\\\midrule
+Evaluated endpoint & Label-only & Data-only & Informative pairs & Binomial cutoff & Point rule\\\midrule
 All reached, pre-cycle & \nm{endpoint.pre_labels} & \nm{endpoint.pre_data} & \nm{endpoint.pre_n} & \nm{endpoint.pre_q95} & Inconclusive\\
 Completed outputs & \nm{hist.bnd08.m3.labels} & \nm{hist.bnd08.m3.data} & \nm{hist.bnd08.m3.n} & \nm{endpoint.completed_q95} & Clears rule\\
 \bottomrule
 \end{tabular}
 \end{table}
-The final-report checker reconstructs these point-rule classifications from
-\path{historical-endpoints.json}. It checks exact binomial quantiles and
-retained counts; it does not reparse the original stage archive. The earlier
-actual stage replay and the source rule's preserved file pin supply separate
-provenance, with public preregistration timing still unestablished.
+
+As Table~\ref{tab:historical-endpoint} shows, retaining all reached pre-cycle
+outputs (\nm{endpoint.pre_n} informative pairs: \nm{endpoint.pre_labels}
+label-only and \nm{endpoint.pre_data} data-only against cutoff
+\nm{endpoint.pre_q95}) drops the label-only share just below
+\nm{endpoint.supported_share} and flips the verdict from clearing the point
+rule (completed cutoff \nm{endpoint.completed_q95}) to \emph{Inconclusive}.
+Failed swapped runs and within-scenario edge dependence preclude treating the
+completed subset as confirmation of the declared pre-cycle endpoint;
+\texttt{check.py} recomputes exact binomial quantiles and pair counts from
+\path{historical-endpoints.json} without reparsing the raw stage archive, while
+earlier stage replay and the preserved rule pin supply separate provenance.
+This discrepancy motivated Crucis's requirement that every claim stay locked to
+its declared stage and full assigned denominator (Appendix~\ref{app:arithmetic}).
 
 \subsection{A point-rule finding is not interval exclusion}
-For the retained real-name MATMCD runs \citep{shen2024matmcd}, pooled precision among committed claims on the released intervention targets is \nm{hist.ab06.matmcd.dv1} for the final graph and \nm{hist.ab06.matmcd.dv1-data} for its data-only variant. The point difference is negative and the historical interval spans the null. The pre-registered point rule applies to the estimate; it does not assert interval exclusion or a universal effect of language-model refinement.
+Even when a contrast is evaluated on its declared target set, a signed point
+difference under a threshold rule does not establish that the surrounding
+uncertainty interval excludes zero. On retained real-name MATMCD runs
+\citep{shen2024matmcd}, pooled precision over committed claims on released
+intervention targets is \nm{hist.ab06.matmcd.dv1} for the final LLM-refined
+graph compared with \nm{hist.ab06.matmcd.dv1-data} for its data-only baseline.
+Although the negative point difference satisfies the historical point rule for
+that point estimate, the accompanying historical interval spans zero---certifying
+neither interval exclusion nor a general harm from LLM refinement, and
+motivating Crucis's use of explicit outer enclosures that treat zero-straddling
+bounds as sign-inconclusive (Section~\ref{sec:cohort};
+Appendix~\ref{app:arithmetic}).
 
 \subsection{Intervention scores and bounded reconstruction}
-CausalBench evaluates graphs using held-out Perturb-seq interventions \citep{chevalley2025causalbench,replogle2022mapping}. Its retained summary reproduces all \nm{hist.ben13.reproduced} published MeanDifference rows within the original tolerances. At the smaller evaluated edge budget, MeanDifference reaches \nm{hist.ben13.echo.min}--\nm{hist.ben13.echo.max} of a test-informed reference that ranks pairs using knockdown effects measured on the test split. This reference is not a predictive baseline. False omission rate falls within the declared margin of the matched random-network mean in \nm{hist.ben13.for.random-level} of \nm{hist.ben13.cells} evaluated cell-line/edge-budget combinations. The larger RPE1 random comparison remains undefined; the corresponding K562 comparison has fewer defined replicates than assigned. Undefined results remain undefined.
-
-The preparation re-merged retained CausalBench results and reused a compatible filtered-array evaluator receipt after matching the current array digests to its pins; it did not execute that evaluator anew. Raw H5AD preprocessing remains unreplayed. Separately retained stage replay supports the bounded stage and endpoint reconstruction above. These checks do not rerun native agents, recover missing historical model calls, establish matched-cohort comparability, or provide whole-paper native reproduction. Public access to summaries also does not establish access to the original intermediate-state archive or filtered arrays.
+Evaluating discovered graphs by held-out perturbation responses still requires
+checking whether scores beat simple random baselines and whether replicates
+remain defined across edge budgets. CausalBench benchmarks gene-network
+inference on held-out Perturb-seq interventions
+\citep{chevalley2025causalbench,replogle2022mapping}. Re-merging retained
+CausalBench summaries reproduces all \nm{hist.ben13.reproduced} published
+\texttt{MeanDifference} rows within original tolerances. At the smaller edge
+budget, \texttt{MeanDifference} reaches
+\nm{hist.ben13.echo.min}--\nm{hist.ben13.echo.max} of a test-informed
+reference that ranks gene pairs using knockdown effects measured directly on
+the test split (an empirical ceiling rather than a predictive model), yet false
+omission rate falls within the declared margin of the matched random-network
+mean in \nm{hist.ben13.for.random-level} of \nm{hist.ben13.cells}
+cell-line-by-budget cells. At the larger edge budget, the \texttt{RPE1}
+random-network comparison is undefined and the \texttt{K562} comparison has
+fewer defined replicates than assigned; undefined comparisons remain explicitly
+undefined rather than imputed. Local preparation matched filtered-array hashes
+against pinned receipts to re-merge retained summaries and reuse an evaluator
+receipt without re-running that evaluator or raw \texttt{H5AD} preprocessing.
+Like the stage replays above, this bounded reconstruction neither reruns native
+agents or unlogged historical model calls nor grants redistribution access to
+filtered intermediate arrays, while its baseline and missingness lessons
+directly inform Crucis's simple-baseline comparisons and explicit retention of
+unresolved states (Sections~\ref{sec:method} and~\ref{sec:completion}).
